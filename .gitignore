@@ -1,0 +1,5 @@
+# Local overrides only — never commit real secrets here.
+js/supabase-config.local.js
+.env
+*.local.js
+.DS_Store
