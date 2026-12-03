@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /studio-q7x2/
+Sitemap: https://rakatashraf.github.io/portfolio/sitemap.xml
