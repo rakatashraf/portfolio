@@ -3,240 +3,185 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rakat Bin Ashraf — Product · Data · AI | Interactive 2D RPG Portfolio</title>
-<meta name="description" content="Rakat Bin Ashraf is a final-semester Computer Science and Engineering student at Bangladesh Army University of Engineering & Technology (BAUET), working across product management, business development, data analytics and AI — with two flagship projects in urban intelligence and agricultural intelligence.">
+<title>Rakat Bin Ashraf — MY WORLD | A 2D Adventure Portfolio</title>
+<meta name="description" content="Step into Rakat's room. A hand-drawn 2D point-and-click adventure that is also his portfolio: walk around, open the computer, read the journal, check the whiteboard, and say hello.">
 <meta name="author" content="Rakat Bin Ashraf">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Rakat Bin Ashraf — Product · Data · AI">
-<meta property="og:description" content="Interactive 2D RPG-style portfolio: explore Rakat World, or jump straight to experience, skills, projects and contact.">
+<meta property="og:title" content="Rakat Bin Ashraf — MY WORLD">
+<meta property="og:description" content="A hand-drawn 2D adventure game that is also a portfolio. Enter the room, meet Rakat, and discover his work.">
 <meta property="og:url" content="https://rakatashraf.github.io/portfolio/">
-<meta property="og:site_name" content="Rakat Bin Ashraf">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Rakat Bin Ashraf — Product · Data · AI">
-<meta name="twitter:description" content="Interactive 2D RPG-style portfolio: explore Rakat World, or jump straight to experience, skills, projects and contact.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231d3a8a'/%3E%3Ctext x='16' y='22' font-size='18' text-anchor='middle' fill='%23f2c94c' font-family='monospace'%3ER%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="css/style.css">
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Person","name":"Rakat Bin Ashraf","jobTitle":"Computer Science and Engineering Student","alumniOf":{"@type":"CollegeOrUniversity","name":"Bangladesh Army University of Engineering & Technology"},"address":{"@type":"PostalAddress","addressLocality":"Rajshahi","addressCountry":"BD"},"telephone":"+8801856066755","url":"https://rakatashraf.github.io/portfolio/","sameAs":["https://www.linkedin.com/in/rakatashraf1","https://github.com/rakatashraf"],"knowsAbout":["Product Management","Business Development","Data Analytics","Machine Learning","Artificial Intelligence","Geospatial Intelligence"]}
-</script>
+<link rel="stylesheet" href="css/game.css">
 </head>
 <body>
-<a class="skip-link" href="#quick-access">Skip to portfolio content</a>
-<header class="topbar">
-  <a class="brand" href="#top" aria-label="Rakat Bin Ashraf — home">Rakat<span class="brand-dot">.</span>World</a>
-  <nav class="main-nav" aria-label="Quick access navigation">
-    <a href="#about">About</a><a href="#education">Education</a><a href="#experience">Experience</a>
-    <a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#research">Research</a>
-    <a href="#achievements">Achievements</a><a href="#contact">Contact</a>
-  </nav>
-  <div class="top-actions">
-    <label class="search-wrap"><span class="visually-hidden">Search portfolio</span>
-      <input id="site-search" type="search" placeholder="Search — try “Lupus” or “ManyDial”" aria-label="Search portfolio content">
-    </label>
-    <button id="mode-toggle" class="btn btn-small" type="button" aria-pressed="false">Adventure Mode</button>
+<div id="stage">
+  <canvas id="game-canvas" width="1280" height="720" aria-label="Rakat's room — click anywhere to walk there"></canvas>
+  <div id="vignette" aria-hidden="true"></div>
+  <div id="tooltip" class="hidden" role="status"></div>
+
+  <!-- Dialogue box -->
+  <div id="dialogue-box" class="hidden" role="dialog" aria-label="Dialogue">
+    <img id="dialogue-portrait" src="assets/rakat-photo.png" alt="Rakat Bin Ashraf">
+    <div class="dialogue-main">
+      <div id="dialogue-name">RAKAT</div>
+      <p id="dialogue-text"></p>
+      <div id="dialogue-choices" class="hidden"></div>
+      <button id="dialogue-continue" type="button">Continue ▸</button>
+    </div>
   </div>
-</header>
 
-<main id="top">
-  <!-- HERO / HOME BASE -->
-  <section class="hero" id="about" aria-labelledby="hero-title">
-    <div class="hero-text">
-      <p class="eyebrow">Welcome to Rakat World — an interactive portfolio</p>
-      <h1 id="hero-title">Rakat Bin Ashraf</h1>
-      <p class="hero-role">Product · Data · AI — BSc Computer Science &amp; Engineering, BAUET (final semester)</p>
-      <p>Final-semester CSE student at Bangladesh Army University of Engineering &amp; Technology (BAUET), interested in combining technology, business, management and innovation. Experience spans business development and e-commerce operations, startup leadership, student-organisation leadership, product design, and applied AI research projects in urban and agricultural intelligence.</p>
-      <p class="hero-meta">Rajshahi, Bangladesh · Classes 8:00 AM – 3:00 PM · Available for work from 4:00 PM</p>
-      <div class="hero-links">
-        <a class="btn" href="#projects">Explore projects</a>
-        <a class="btn btn-ghost" href="#experience">Experience</a>
-        <a class="btn btn-ghost" href="#contact">Contact</a>
-        <a class="btn btn-ghost" href="#game" id="cta-play">▶ Play Adventure Mode</a>
-      </div>
-      <p class="hero-note">Recruiters: everything below is readable without playing the game. <a href="#experience">CV, experience, skills and contact are all on this page.</a></p>
-    </div>
-    <figure class="hero-portrait">
-      <img class="hero-photo" src="assets/rakat-photo.png" alt="Rakat Bin Ashraf — head-and-shoulders photo" width="220" height="220" fetchpriority="high">
-      <figcaption>Rakat, as he is. Your pixel-art guide (Option C — navy sweater, smart casual) appears in Adventure Mode below.</figcaption>
-    </figure>
-  </section>
-
-  <!-- GAME -->
-  <section class="game-section" id="game" aria-labelledby="game-title">
-    <h2 id="game-title">Adventure Mode — explore Rakat World</h2>
-    <p class="section-intro">Walk the village with WASD or arrow keys, click anywhere to walk there, or use the on-screen joystick on touch devices. Walk into a glowing district sign (or press <kbd>E</kbd>) to hear Rakat introduce it. Nothing here gates the content below — every district links to its section on this page.</p>
-    <div class="game-toolbar" role="toolbar" aria-label="Game controls">
-      <button id="btn-start" class="btn btn-small" type="button">Start adventure</button>
-      <button id="btn-pause" class="btn btn-small" type="button" aria-pressed="false">Pause</button>
-      <button id="btn-fullscreen" class="btn btn-small" type="button">Fullscreen</button>
-      <button id="btn-sound" class="btn btn-small" type="button" aria-pressed="false">Sound: off</button>
-      <label class="volume">Volume <input id="volume" type="range" min="0" max="100" value="50" aria-label="Sound volume"></label>
-      <button id="btn-guide" class="btn btn-small" type="button" aria-pressed="true">Guide: on</button>
-      <span id="progress" class="progress" aria-live="polite">Districts visited: 0 / 9</span>
-    </div>
-    <div id="game-wrap">
-      <div id="game-container" aria-label="Interactive 2D game world. Use keyboard or touch controls to move."></div>
-      <div id="dialogue" class="dialogue" hidden>
-        <p class="dialogue-name">Rakat</p>
-        <p id="dialogue-text"></p>
-        <button id="dialogue-close" class="btn btn-small" type="button">Continue</button>
-      </div>
-      <div id="joystick" class="joystick" aria-hidden="true"><div class="stick"></div></div>
-      <p id="game-fallback" class="game-fallback" hidden>Adventure Mode needs JavaScript and the Phaser 3 library. The full portfolio is still available in Quick Access Mode below — nothing is hidden inside the game.</p>
-    </div>
-    <p class="game-hint">Controls: <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / arrows to move · <kbd>Shift</kbd> to run · <kbd>E</kbd> / <kbd>Space</kbd> to interact · <kbd>J</kbd> to jump · <kbd>P</kbd> pause · <kbd>F</kbd> fullscreen · <kbd>M</kbd> mute.</p>
-    <noscript><p>The game needs JavaScript. The portfolio content below works without it.</p></noscript>
-  </section>
-
-  <!-- QUICK ACCESS : full portfolio in plain HTML (SEO + screen readers) -->
-  <div id="quick-access">
-  <section id="education" aria-labelledby="education-title">
-    <h2 id="education-title">Education Academy</h2>
-    <article class="card">
-      <h3>Bachelor of Science in Computer Science and Engineering</h3>
-      <p><strong>Bangladesh Army University of Engineering &amp; Technology (BAUET)</strong> · Jun 2023 – Jun 2027 · Final semester</p>
-      <p>Relevant coursework and academic achievements will be added here via the admin panel — none are listed yet, and none have been invented.</p>
-    </article>
-  </section>
-
-  <section id="experience" aria-labelledby="experience-title">
-    <h2 id="experience-title">Career City — Experience &amp; Leadership</h2>
-    <div class="cards" id="experience-list">
-      <article class="card" data-search="manydial business development manager intern ecommerce call automation cod odoo crm sales">
-        <h3>Business Development Manager Intern — ManyDial</h3>
-        <p class="dates">1 Apr – 31 Jul 2026</p>
-        <p>Business development internship in e-commerce call automation.</p>
-        <h4>Responsibilities</h4><ul><li>Worked with API-based COD confirmation, cancellation and order-status workflows</li><li>Worked in Odoo CRM on sales and customer workflows</li><li>Business development and client outreach for e-commerce merchants</li></ul>
-        <h4>Achievements</h4><ul><li>Approximately BDT 150,000 in sales during the internship</li></ul>
-        <p class="fineprint">Worked <em>with</em> the /v1/portal/callerId and /v1/portal/call/dispatch endpoints — never built them. API development is not claimed here.</p>
-      </article>
-      <article class="card" data-search="hult prize bauet chief of operations startup coordination sponsorship judge">
-        <h3>Chief of Operations, BAUET Organizing Committee — Hult Prize at BAUET</h3>
-        <p class="dates">2026–27 term · Progression: Executive Officer → Deputy Head → Head of Startup Coordination Team → Chief of Operations</p>
-        <h4>Responsibilities</h4><ul><li>Organizational development of the BAUET Hult Prize committee</li><li>Sponsorship outreach</li><li>External judge engagement</li><li>Startup ecosystem activities and startup coordination</li></ul>
-      </article>
-      <article class="card" data-search="dhulikona managing director startup operations marketing engagement">
-        <h3>Managing Director — Dhulikona Bangladesh</h3>
-        <p class="dates">Mar 2024 – Jan 2025</p>
-        <p>Led operations, management and marketing.</p>
-        <h4>Achievements</h4><ul><li>+20% public engagement</li></ul>
-        <p class="fineprint">Managing Director — not founder.</p>
-      </article>
-      <article class="card" data-search="brain bee advisor competition campus ambassador 500 participants">
-        <h3>Advisor — Bangladesh Brain Bee</h3>
-        <p class="dates">May 2026 – Present</p>
-        <p>Advisor for the Brain Bee competition; coordinates organizers and Campus Ambassadors.</p>
-        <h4>Achievements</h4><ul><li>Approximately 500 participants in an online competition</li></ul>
-      </article>
-      <article class="card" data-search="nuralis ai product designer intern figma social media design">
-        <h3>Product Designer Intern — Nuralis AI</h3>
-        <p class="dates">Nov 2024 – Jan 2025</p>
-        <p>Product design internship: social media content, product presentation and user-focused design.</p>
-      </article>
-      <article class="card" data-search="futuregen assistant director graphics marketing best employee engagement">
-        <h3>Assistant Director of Graphics — Futuregen Bangladesh</h3>
-        <p class="dates">Dec 2021 – Dec 2022</p>
-        <p>Designed marketing materials and promotional content.</p>
-        <h4>Achievements</h4><ul><li>+15% engagement</li><li>Best Employee award</li></ul>
-      </article>
-      <article class="card" data-search="inception games campus ambassador esports game development">
-        <h3>BAUET Campus Ambassador — Inception Games Ltd.</h3>
-        <p class="dates">Dates not supplied — to be added via admin</p>
-        <p>Campus Ambassador; involvement in game development, esports ecosystem development and technology initiatives. Built a talent plan for Inception Games in November 2026.</p>
-      </article>
-    </div>
-  </section>
-
-  <section id="skills" aria-labelledby="skills-title">
-    <h2 id="skills-title">Innovation Lab — Skills</h2>
-    <div class="skill-grid">
-      <article class="card"><h3>Programming and Development</h3><ul class="tags"><li>Python</li><li>C++</li><li>Golang</li><li>JavaScript</li><li>HTML</li><li>CSS</li><li>Backend Development</li><li>API Integration</li><li>Git and GitHub</li></ul></article>
-      <article class="card"><h3>Data and AI</h3><ul class="tags"><li>Data Analysis</li><li>Data Processing</li><li>Feature Engineering</li><li>Predictive Modeling</li><li>Machine Learning</li><li>Model Evaluation</li><li>AI Tools and LLMs</li><li>Geospatial Data Analysis</li><li>Scientific Computing</li></ul></article>
-      <article class="card"><h3>Business and Management</h3><ul class="tags"><li>Business Development</li><li>Product Management</li><li>Project Management</li><li>Business Strategy</li><li>Market Research</li><li>Sales and Marketing</li><li>Partnership Development</li><li>Startup Operations</li><li>Team Leadership</li><li>Stakeholder Management</li></ul></article>
-    </div>
-    <p class="fineprint">Skills are editable in the admin panel — categories and items can be added, removed and reordered without code.</p>
-  </section>
-
-  <section id="projects" aria-labelledby="projects-title">
-    <h2 id="projects-title">Project Island</h2>
-    <div class="cards">
-      <article class="card" data-search="lupus cortex urban intelligence smart city wellbeing geospatial machine learning rag nasa 3d city builder">
-        <h3>Lupus Cortex</h3>
-        <p class="tagline">AI-powered urban intelligence and smart-city wellbeing platform</p>
-        <p>Uses geospatial and environmental data analysis, machine learning and predictive analytics, with RAG-based AI interaction, NASA Earth observation integrations and a 3D City Builder, plus research-oriented reporting and visualization. For urban planners and researchers.</p>
-        <p><strong>Technologies:</strong> Python, Machine Learning, Geospatial Data Analysis, RAG / LLMs, NASA Earth Observation Data, 3D City Builder, JavaScript</p>
-        <p><a href="https://lupuscortexdata.tech">Live site: lupuscortexdata.tech</a> · <a href="https://github.com/rakatashraf/lupus-cortex-project">GitHub: rakatashraf/lupus-cortex-project</a></p>
-        <p class="fineprint">Results, methodology and roadmap are to be added via admin — no metrics are claimed here.</p>
-      </article>
-      <article class="card" data-search="agrifusion bd agriculture nasa satellite crop soil moisture vegetation farmer bangladesh">
-        <h3>AgriFusion BD</h3>
-        <p class="tagline">Agricultural intelligence platform for Bangladesh</p>
-        <p>Integrates NASA satellite data for crop monitoring and agricultural risk analysis, with predictive soil moisture and vegetation analysis and a farmer-focused interface for Bangladesh.</p>
-        <p><strong>Technologies:</strong> Python, NASA Satellite Data, Predictive Modeling, Geospatial Data Analysis, JavaScript</p>
-        <p><a href="https://rakatashraf.github.io/AgriFusionBD/">Live site: rakatashraf.github.io/AgriFusionBD/</a> · <a href="https://github.com/rakatashraf/AgriFusionBD">GitHub: rakatashraf/AgriFusionBD</a></p>
-        <p class="fineprint">Results, methodology and roadmap are to be added via admin — no yield or accuracy figures are claimed here.</p>
-      </article>
-    </div>
-  </section>
-
-  <section id="research" aria-labelledby="research-title">
-    <h2 id="research-title">Research Library</h2>
-    <h3>Research interests</h3>
-    <ul class="tags"><li>AI safety and governance</li><li>Responsible AI</li><li>Usable security and privacy</li><li>Human-centered technology</li><li>Geospatial intelligence</li><li>Earth and planetary sciences</li><li>Technology startups</li><li>Global business and management</li><li>Product innovation</li></ul>
-    <h3>Publications &amp; research</h3>
-    <p class="empty-state">No papers, research proposals or conference records have been added yet. This section is a placeholder — add records via the admin panel when they exist. Nothing here is invented.</p>
-    <h3>Certifications</h3>
-    <div class="cards">
-      <article class="card"><h4>Introduction to Software Product Management</h4><p>University of Alberta, via Coursera · Completed 26 Feb 2025 · Online non-credit course. Instructor: Kenny Wong, Associate Professor, Computing Science.</p><p><a href="https://coursera.org/verify/G6KFWOFPCBV8">Verify on Coursera: G6KFWOFPCBV8</a></p></article>
-      <article class="card"><h4>Mastering Data Analysis in Excel</h4><p>Duke University, via Coursera · Completed 23 Mar 2025 · Online non-credit course.</p><p><a href="https://coursera.org/verify/WV5WM1X11AGZ">Verify on Coursera: WV5WM1X11AGZ</a></p></article>
-      <article class="card"><h4>Agile with Atlassian Jira</h4><p>Atlassian, via Coursera · Completed 3 Apr 2025 · Online non-credit course.</p><p><a href="https://coursera.org/verify/RVZ60649PHZY">Verify on Coursera: RVZ60649PHZY</a></p></article>
-    </div>
-  </section>
-
-  <section id="achievements" aria-labelledby="achievements-title">
-    <h2 id="achievements-title">Achievement Mountain</h2>
-    <ul>
-      <li><strong>2nd Runner-Up, Khulna — NASA Space Apps Challenge 2024.</strong> Team placed 2nd runner-up in Khulna and progressed to the global round.</li>
-      <li><strong>2nd Runner-Up — Tech Fair 2025 (Lupus Cortex).</strong></li>
-      <li><strong>Best Employee — Futuregen Bangladesh.</strong> Awarded during the Assistant Director of Graphics role (date not supplied).</li>
-    </ul>
-    <h3>Recommendations &amp; testimonials</h3>
-    <p class="empty-state">No recommendations or testimonials have been added yet. This section is a placeholder — add them via the admin panel when they exist.</p>
-  </section>
-
-  <section id="future" aria-labelledby="future-title">
-    <h2 id="future-title">Future City — Direction</h2>
-    <p>Long-term direction: responsible AI, geospatial intelligence, and building products that matter — across AI safety and governance, usable security and privacy, Earth and planetary sciences, and technology startups. Current learning goals and future projects will be added via the admin panel.</p>
-  </section>
-
-  <section id="contact" aria-labelledby="contact-title">
-    <h2 id="contact-title">Contact Station</h2>
-    <ul class="contact-list">
-      <li>Email: <a href="mailto:rakatbinashraf@gmail.com">rakatbinashraf@gmail.com</a></li>
-      <li>Phone: <a href="tel:+8801856066755">+880 18560-66755</a></li>
-      <li>LinkedIn: <a href="https://www.linkedin.com/in/rakatashraf1">linkedin.com/in/rakatashraf1</a></li>
-      <li>GitHub: <a href="https://github.com/rakatashraf">github.com/rakatashraf</a></li>
-    </ul>
-    <p>CV download is a placeholder until the current Bible-format CV PDF is uploaded via the admin panel (Resume manager). The canonical CV is the one-page Bible-format CV — see the project README for the standing rule.</p>
-    <form id="contact-form" action="#" method="post">
-      <label>Your name <input name="name" required autocomplete="name"></label>
-      <label>Your email <input name="email" type="email" required autocomplete="email"></label>
-      <label>Message <textarea name="message" rows="4" required></textarea></label>
-      <button class="btn" type="submit">Send message</button>
-      <p class="fineprint" id="contact-note">Contact form delivery is not wired yet — it needs a Supabase Edge Function (see README § “Still to do”). Until then, please use email or LinkedIn above.</p>
-    </form>
-  </section>
+  <!-- HUD: in-world game controls (not a nav bar) -->
+  <div id="hud" role="toolbar" aria-label="Game controls">
+    <span id="hud-progress">Explored 0 of 7</span>
+    <button id="hud-journal" type="button" title="Open my journal">📖 Journal</button>
+    <button id="hud-goals" type="button" title="Look at the whiteboard">✓ Goals</button>
+    <button id="hud-phone" type="button" title="Contact me">☏ Phone</button>
+    <button id="hud-sound" type="button" title="Toggle sound">♪ Sound on</button>
+    <button id="hud-settings" type="button" title="Settings">⚙ Settings</button>
+    <button id="hud-help" type="button" title="How to play">? Help</button>
   </div>
-</main>
 
-<footer>
-  <p>© 2026 Rakat Bin Ashraf · Rajshahi, Bangladesh · Built as an interactive 2D RPG portfolio on GitHub Pages + Supabase (free tier). All game art is original — no copyrighted game assets are used.</p>
-  <p><a href="#top">Back to top</a> · <a href="sitemap.xml">Sitemap</a></p>
-</footer>
+  <!-- Simulated desktop OS -->
+  <div id="os-overlay" class="hidden" role="dialog" aria-label="Rakat's computer">
+    <div id="os-menubar">
+      <div class="os-menu"><button type="button">System</button>
+        <div class="os-dropdown">
+          <button type="button" data-action="about">About This Room</button>
+          <button type="button" data-action="return">Return to Room</button>
+        </div>
+      </div>
+      <div class="os-menu"><button type="button">File</button>
+        <div class="os-dropdown">
+          <button type="button" data-action="close-window">Close Window</button>
+        </div>
+      </div>
+      <div class="os-menu"><button type="button">View</button>
+        <div class="os-dropdown">
+          <button type="button" data-action="help">How this works</button>
+        </div>
+      </div>
+      <div class="os-menu"><button type="button">Window</button>
+        <div class="os-dropdown">
+          <button type="button" data-action="return">Return to Room</button>
+        </div>
+      </div>
+      <div class="os-menu"><button type="button">Help</button>
+        <div class="os-dropdown">
+          <button type="button" data-action="help">How this works</button>
+          <button type="button" data-action="about">About This Room</button>
+        </div>
+      </div>
+      <span id="os-clock" aria-label="Time"></span>
+    </div>
+    <div id="os-desktop">
+      <button type="button" class="os-icon" data-section="projects"><span class="os-icon-glyph">▦</span><span>My Projects</span></button>
+      <button type="button" class="os-icon" data-section="experience"><span class="os-icon-glyph">▤</span><span>Work Experience</span></button>
+      <button type="button" class="os-icon" data-section="research"><span class="os-icon-glyph">❖</span><span>Research</span></button>
+      <button type="button" class="os-icon" data-section="resume"><span class="os-icon-glyph">✎</span><span>Résumé</span></button>
+      <button type="button" class="os-icon" data-section="github"><span class="os-icon-glyph">GH</span><span>GitHub</span></button>
+      <div id="os-window">
+        <div id="os-window-bar">
+          <span id="os-window-title">My Projects</span>
+          <button id="os-window-close" type="button" aria-label="Close window">✕</button>
+        </div>
+        <div id="os-window-main">
+          <div id="os-sidebar"></div>
+          <div id="os-window-body"></div>
+        </div>
+        <div id="os-status">Ready.</div>
+      </div>
+    </div>
+    <button id="os-return" type="button">Return to Room</button>
+  </div>
 
-<script src="https://cdn.jsdelivr.net/npm/phaser@3.80.1/dist/phaser.min.js"></script>
+  <!-- Panels: journal, whiteboard, posters, phone, settings, help -->
+  <div id="panel-overlay" class="hidden">
+    <section class="panel book hidden" data-panel="journal" role="dialog" aria-label="My journal">
+      <button class="panel-close" type="button" data-close-panel aria-label="Close journal">✕</button>
+      <div class="book-pages">
+        <div class="book-page" id="journal-left"></div>
+        <div class="book-page" id="journal-right"></div>
+      </div>
+      <div class="book-nav">
+        <button id="journal-prev" type="button">← Prev</button>
+        <span id="journal-page-label">Page 1 of 2</span>
+        <button id="journal-next" type="button">Next →</button>
+      </div>
+    </section>
+
+    <section class="panel board hidden" data-panel="whiteboard" role="dialog" aria-label="Goals whiteboard">
+      <button class="panel-close" type="button" data-close-panel aria-label="Close whiteboard">✕</button>
+      <h3>Goals</h3>
+      <ul id="whiteboard-list"></ul>
+      <p id="whiteboard-progress"></p>
+      <p class="panel-note">Tap a goal to check it off. This is the real list — the only one.</p>
+    </section>
+
+    <section class="panel wall hidden" data-panel="posters" role="dialog" aria-label="Research posters">
+      <button class="panel-close" type="button" data-close-panel aria-label="Close posters">✕</button>
+      <h3>What I'm thinking about</h3>
+      <div id="posters-grid"></div>
+    </section>
+
+    <section class="panel phone-panel hidden" data-panel="phone" role="dialog" aria-label="Contact">
+      <button class="panel-close" type="button" data-close-panel aria-label="Close phone">✕</button>
+      <h3>Reach me</h3>
+      <div id="phone-rows"></div>
+      <form id="contact-form">
+        <label>Name <input name="name" type="text" autocomplete="name" required></label>
+        <label>Email <input name="email" type="email" autocomplete="email" required></label>
+        <label>Message <textarea name="message" rows="3" required></textarea></label>
+        <button type="submit">Send message</button>
+        <p id="contact-note" role="status"></p>
+      </form>
+    </section>
+
+    <section class="panel card hidden" data-panel="settings" role="dialog" aria-label="Settings">
+      <button class="panel-close" type="button" data-close-panel aria-label="Close settings">✕</button>
+      <h3>Settings</h3>
+      <button id="setting-sound" type="button">Sound: On</button>
+      <button id="setting-motion" type="button">Reduce motion: Off</button>
+      <div class="setting-row">Text speed:
+        <button type="button" data-text-speed="slow">Slow</button>
+        <button type="button" data-text-speed="normal" class="active">Normal</button>
+        <button type="button" data-text-speed="fast">Fast</button>
+      </div>
+      <button id="setting-restart" type="button">Restart the visit (clear save)</button>
+    </section>
+
+    <section class="panel card hidden" data-panel="help" role="dialog" aria-label="How to play">
+      <button class="panel-close" type="button" data-close-panel aria-label="Close help">✕</button>
+      <h3>How to play</h3>
+      <ul>
+        <li><strong>Click anywhere</strong> and I'll walk over there.</li>
+        <li><strong>Hover over things</strong> to see what they are — then click them.</li>
+        <li><strong>The computer</strong> opens my desktop: projects, experience, research, résumé.</li>
+        <li><strong>The journal</strong> (bookshelf) holds my skills and milestones.</li>
+        <li><strong>The whiteboard</strong> is my real goals list — tap to check one off.</li>
+        <li><strong>The door</strong> ends the visit — that's where you say goodbye.</li>
+        <li><strong>Esc</strong> closes any window. Your progress is saved on this device.</li>
+      </ul>
+    </section>
+  </div>
+
+  <!-- Loading screen -->
+  <div id="loading-screen" role="dialog" aria-label="Loading">
+    <h1>MY WORLD</h1>
+    <p class="loading-sub">Rakat Bin Ashraf — a hand-drawn room that is also a portfolio</p>
+    <div id="loading-bar"><div id="loading-bar-fill"></div></div>
+    <p id="loading-label">Loading the room…</p>
+    <p id="loading-error" class="hidden">The room image didn't load — check your connection and refresh the page. Everything else is ready.</p>
+    <button id="enter-room" type="button" disabled>Enter the room</button>
+    <button id="continue-game" type="button" class="hidden" disabled>Continue where I left off</button>
+    <p class="loading-note">Sound on recommended · Click to walk · No tracking, no accounts</p>
+    <p class="rotate-hint">Tip: this room is widest in landscape — rotate your phone for the full view.</p>
+  </div>
+</div>
 <script src="js/supabase-config.js"></script>
 <script src="js/supabase.js"></script>
 <script src="js/content.js"></script>
+<script src="js/dialogue.js"></script>
+<script src="js/os.js"></script>
+<script src="js/panels.js"></script>
 <script src="js/game.js"></script>
 </body>
 </html>
