@@ -1,0 +1,419 @@
+/* 3d.css — dark premium theme for the immersive 3D portfolio.
+   Palette: charcoal #2E3138, midnight blue #0B1B3A, warm amber #FFB45E. */
+
+:root {
+  --charcoal: #2e3138;
+  --charcoal-deep: #1c1e24;
+  --midnight: #0b1b3a;
+  --midnight-soft: #12244d;
+  --amber: #ffb45e;
+  --amber-deep: #e89b3c;
+  --ink: #f2ede3;
+  --muted: #b9b3a6;
+  --panel: rgba(20, 23, 32, 0.92);
+  --panel-solid: #171a21;
+  --border: rgba(255, 180, 94, 0.28);
+  --radius: 14px;
+}
+
+* { box-sizing: border-box; }
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+  background: var(--midnight);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+a { color: var(--amber); }
+a:hover { color: #ffd08a; }
+
+button { font: inherit; color: inherit; }
+button:focus-visible,
+a:focus-visible,
+select:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: fixed;
+  top: -48px;
+  left: 12px;
+  z-index: 100;
+  background: var(--amber);
+  color: #1c1e24;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: top 0.15s ease;
+}
+.skip-link:focus { top: 12px; }
+
+#app { position: fixed; inset: 0; }
+
+#scene-container {
+  position: absolute;
+  inset: 0;
+}
+#scene-container canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+
+/* ---------- buttons ---------- */
+.btn {
+  display: inline-block;
+  background: var(--charcoal);
+  border: 1px solid var(--border);
+  color: var(--ink);
+  border-radius: 10px;
+  padding: 10px 16px;
+  cursor: pointer;
+  text-decoration: none;
+  text-align: center;
+}
+.btn:hover { border-color: var(--amber); }
+.btn.primary { background: var(--amber); border-color: var(--amber); color: #1c1e24; font-weight: 700; }
+.btn.primary:hover { background: #ffc87e; }
+.btn.small { padding: 6px 10px; font-size: 0.85rem; border-radius: 8px; }
+
+.skip-intro {
+  position: absolute;
+  right: 16px;
+  bottom: 76px;
+  z-index: 20;
+}
+/* .btn sets display:inline-block, which beats the UA [hidden] rule —
+   without this the Skip intro button stays visible through the tour. */
+.skip-intro[hidden] {
+  display: none;
+}
+
+/* ---------- overlays ---------- */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(5, 10, 24, 0.82);
+}
+.overlay[hidden] { display: none; }
+
+.overlay-card {
+  max-width: 560px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: var(--panel-solid);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px;
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.55);
+}
+.overlay-card h1 { margin: 0 0 10px; font-size: 1.6rem; }
+.overlay-card p { color: var(--ink); }
+.overlay-card ul { padding-left: 20px; }
+
+.brand {
+  margin: 0;
+  letter-spacing: 0.22em;
+  font-weight: 800;
+  color: var(--amber);
+  font-size: 0.85rem;
+}
+.brand-sub { margin: 4px 0 16px; color: var(--muted); }
+.fine-print { font-size: 0.8rem; color: var(--muted); }
+
+.spinner {
+  width: 36px;
+  height: 36px;
+  margin: 18px auto;
+  border: 4px solid var(--charcoal);
+  border-top-color: var(--amber);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.mode-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 20px 0;
+}
+
+/* ---------- HUD ---------- */
+#hud {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 30;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 10px 16px;
+  padding: 12px 16px;
+  background: linear-gradient(to bottom, rgba(5, 10, 24, 0.85), rgba(5, 10, 24, 0));
+  pointer-events: none;
+}
+#hud > * { pointer-events: auto; }
+
+.hud-identity p { margin: 0; }
+#hud-name { font-weight: 800; font-size: 1.05rem; letter-spacing: 0.02em; }
+#hud-zone { color: var(--amber); font-size: 0.9rem; }
+
+.tour-progress { display: flex; align-items: center; gap: 8px; min-width: 180px; }
+.tour-progress[hidden] { display: none; }
+.tour-progress-track {
+  flex: 1;
+  height: 8px;
+  background: var(--charcoal);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.tour-progress-fill { height: 100%; width: 0; background: var(--amber); transition: width 0.4s ease; }
+#tour-progress-text { font-size: 0.8rem; color: var(--muted); white-space: nowrap; }
+
+#zone-menu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  flex: 1;
+  min-width: 200px;
+}
+.zone-btn {
+  background: var(--panel);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 0.82rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.zone-btn:hover { border-color: var(--amber); }
+.zone-btn.active { background: var(--amber); color: #1c1e24; font-weight: 700; border-color: var(--amber); }
+
+.hud-actions { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+.quality-label { font-size: 0.82rem; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+.quality-label select {
+  background: var(--charcoal);
+  color: var(--ink);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 6px 8px;
+}
+
+/* ---------- tour controls ---------- */
+/* Above the dialogue panel (which spans ~64–184px from the bottom) so the
+   tour buttons stay clickable while a line is on screen. */
+.tour-controls {
+  position: absolute;
+  left: 50%;
+  bottom: 200px;
+  transform: translateX(-50%);
+  z-index: 30;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 12px;
+}
+.tour-controls[hidden] { display: none; }
+
+/* ---------- dialogue panel ---------- */
+.dialogue-panel {
+  position: absolute;
+  left: 50%;
+  bottom: 64px;
+  transform: translateX(-50%);
+  /* Above the mode-select overlay (z 60) so the welcome line is visible
+     while the user picks a mode. */
+  z-index: 70;
+  width: min(620px, calc(100% - 24px));
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 18px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+}
+.dialogue-panel[hidden] { display: none; }
+.dialogue-name { margin: 0 0 4px; color: var(--amber); font-weight: 800; }
+.dialogue-text { margin: 0; min-height: 1.5em; }
+.dialogue-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 10px; }
+
+/* ---------- zone panel ---------- */
+.zone-panel {
+  position: absolute;
+  top: 92px;
+  right: 16px;
+  z-index: 30;
+  width: min(380px, calc(100% - 32px));
+  max-height: calc(100% - 220px);
+  overflow-y: auto;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+}
+.zone-panel[hidden] { display: none; }
+.zone-panel-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.zone-panel-head h2 { margin: 0; font-size: 1.2rem; }
+.zone-panel-body h3 { margin: 18px 0 6px; color: var(--amber); font-size: 0.95rem; }
+.zone-panel-body p { margin: 8px 0; }
+.zone-panel-body ul { padding-left: 20px; margin: 8px 0; }
+.zone-panel-body li { margin-bottom: 6px; }
+.panel-role { color: var(--amber); font-weight: 600; }
+.muted { color: var(--muted); }
+.empty-state { color: var(--muted); font-style: italic; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip {
+  background: var(--midnight-soft);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: 0.82rem;
+}
+.exp-list { list-style: none; padding-left: 0; }
+.exp-list > li { border-left: 3px solid var(--amber); padding-left: 12px; margin-bottom: 16px; }
+.links { font-size: 0.9rem; }
+
+/* ---------- minimap ---------- */
+.minimap {
+  position: absolute;
+  left: 16px;
+  bottom: 64px;
+  z-index: 30;
+  width: 132px;
+  height: 100px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+.minimap-label {
+  position: absolute;
+  top: 4px;
+  left: 8px;
+  font-size: 0.6rem;
+  letter-spacing: 0.18em;
+  color: var(--muted);
+}
+.minimap-zone {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid #fff;
+  background: var(--amber);
+  cursor: pointer;
+}
+.minimap-avatar {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid var(--amber);
+  box-shadow: 0 0 8px rgba(255, 180, 94, 0.9);
+  pointer-events: none;
+  transition: left 0.15s linear, top 0.15s linear;
+}
+
+/* ---------- joystick ---------- */
+.joystick {
+  position: absolute;
+  left: 20px;
+  bottom: 180px;
+  z-index: 30;
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  background: rgba(20, 23, 32, 0.6);
+  border: 1px solid var(--border);
+  touch-action: none;
+}
+.joystick[hidden] { display: none; }
+.joystick-knob {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--amber);
+  transform: translate(-50%, -50%);
+}
+
+/* ---------- footer ---------- */
+#site-footer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 25;
+  padding: 8px 16px;
+  background: rgba(5, 10, 24, 0.75);
+  font-size: 0.78rem;
+  color: var(--muted);
+  text-align: center;
+}
+#site-footer p { margin: 0; }
+
+/* ---------- reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .spinner { animation: none; }
+  .tour-progress-fill { transition: none; }
+  .minimap-avatar { transition: none; }
+}
+
+/* ---------- mobile (390px) ---------- */
+@media (max-width: 640px) {
+  #hud {
+    padding: 8px 10px;
+    gap: 6px 8px;
+    background: linear-gradient(to bottom, rgba(5, 10, 24, 0.92), rgba(5, 10, 24, 0.55));
+  }
+  #hud-name { font-size: 0.95rem; }
+  #hud-zone { font-size: 0.8rem; }
+  #zone-menu {
+    order: 3;
+    flex-basis: 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .hud-actions { margin-left: 0; }
+  .quality-label { display: none; }
+  .tour-progress { min-width: 140px; flex: 1; }
+
+  .zone-panel {
+    top: auto;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    max-height: 52vh;
+    border-radius: 16px 16px 0 0;
+  }
+  .dialogue-panel { bottom: 120px; }
+  .tour-controls { bottom: 190px; width: 100%; }
+
+  .minimap { display: none; }
+  .joystick { bottom: 200px; left: 16px; }
+  .skip-intro { bottom: 140px; right: 12px; }
+  #site-footer { font-size: 0.7rem; padding: 6px 10px; }
+  .overlay-card { padding: 20px; }
+}

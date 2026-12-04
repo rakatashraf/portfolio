@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Rakat Bin Ashraf — an immersive 3D room tour of my work: projects, experience, achievements, skills and goals.">
+  <title>Rakat Bin Ashraf — 3D Room</title>
+  <link rel="stylesheet" href="css/3d.css">
+  <script type="importmap">
+  { "imports": { "three": "./vendor/three.module.js" } }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#zone-menu">Skip to zone menu</a>
+
+  <!-- Loading screen -->
+  <div id="loading-screen" class="overlay" role="status" aria-live="polite">
+    <div class="overlay-card">
+      <p class="brand">RAKAT BIN ASHRAF</p>
+      <p class="brand-sub">Product · Data · AI</p>
+      <div class="spinner" aria-hidden="true"></div>
+      <p id="loading-status">Loading my 3D room…</p>
+    </div>
+  </div>
+
+  <!-- WebGL failure fallback -->
+  <div id="webgl-fallback" class="overlay" hidden>
+    <div class="overlay-card">
+      <h1>3D view unavailable</h1>
+      <p>Your browser or device could not start WebGL, so the 3D room can't load here.</p>
+      <p>The full portfolio is available in the classic 2D view.</p>
+      <a class="btn primary" href="../index.html">Open Quick Portfolio</a>
+    </div>
+  </div>
+
+  <!-- Intro mode select -->
+  <div id="mode-select" class="overlay" hidden>
+    <div class="overlay-card mode-card">
+      <p class="brand">RAKAT BIN ASHRAF</p>
+      <h1>Welcome to my room</h1>
+      <p>Walk through the things I've built, or explore freely at your own pace.</p>
+      <div class="mode-buttons">
+        <button type="button" id="btn-mode-tour" class="btn primary">Guided Tour</button>
+        <button type="button" id="btn-mode-explore" class="btn">Explore My Room</button>
+        <a id="btn-mode-quick" class="btn" href="../index.html">Quick Portfolio</a>
+      </div>
+      <p class="fine-print">Stylized 3D avatar inspired by my reference — not a photorealistic scan.</p>
+    </div>
+  </div>
+
+  <!-- Help overlay -->
+  <div id="help-overlay" class="overlay" hidden role="dialog" aria-modal="true" aria-labelledby="help-title">
+    <div class="overlay-card">
+      <h1 id="help-title">How to explore</h1>
+      <ul>
+        <li><strong>Guided Tour:</strong> I'll walk you through 8 stops in my room.</li>
+        <li><strong>Explore:</strong> move with WASD or arrow keys, or use the joystick on touch screens.</li>
+        <li><strong>Click / tap</strong> the floor to walk there, or click an object to open its story.</li>
+        <li><strong>Drag</strong> to look around the room a little.</li>
+        <li><strong>Keys:</strong> Esc closes panels · M sound on/off · F fullscreen · H this help.</li>
+      </ul>
+      <p class="fine-print">Stylized 3D avatar inspired by my reference — not a photorealistic scan.</p>
+      <button type="button" id="btn-close-help" class="btn primary">Close</button>
+    </div>
+  </div>
+
+  <main id="app">
+    <!-- 3D canvas mount -->
+    <div id="scene-container" aria-label="3D room view"></div>
+
+    <!-- Skip intro (visible during the cinematic) -->
+    <button type="button" id="btn-skip-intro" class="btn skip-intro">Skip intro</button>
+
+    <!-- HUD -->
+    <header id="hud" aria-label="Portfolio controls">
+      <div class="hud-identity">
+        <p id="hud-name">Rakat Bin Ashraf</p>
+        <p id="hud-zone" aria-live="polite">Loading…</p>
+      </div>
+      <div id="tour-progress" class="tour-progress" hidden>
+        <div class="tour-progress-track">
+          <div id="tour-progress-fill" class="tour-progress-fill"></div>
+        </div>
+        <span id="tour-progress-text">Stop 1 of 8</span>
+      </div>
+      <nav id="zone-menu" aria-label="Room zones"></nav>
+      <div class="hud-actions">
+        <button type="button" id="btn-mute" class="btn small" aria-pressed="false">Sound: Off</button>
+        <label class="quality-label" for="quality-select">Quality
+          <select id="quality-select">
+            <option value="Auto" selected>Auto</option>
+            <option value="Low">Low</option>
+            <option value="Medium">Medium</option>
+            <option value="High">High</option>
+          </select>
+        </label>
+        <button type="button" id="btn-fullscreen" class="btn small">Fullscreen</button>
+        <button type="button" id="btn-help" class="btn small" aria-label="Help">?</button>
+      </div>
+    </header>
+
+    <!-- Tour controls -->
+    <div id="tour-controls" class="tour-controls" hidden>
+      <button type="button" id="btn-tour-prev" class="btn small">← Back</button>
+      <button type="button" id="btn-tour-pause" class="btn small">Pause</button>
+      <button type="button" id="btn-tour-next" class="btn small primary">Next →</button>
+      <button type="button" id="btn-tour-replay" class="btn small">Replay stop</button>
+      <button type="button" id="btn-tour-skip" class="btn small">Skip tour</button>
+      <button type="button" id="btn-tour-exit" class="btn small">Explore freely</button>
+    </div>
+
+    <!-- Dialogue panel -->
+    <section id="dialogue-panel" class="dialogue-panel" aria-live="polite" hidden>
+      <p class="dialogue-name" data-dialogue-name>Rakat</p>
+      <p class="dialogue-text" data-dialogue-text></p>
+      <div class="dialogue-actions">
+        <button type="button" id="btn-dialogue-next" class="btn small primary">Continue</button>
+        <button type="button" id="btn-dialogue-close" class="btn small" aria-label="Close dialogue">✕</button>
+      </div>
+    </section>
+
+    <!-- Zone content panel -->
+    <aside id="zone-panel" class="zone-panel" aria-label="Zone details" hidden>
+      <div class="zone-panel-head">
+        <h2 id="zone-panel-title"></h2>
+        <button type="button" id="btn-close-panel" class="btn small" aria-label="Close panel">✕</button>
+      </div>
+      <div id="zone-panel-body" class="zone-panel-body"></div>
+    </aside>
+
+    <!-- Minimap -->
+    <div id="minimap" class="minimap" role="img" aria-label="Top-down map of the room">
+      <span class="minimap-label">ROOM MAP</span>
+      <span id="minimap-avatar" class="minimap-avatar" aria-hidden="true"></span>
+    </div>
+
+    <!-- Touch joystick -->
+    <div id="joystick" class="joystick" hidden aria-label="Movement joystick">
+      <span id="joystick-knob" class="joystick-knob"></span>
+    </div>
+  </main>
+
+  <footer id="site-footer">
+    <p>Stylized 3D avatar inspired by my reference — not a photorealistic scan. · <a href="../index.html">Quick Portfolio</a></p>
+  </footer>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
