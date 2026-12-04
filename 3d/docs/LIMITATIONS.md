@@ -37,8 +37,8 @@ code** from the two Gemini reference images:
 
 ## Known technical limits
 
-- Vanilla Three.js (CDN, pinned `three@0.160.0`), no build step; the 3D
-  experience requires network access to the CDN and a WebGL-capable browser.
+- Vanilla Three.js (vendored `3d/vendor/three.module.js`, pinned `three@0.160.0`), no build step; the 3D
+  experience has no CDN dependency and loads fully offline (vendored 2026-12-04 after the VM proxy blocked headless-Chromium CDN access).
   Without WebGL it falls back to the Quick Portfolio (the existing `index.html`).
 - No voice narration recordings exist; narration is text dialogue only, with an
   optional WebAudio chime (off by default). No voice cloning is used.
