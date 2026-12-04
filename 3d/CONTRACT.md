@@ -1,8 +1,7 @@
 # 3D build — shared module contract (READ FIRST, all builders)
 
 Work dir: `~/workspace/rpg-portfolio-3d/` (branch copy — NEVER edit `~/workspace/rpg-portfolio/`).
-Stack: vanilla ES modules + Three.js via CDN import map, pinned `three@0.160.0`
-(`https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js` — verified 200).
+Stack: vanilla ES modules + Three.js via import map, pinned `three@0.160.0`, vendored at `3d/vendor/three.module.js` (no CDN dependency since 2026-12-04).
 No React, no bundler, no build step, no new dependencies. All textures are
 canvas-generated in code (no binary assets). All professional content comes from
 `../content.json` (fetch at runtime, `status === 'published'` rows only).
@@ -15,7 +14,7 @@ other whiteboard text from the reference image.
 ## Import map (in 3d/index.html, exact)
 ```html
 <script type="importmap">
-{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
+{ "imports": { "three": "./vendor/three.module.js" } }
 </script>
 ```
 Every JS module: `import * as THREE from 'three';` — no other imports except
