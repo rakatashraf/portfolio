@@ -1,349 +1,586 @@
-/* game.js — Rakat World, Phaser 3 top-down village (Slice 2).
-   All art is generated procedurally at runtime (no external tiles, no
-   copyrighted assets). The player sprite is assets/rakat-sprite.png:
-   10 rows x 3 frames of 32x48 — Option C palette (navy sweater, white
-   collar, dark jeans, white sneakers), built by scripts/build_sprite.py:
-   rows 0-3 walk down/left/right/up (frame 0 idle, 1-2 walk; run reuses
-   the walk cycle faster), rows 4-9 talk / think / celebrate / wave /
-   jump / interact. See assets/CHARACTER.md.
-   The game NEVER gates content: every district links to the plain-HTML
-   section of the same name, and Quick Access Mode works without it. */
+/* game.js — engine for MY WORLD.
+   Vanilla canvas 2D + DOM overlays (deliberate: no engine, no CDN, no vendor
+   binary — see 2d/docs/CONTRACT.md). Follows develop-web-game (small deltas,
+   render_game_to_text + advanceTime, Playwright verification), game-designer
+   (core loop: click -> walk -> talk/panel), game-universe-studio (manifest),
+   audio-design (synthesized Web Audio cues, gain <= 0.2). */
 (function () {
   "use strict";
-  var REDUCED = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var dialogueEl = document.getElementById("dialogue");
-  var dialogueText = document.getElementById("dialogue-text");
-  var progressEl = document.getElementById("progress");
-  var fallback = document.getElementById("game-fallback");
 
-  var DIALOGUES = (window.RAKAT_CONTENT && window.RAKAT_CONTENT.dialogues) || {
-    welcome: "Hey! Welcome to my world. I'm Rakat. Let's explore what I've been building.",
-    education: "This is the Academy — my BAUET journey and what I'm learning.",
-    experience: "Here you'll find my professional journey, leadership experience, and the organizations I've worked with.",
-    skills: "The Innovation Lab — the tools and skills I actually use. Pick a category to see more.",
-    "projects-lupus": "This is Lupus Cortex, one of my AI-powered urban intelligence projects. Want to explore how it works?",
-    "projects-agrifusion": "This is AgriFusion BD — agricultural intelligence for Bangladesh, built on NASA satellite data.",
-    research: "The Research Library — AI safety, responsible AI, usable security, and geospatial intelligence.",
-    achievements: "Achievement Mountain — competitions and recognition along the way.",
-    future: "Future City — where I'm headed next: responsible AI, geospatial intelligence, and building products that matter.",
-    contact: "Contact Station — the fastest way to reach me is LinkedIn or email. My CV is one click away."
+  /* --- Geometry: stage 1280x720; scene is the room drawn 1699x720;
+     the camera pans x 0..419 and follows Rakat. --- */
+  var STAGE_W = 1280, STAGE_H = 720;
+  var SCENE_W = 1699, SCENE_H = 720;
+  var FLOOR_Y = 655;
+  var CHAR_H = 290;
+  var WALK_SPEED = 140; // scene px per second
+  var SAVE_KEY = "rakatworld-save-v1";
+
+  var canvas, ctx;
+  var images = {}; // room, front, three_quarter, side, back, portrait
+  var loaded = 0, total = 0;
+  var mode = "loading"; // loading | intro | room | os | panel
+  var rafId = null;
+  var lastT = 0;
+  var time = 0; // game clock (seconds)
+  var introT = 0;
+
+  var player = {
+    x: 700, facing: "front", view: "front",
+    moving: false, targetX: null, onArrive: null,
+    bobPhase: 0, glanceT: 0, glanceUntil: 0, sitting: false
   };
-
-  /* Districts: x, y, w, h (world px), label, dialogue key, page anchor */
-  var DISTRICTS = [
-    { id: "home",       x: 700, y: 560, w: 200, h: 120, label: "Home Base",        key: "welcome",            anchor: "#about" },
-    { id: "education",  x: 120, y: 120, w: 220, h: 140, label: "Education Academy", key: "education",         anchor: "#education" },
-    { id: "experience", x: 1180, y: 120, w: 260, h: 140, label: "Career City",     key: "experience",        anchor: "#experience" },
-    { id: "skills",     x: 120, y: 900, w: 220, h: 140, label: "Innovation Lab",   key: "skills",            anchor: "#skills" },
-    { id: "lupus",      x: 620, y: 80,  w: 200, h: 120, label: "Lupus Cortex",     key: "projects-lupus",    anchor: "#projects" },
-    { id: "agrifusion", x: 1180, y: 900, w: 240, h: 140, label: "AgriFusion BD",    key: "projects-agrifusion", anchor: "#projects" },
-    { id: "research",   x: 620, y: 1020, w: 220, h: 120, label: "Research Library", key: "research",         anchor: "#research" },
-    { id: "achievements", x: 1380, y: 560, w: 180, h: 120, label: "Achievement Mt.", key: "achievements",    anchor: "#achievements" },
-    { id: "contact",    x: 60,  y: 560, w: 180, h: 120, label: "Contact Station",  key: "contact",           anchor: "#contact" }
-  ];
-
+  var camera = { x: 0 };
   var visited = {};
-  try { visited = JSON.parse(localStorage.getItem("rakatworld-visited") || "{}"); } catch (e) { visited = {}; }
-  var guideOn = true, paused = false, soundOn = false, volume = 0.5;
-  var audioCtx = null, musicTimer = null, gainNode = null;
+  var settings = { sound: true, textSpeed: "normal", reduceMotion: false };
+  var content = null;
 
-  function updateProgress() {
-    var n = Object.keys(visited).length;
-    if (progressEl) progressEl.textContent = "Districts visited: " + n + " / " + DISTRICTS.length;
-    try { localStorage.setItem("rakatworld-visited", JSON.stringify(visited)); } catch (e) {}
+  var motes = [];
+  for (var i = 0; i < 24; i++) {
+    motes.push({
+      x: 100 + Math.random() * 1500,
+      y: 120 + Math.random() * 500,
+      r: 0.8 + Math.random() * 1.8,
+      speed: 4 + Math.random() * 8,
+      phase: Math.random() * Math.PI * 2,
+      alpha: 0.05 + Math.random() * 0.09
+    });
   }
-  function showDialogue(text) {
-    if (!dialogueEl) return;
-    dialogueText.textContent = text;
-    dialogueEl.hidden = false;
-    playEmote("talk", 1800);
-  }
-  function hideDialogue() { if (dialogueEl) dialogueEl.hidden = true; }
-  var closeBtn = document.getElementById("dialogue-close");
-  if (closeBtn) closeBtn.addEventListener("click", hideDialogue);
 
-  /* --- Tiny WebAudio SFX + optional chiptune loop (no audio files) --- */
-  function beep(freq, dur) {
-    if (!soundOn) return;
+  /* --- Hotspots (scene coords). action: dialogue node id. --- */
+  var HOTSPOTS = [
+    { id: "bed", label: "Bed — About me", rect: [340, 420, 640, 660], approach: 500, node: "bed" },
+    { id: "posters", label: "Posters — Research interests", rect: [290, 240, 470, 420], approach: 400, node: "posters" },
+    { id: "journal", label: "Bookshelf — My journal", rect: [620, 260, 740, 460], approach: 690, node: "journal" },
+    { id: "computer", label: "Computer — Discover my projects", rect: [780, 300, 1010, 480], approach: 890, node: "computer" },
+    { id: "whiteboard", label: "Whiteboard — Explore my goals", rect: [1130, 190, 1290, 420], approach: 1210, node: "whiteboard" },
+    { id: "beanbag", label: "Beanbag — Take a break", rect: [1320, 520, 1500, 660], approach: 1410, node: "beanbag" },
+    { id: "door", label: "Door — Say goodbye", rect: [1460, 280, 1580, 560], approach: 1500, node: "door" }
+  ];
+  var PANEL_TO_HOTSPOT = { os: "computer", journal: "journal", whiteboard: "whiteboard", posters: "posters", phone: "door" };
+
+  /* --- Audio (synthesized, Web Audio only). --- */
+  var audioCtx = null;
+  function ensureAudio() {
+    if (!audioCtx) {
+      try { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { audioCtx = null; }
+    }
+    if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+    return audioCtx;
+  }
+  function playCue(name) {
+    if (!settings.sound) return;
+    var ac = ensureAudio();
+    if (!ac) return;
+    var t = ac.currentTime;
+    function tone(type, f0, f1, dur, gain, delay) {
+      var o = ac.createOscillator(), g = ac.createGain();
+      o.type = type;
+      o.frequency.setValueAtTime(f0, t + (delay || 0));
+      if (f1 && f1 !== f0) o.frequency.exponentialRampToValueAtTime(Math.max(20, f1), t + (delay || 0) + dur);
+      g.gain.setValueAtTime(0, t + (delay || 0));
+      g.gain.linearRampToValueAtTime(gain, t + (delay || 0) + 0.01);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + (delay || 0) + dur);
+      o.connect(g); g.connect(ac.destination);
+      o.start(t + (delay || 0));
+      o.stop(t + (delay || 0) + dur + 0.05);
+    }
+    if (name === "click") tone("square", 880, 660, 0.06, 0.06);
+    else if (name === "footstep") tone("sine", 120 + Math.random() * 20, 70, 0.09, 0.10);
+    else if (name === "page") tone("triangle", 300, 180, 0.12, 0.08);
+    else if (name === "chime") { tone("sine", 880, 880, 0.15, 0.10); tone("sine", 1320, 1320, 0.3, 0.08, 0.12); }
+    else if (name === "farewell") { tone("sine", 660, 660, 0.2, 0.08); tone("sine", 990, 990, 0.35, 0.08, 0.18); }
+  }
+  function roomTone() {
+    if (!settings.sound) return;
+    var ac = ensureAudio();
+    if (!ac || roomTone.started) return;
+    roomTone.started = true;
+    var o = ac.createOscillator(), g = ac.createGain(), lfo = ac.createOscillator(), lg = ac.createGain();
+    o.type = "sine"; o.frequency.value = 55;
+    g.gain.value = 0.015;
+    lfo.type = "sine"; lfo.frequency.value = 0.07;
+    lg.gain.value = 0.008;
+    lfo.connect(lg); lg.connect(g.gain);
+    o.connect(g); g.connect(ac.destination);
+    o.start(); lfo.start();
+  }
+
+  /* --- Save / load --- */
+  function save() {
     try {
-      audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
-      gainNode = gainNode || audioCtx.createGain();
-      gainNode.gain.value = volume * 0.15;
-      gainNode.connect(audioCtx.destination);
-      var o = audioCtx.createOscillator(); o.type = "square"; o.frequency.value = freq;
-      o.connect(gainNode); o.start(); o.stop(audioCtx.currentTime + (dur || 0.12));
+      localStorage.setItem(SAVE_KEY, JSON.stringify({
+        version: 1, visited: visited, playerX: Math.round(player.x), settings: settings
+      }));
     } catch (e) {}
   }
-  function toggleMusic(on) {
-    if (!on) { if (musicTimer) { clearInterval(musicTimer); musicTimer = null; } return; }
-    var notes = [523, 659, 784, 659, 587, 659, 784, 880];
-    var i = 0;
-    musicTimer = setInterval(function () { beep(notes[i++ % notes.length], 0.22); }, 260);
+  function load() {
+    try {
+      var s = JSON.parse(localStorage.getItem(SAVE_KEY) || "null");
+      if (!s) return null;
+      visited = s.visited || {};
+      settings = Object.assign({ sound: true, textSpeed: "normal", reduceMotion: false }, s.settings || {});
+      if (s.playerX) player.x = s.playerX;
+      return s;
+    } catch (e) { return null; }
   }
 
-  /* --- Joystick (touch) --- */
-  var joy = { x: 0, y: 0, active: false };
-  var joyEl = document.getElementById("joystick");
-  if (joyEl) {
-    var stick = joyEl.querySelector(".stick");
-    function joyMove(ev) {
-      var r = joyEl.getBoundingClientRect();
-      var cx = r.left + r.width / 2, cy = r.top + r.height / 2;
-      var dx = (ev.clientX - cx) / (r.width / 2), dy = (ev.clientY - cy) / (r.height / 2);
-      var len = Math.hypot(dx, dy); if (len > 1) { dx /= len; dy /= len; }
-      joy.x = dx; joy.y = dy; joy.active = true;
-      if (stick) stick.style.transform = "translate(" + dx * 32 + "px," + dy * 32 + "px)";
-    }
-    joyEl.addEventListener("pointerdown", function (ev) { joyEl.setPointerCapture(ev.pointerId); joyMove(ev); });
-    joyEl.addEventListener("pointermove", function (ev) { if (joy.active) joyMove(ev); });
-    ["pointerup", "pointercancel"].forEach(function (t) {
-      joyEl.addEventListener(t, function () { joy.x = 0; joy.y = 0; joy.active = false; if (stick) stick.style.transform = ""; });
+  /* --- Asset loading --- */
+  var ASSETS = [
+    ["room", "assets/room.jpg"],
+    ["front", "assets/character/front.png"],
+    ["three_quarter", "assets/character/three_quarter.png"],
+    ["side", "assets/character/side.png"],
+    ["back", "assets/character/back.png"],
+    ["portrait", "assets/rakat-photo.png"]
+  ];
+  function loadAssets(onDone) {
+    total = ASSETS.length;
+    loaded = 0;
+    var bar = document.getElementById("loading-bar-fill");
+    var label = document.getElementById("loading-label");
+    ASSETS.forEach(function (a) {
+      var img = new Image();
+      img.onload = function () {
+        images[a[0]] = img;
+        loaded += 1;
+        if (bar) bar.style.width = Math.round(loaded / total * 100) + "%";
+        if (label) label.textContent = "Loading the room… " + loaded + "/" + total;
+        if (loaded === total) onDone();
+      };
+      img.onerror = function () {
+        // Room image is essential; character views degrade to a silhouette.
+        loaded += 1;
+        if (a[0] === "room") showLoadError();
+        if (loaded === total) onDone();
+      };
+      img.src = a[1];
     });
+  }
+  function showLoadError() {
+    var err = document.getElementById("loading-error");
+    if (err) err.classList.remove("hidden");
+  }
+
+  /* --- Stage scaling (letterboxed 16:9) --- */
+  function fitStage() {
+    var stage = document.getElementById("stage");
+    var scale = Math.min(window.innerWidth / STAGE_W, window.innerHeight / STAGE_H);
+    stage.style.transform = "translate(-50%, -50%) scale(" + scale + ")";
+  }
+
+  /* --- Update / render --- */
+  function update(dt) {
+    time += dt;
+    // walking
+    if (player.moving && player.targetX != null) {
+      var dx = player.targetX - player.x;
+      var step = WALK_SPEED * dt;
+      if (Math.abs(dx) <= step) {
+        player.x = player.targetX;
+        player.moving = false;
+        player.targetX = null;
+        player.view = "front";
+        player.facing = "front";
+        var cb = player.onArrive;
+        player.onArrive = null;
+        if (cb) cb();
+      } else {
+        player.x += Math.sign(dx) * step;
+        player.view = "side";
+        player.facing = dx > 0 ? "right" : "left";
+        var prevStep = Math.floor(player.bobPhase / Math.PI);
+        player.bobPhase += dt * 9;
+        // footstep cue roughly every half-bob
+        if (Math.floor(player.bobPhase / Math.PI) !== prevStep) {
+          playCue("footstep");
+        }
+      }
+    } else if (!settings.reduceMotion) {
+      player.bobPhase += dt * 1.6; // idle breathing
+      // occasional glance around (life-sim beat)
+      if (time > player.glanceT) {
+        player.glanceUntil = time + 2;
+        player.glanceT = time + 11 + Math.random() * 6;
+      }
+      player.view = (time < player.glanceUntil) ? "three_quarter" : "front";
+    }
+    // camera follows
+    var targetCam = Math.max(0, Math.min(SCENE_W - STAGE_W, player.x - STAGE_W / 2));
+    camera.x += (targetCam - camera.x) * Math.min(1, dt * 5);
+    // dust motes drift
+    if (!settings.reduceMotion) {
+      motes.forEach(function (m) {
+        m.y -= m.speed * dt * 0.3;
+        m.x += Math.sin(time * 0.4 + m.phase) * 6 * dt;
+        if (m.y < 100) { m.y = 640; m.x = 100 + Math.random() * 1500; }
+      });
+    }
+    // intro fade
+    if (mode === "intro") {
+      introT += dt;
+      if (introT > 2.1) {
+        mode = "room";
+        startDialogue("welcome");
+      }
+    }
+  }
+
+  function drawWhiteboardPatch() {
+    // The board in the shipped room.jpg is blank; draw the 3 verified goals.
+    // Clipped to the board interior so text can never spill onto the wall.
+    // All coords are scene coords: translate by the camera like the room.
+    var x0 = 1136, y0 = 183, x1 = 1283, y1 = 406;
+    var goals = (window.RakatPanels && window.RakatPanels.goals()) || [];
+    ctx.save();
+    ctx.translate(-camera.x, 0);
+    ctx.beginPath();
+    ctx.rect(x0, y0, x1 - x0, y1 - y0);
+    ctx.clip();
+    ctx.fillStyle = "#2b2b33";
+    ctx.font = "bold 14px Georgia, serif";
+    ctx.fillText("Goals", x0 + 8, y0 + 19);
+    ctx.font = "10px 'Segoe Print','Bradley Hand','Comic Sans MS',cursive";
+    var y = y0 + 40;
+    goals.forEach(function (g) {
+      ctx.strokeStyle = "#2b2b33";
+      ctx.lineWidth = 1.2;
+      ctx.strokeRect(x0 + 8, y - 8, 9, 9);
+      ctx.fillStyle = "#2b2b33";
+      var lines = wrapText(g.text, 104);
+      lines.forEach(function (ln, i) { ctx.fillText(ln, x0 + 22, y + i * 11); });
+      y += 11 * lines.length + 13;
+    });
+    ctx.restore();
+  }
+  function wrapText(text, maxW) {
+    var words = text.split(" ");
+    var lines = [], cur = "";
+    words.forEach(function (w) {
+      var t = cur ? cur + " " + w : w;
+      if (ctx.measureText(t).width > maxW && cur) { lines.push(cur); cur = w; }
+      else cur = t;
+    });
+    if (cur) lines.push(cur);
+    return lines;
+  }
+
+  function drawCharacter() {
+    var img = images[player.view] || images.front;
+    if (!img) {
+      // silhouette fallback if a view failed to load
+      ctx.save();
+      ctx.fillStyle = "#2b2b33";
+      ctx.beginPath();
+      ctx.ellipse(player.x - camera.x, FLOOR_Y - 140, 42, 140, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+      return;
+    }
+    var scale = (player.sitting ? CHAR_H * 0.78 : CHAR_H) / img.naturalHeight;
+    var w = img.naturalWidth * scale;
+    var h = player.sitting ? CHAR_H * 0.78 : CHAR_H;
+    var bob = settings.reduceMotion ? 0 : Math.sin(player.bobPhase) * (player.moving ? 5 : 1.5);
+    var tilt = settings.reduceMotion ? 0 : (player.moving ? Math.sin(player.bobPhase) * 0.026 : 0);
+    var sx = player.x - camera.x;
+    // shadow
+    ctx.save();
+    ctx.fillStyle = "rgba(10,6,4,0.28)";
+    ctx.beginPath();
+    ctx.ellipse(sx, FLOOR_Y + 4, 34 - Math.abs(bob) * 0.8, 8, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+    // body
+    ctx.save();
+    ctx.translate(sx, FLOOR_Y - h + bob);
+    ctx.rotate(tilt);
+    if (player.view === "side" && player.facing === "left") {
+      ctx.translate(w, 0);
+      ctx.scale(-1, 1);
+    }
+    ctx.drawImage(img, -w / 2, 0, w, h);
+    ctx.restore();
+  }
+
+  function render() {
+    if (!ctx) return;
+    ctx.clearRect(0, 0, STAGE_W, STAGE_H);
+    // room
+    if (images.room) {
+      ctx.drawImage(images.room, -camera.x, 0, SCENE_W, SCENE_H);
+    } else {
+      ctx.fillStyle = "#1a1410";
+      ctx.fillRect(0, 0, STAGE_W, STAGE_H);
+    }
+    // warm light flicker (fairy lights / lamp)
+    if (!settings.reduceMotion) {
+      ctx.save();
+      ctx.globalCompositeOperation = "lighter";
+      var glows = [[400, 210, 90], [580, 445, 70], [1250, 200, 80]];
+      glows.forEach(function (g, i) {
+        var a = 0.05 + 0.035 * Math.sin(time * 2.1 + i * 2.4);
+        var grad = ctx.createRadialGradient(g[0] - camera.x, g[1], 4, g[0] - camera.x, g[1], g[2]);
+        grad.addColorStop(0, "rgba(255,190,90," + a + ")");
+        grad.addColorStop(1, "rgba(255,190,90,0)");
+        ctx.fillStyle = grad;
+        ctx.fillRect(g[0] - camera.x - g[2], g[1] - g[2], g[2] * 2, g[2] * 2);
+      });
+      ctx.restore();
+    }
+    // whiteboard goals patch
+    if (images.room) drawWhiteboardPatch();
+    // dust motes
+    if (!settings.reduceMotion) {
+      ctx.save();
+      motes.forEach(function (m) {
+        ctx.globalAlpha = m.alpha * (0.7 + 0.3 * Math.sin(time + m.phase));
+        ctx.fillStyle = "#ffe9b0";
+        ctx.beginPath();
+        ctx.arc(m.x - camera.x, m.y, m.r, 0, Math.PI * 2);
+        ctx.fill();
+      });
+      ctx.restore();
+    }
+    drawCharacter();
+    // intro black fade + lights-on warm wash
+    if (mode === "intro") {
+      var blackA = Math.max(0, 1 - introT / 1.2);
+      var warmA = Math.max(0.12, 0.55 - introT * 0.45);
+      if (blackA > 0) {
+        ctx.fillStyle = "rgba(5,3,2," + blackA + ")";
+        ctx.fillRect(0, 0, STAGE_W, STAGE_H);
+      } else if (warmA > 0.12) {
+        ctx.fillStyle = "rgba(255,170,80," + (warmA - 0.12) + ")";
+        ctx.fillRect(0, 0, STAGE_W, STAGE_H);
+      }
+    }
+  }
+
+  function loop(t) {
+    rafId = requestAnimationFrame(loop);
+    var dt = Math.min(0.05, (t - lastT) / 1000 || 0.016);
+    lastT = t;
+    update(dt);
+    render();
+  }
+
+  /* --- Input: hover tooltips + click-to-move / hotspot use --- */
+  function canvasPos(ev) {
+    var r = canvas.getBoundingClientRect();
+    return {
+      x: (ev.clientX - r.left) * (STAGE_W / r.width),
+      y: (ev.clientY - r.top) * (STAGE_H / r.height)
+    };
+  }
+  function hotspotAt(mx, my) {
+    var sx = mx + camera.x;
+    for (var i = 0; i < HOTSPOTS.length; i++) {
+      var h = HOTSPOTS[i];
+      if (sx >= h.rect[0] && sx <= h.rect[2] && my >= h.rect[1] && my <= h.rect[3]) return h;
+    }
+    return null;
+  }
+  function inputLocked() {
+    return mode !== "room" || (window.RakatDialogue && window.RakatDialogue.active()) ||
+      (window.RakatOS && window.RakatOS.isOpen()) ||
+      (window.RakatPanels && window.RakatPanels.isOpen());
+  }
+  function bindInput() {
+    var tip = document.getElementById("tooltip");
+    canvas.addEventListener("pointermove", function (ev) {
+      if (inputLocked()) { tip.classList.add("hidden"); return; }
+      var p = canvasPos(ev);
+      var h = hotspotAt(p.x, p.y);
+      if (h) {
+        tip.textContent = h.label;
+        tip.style.left = (p.x + 14) + "px";
+        tip.style.top = (p.y - 10) + "px";
+        tip.classList.remove("hidden");
+        canvas.style.cursor = "pointer";
+      } else {
+        tip.classList.add("hidden");
+        canvas.style.cursor = "crosshair";
+      }
+    });
+    canvas.addEventListener("pointerleave", function () { tip.classList.add("hidden"); });
+    canvas.addEventListener("pointerdown", function (ev) {
+      if (inputLocked()) return;
+      ensureAudio();
+      var p = canvasPos(ev);
+      var h = hotspotAt(p.x, p.y);
+      if (h) {
+        walkTo(h.approach, function () { startDialogue(h.node); });
+      } else {
+        var sx = Math.max(120, Math.min(1600, p.x + camera.x));
+        walkTo(sx, null);
+      }
+    });
+  }
+
+  function walkTo(sceneX, onArrive) {
+    player.sitting = false;
+    player.targetX = sceneX;
+    player.moving = true;
+    player.onArrive = onArrive || null;
+  }
+
+  function startDialogue(nodeId) {
+    // only hotspot visits count toward the tour (welcome/phone are not hotspots)
+    var isHotspot = HOTSPOTS.some(function (h) { return h.id === nodeId; });
+    if (isHotspot) {
+      visited[nodeId] = true;
+      save();
+      updateHud();
+    }
+    // beanbag: Rakat sits (front view at 0.78 scale) until the dialogue ends
+    var done = null;
+    if (nodeId === "beanbag") {
+      player.sitting = true;
+      done = function () { player.sitting = false; };
+    }
+    if (window.RakatDialogue) window.RakatDialogue.start(nodeId, done);
+  }
+
+  function openPanel(name) {
+    if (PANEL_TO_HOTSPOT[name]) {
+      visited[PANEL_TO_HOTSPOT[name]] = true;
+      save();
+      updateHud();
+    }
+    if (name === "os") {
+      if (window.RakatOS) window.RakatOS.open();
+      return;
+    }
+    if (window.RakatPanels) window.RakatPanels.open(name);
+  }
+
+  function runCommand(cmd) {
+    var parts = cmd.split(":");
+    if (parts[0] === "walk" && parts[1]) {
+      var h = null;
+      HOTSPOTS.forEach(function (x) { if (x.id === parts[1]) h = x; });
+      if (h) walkTo(h.approach, function () { startDialogue(h.node); });
+    }
+  }
+
+  function updateHud() {
+    var n = Object.keys(visited).length;
+    var el = document.getElementById("hud-progress");
+    if (el) el.textContent = "Explored " + n + " of " + HOTSPOTS.length;
+  }
+
+  function setMode(m) { mode = m; }
+  function textSpeedMs() {
+    return { slow: 55, normal: 28, fast: 12 }[settings.textSpeed] || 28;
+  }
+
+  /* --- Boot --- */
+  function boot() {
+    canvas = document.getElementById("game-canvas");
+    ctx = canvas.getContext("2d");
+    fitStage();
+    window.addEventListener("resize", fitStage);
+    var saved = load();
+    var enterBtn = document.getElementById("enter-room");
+    var continueBtn = document.getElementById("continue-game");
+    if (saved) continueBtn.classList.remove("hidden");
+    if (window.RakatDialogue) window.RakatDialogue.init();
+    if (window.RakatOS) window.RakatOS.init();
+    if (window.RakatPanels) window.RakatPanels.init();
+    bindInput();
+    bindHud();
+    loadAssets(function () {
+      document.getElementById("loading-label").textContent = "The room is ready.";
+      enterBtn.disabled = false;
+      if (saved) continueBtn.disabled = false;
+    });
+    enterBtn.addEventListener("click", function () {
+      startIntro(false);
+    });
+    continueBtn.addEventListener("click", function () {
+      startIntro(true);
+    });
+    updateHud();
+    lastT = performance.now();
+    rafId = requestAnimationFrame(loop);
+  }
+
+  function startIntro(isContinue) {
+    ensureAudio();
+    roomTone();
+    playCue("click");
+    document.getElementById("loading-screen").classList.add("hidden");
+    mode = "intro";
+    introT = 0;
+    if (!isContinue) {
+      player.x = 700;
+      visited = {};
+      save();
+      updateHud();
+    }
+  }
+
+  function bindHud() {
+    function bind(id, fn) {
+      var el = document.getElementById(id);
+      if (el) el.addEventListener("click", function () { ensureAudio(); fn(); });
+    }
+    bind("hud-journal", function () { if (!inputLocked()) openPanel("journal"); });
+    bind("hud-goals", function () { if (!inputLocked()) openPanel("whiteboard"); });
+    bind("hud-phone", function () { if (!inputLocked()) startDialogue("phone"); });
+    bind("hud-sound", function () {
+      settings.sound = !settings.sound;
+      save();
+      syncSoundBtn();
+    });
+    bind("hud-settings", function () { if (!inputLocked()) openPanel("settings"); });
+    bind("hud-help", function () { if (!inputLocked()) openPanel("help"); });
+    syncSoundBtn();
+  }
+  function syncSoundBtn() {
+    var b = document.getElementById("hud-sound");
+    if (b) b.textContent = settings.sound ? "♪ Sound on" : "♪ Sound off";
+  }
+
+  /* --- Test hooks (develop-web-game) --- */
+  function renderGameToText() {
+    return JSON.stringify({
+      mode: mode,
+      player: { x: Math.round(player.x), y: FLOOR_Y, facing: player.facing, view: player.view, moving: player.moving },
+      camera: { x: Math.round(camera.x) },
+      openPanel: (window.RakatPanels && window.RakatPanels.isOpen()) ? "panel" : ((window.RakatOS && window.RakatOS.isOpen()) ? "os" : null),
+      dialogueActive: !!(window.RakatDialogue && window.RakatDialogue.active()),
+      visited: Object.keys(visited).sort(),
+      visitedCount: Object.keys(visited).length,
+      settings: settings
+    });
+  }
+  function advanceTime(ms) {
+    var steps = Math.max(1, Math.round(ms / (1000 / 60)));
+    for (var i = 0; i < steps; i++) { update(1 / 60); render(); }
   }
 
   window.RakatGame = {
-    setDialogues: function (d) { DIALOGUES = Object.assign(DIALOGUES, d); },
-    focus: function () { var c = document.getElementById("game-container"); if (c) c.scrollIntoView({ behavior: "smooth" }); }
+    boot: boot,
+    start: startIntro,
+    walkTo: walkTo,
+    startDialogue: startDialogue,
+    openPanel: openPanel,
+    runCommand: runCommand,
+    setMode: setMode,
+    playCue: playCue,
+    textSpeedMs: textSpeedMs,
+    visitedFlags: function () { return Object.assign({}, visited); },
+    settings: function () { return Object.assign({}, settings); },
+    setSound: function (v) { settings.sound = !!v; save(); syncSoundBtn(); },
+    setTextSpeed: function (v) { settings.textSpeed = v; save(); },
+    setReduceMotion: function (v) { settings.reduceMotion = !!v; save(); },
+    setContent: function (d) { content = d; },
+    state: function () { return { mode: mode, x: player.x, visited: visited }; },
+    updateHud: updateHud
   };
+  window.render_game_to_text = renderGameToText;
+  window.advanceTime = advanceTime;
 
-  if (typeof Phaser === "undefined") {
-    if (fallback) fallback.hidden = false;
-    return; /* Quick Access Mode still works — game is optional. */
-  }
-
-  var WORLD_W = 1600, WORLD_H = 1200;
-  var clickTarget = null, player = null, sceneRef = null, emoteUntil = 0;
-
-  /* Play a one-shot emote animation (talk / think / celebrate / wave /
-     jump / interact — sprite rows 4-9). Movement cancels it; while it
-     runs and the player is idle, update() leaves the animation alone. */
-  function playEmote(key, ms) {
-    if (!player || !sceneRef) return;
-    if (!sceneRef.anims.exists(key)) return;
-    emoteUntil = Date.now() + (ms || 1200);
-    player.anims.play(key, true);
-  }
-
-  function makeTextures(scene) {
-    var g = scene.make.graphics({ x: 0, y: 0, add: false });
-    g.fillStyle(0x79a85b, 1).fillRect(0, 0, 32, 32);
-    g.fillStyle(0x6b9a4e, 1).fillRect(0, 0, 32, 4).fillRect(0, 28, 32, 4);
-    g.generateTexture("grass", 32, 32);
-    g.clear(); g.fillStyle(0xd9c48a, 1).fillRect(0, 0, 32, 32);
-    g.fillStyle(0xc9b478, 1).fillRect(0, 0, 32, 3);
-    g.generateTexture("path", 32, 32);
-    g.clear(); g.fillStyle(0x5b8dc9, 1).fillRect(0, 0, 32, 32);
-    g.fillStyle(0x4a7db8, 1).fillRect(0, 0, 32, 6);
-    g.generateTexture("water", 32, 32);
-    g.clear(); g.fillStyle(0x2e7d32, 1).fillCircle(16, 14, 13);
-    g.fillStyle(0x6d4c41, 1).fillRect(13, 20, 6, 12);
-    g.generateTexture("tree", 32, 32);
-    g.destroy();
-  }
-
-  function buildWorld(scene) {
-    // Grass base
-    for (var x = 0; x < WORLD_W / 32; x++)
-      for (var y = 0; y < WORLD_H / 32; y++)
-        scene.add.image(x * 32 + 16, y * 32 + 16, "grass").setDepth(0);
-    // Central plaza + cross paths
-    for (var px = 0; px < WORLD_W / 32; px++) { scene.add.image(px * 32 + 16, 600, "path").setDepth(1); }
-    for (var py = 0; py < WORLD_H / 32; py++) { scene.add.image(800, py * 32 + 16, "path").setDepth(1); }
-    // Pond (decor, bottom-left of centre)
-    for (var wx = 18; wx < 24; wx++) for (var wy = 26; wy < 30; wy++)
-      scene.add.image(wx * 32 + 16, wy * 32 + 16, "water").setDepth(1);
-    // Trees around the edges (decor)
-    var treeSpots = [[60,60],[1540,60],[60,1140],[1540,1140],[300,300],[1300,300],[300,900],[1300,900],[500,1100],[1100,1100]];
-    treeSpots.forEach(function (t) { scene.add.image(t[0], t[1], "tree").setDepth(2); });
-    // District buildings: coloured block + roof + label + sign
-    var colors = { home: 0x1d3a8a, education: 0x0f766e, experience: 0xb45309, skills: 0x6d28d9, lupus: 0x0e7490, agrifusion: 0x15803d, research: 0x9d174d, achievements: 0xa16207, contact: 0x1e40af };
-    DISTRICTS.forEach(function (d) {
-      var c = colors[d.id] || 0x334155;
-      var body = scene.add.rectangle(d.x + d.w / 2, d.y + d.h / 2, d.w, d.h, c).setDepth(2);
-      scene.add.rectangle(d.x + d.w / 2, d.y + 14, d.w, 28, 0x1a2233).setDepth(3);
-      var label = scene.add.text(d.x + d.w / 2, d.y + d.h / 2 + 8, d.label, {
-        fontFamily: "monospace", fontSize: "15px", color: "#ffffff", align: "center",
-        backgroundColor: "rgba(0,0,0,0.45)", padding: { x: 6, y: 3 }
-      }).setOrigin(0.5).setDepth(4);
-      label.setInteractive({ useHandCursor: true });
-      label.on("pointerdown", function () {
-        if (d._armed) { location.hash = d.anchor; hideDialogue(); return; }
-        visitDistrict(d, scene);
-      });
-      d.zone = scene.add.zone(d.x + d.w / 2, d.y + d.h / 2, d.w + 60, d.h + 60).setDepth(1);
-      scene.physics.add.existing(d.zone, true);
-    });
-    // Welcome sign at spawn
-    scene.add.text(800, 700, "Rakat World — walk to a glowing district!", {
-      fontFamily: "monospace", fontSize: "15px", color: "#1a2233",
-      backgroundColor: "#f2c94c", padding: { x: 8, y: 5 }
-    }).setOrigin(0.5).setDepth(4);
-  }
-
-  function visitDistrict(d, scene) {
-    var first = !visited[d.id];
-    visited[d.id] = true; updateProgress();
-    if (guideOn || first) showDialogue(DIALOGUES[d.key] || d.label);
-    if (first) playEmote("celebrate", 1200);
-    beep(880, 0.15);
-    if (scene) {
-      var link = scene.add.text(d.x + d.w / 2, d.y - 24, "Open section ↓ (click label again to go)", {
-        fontFamily: "monospace", fontSize: "13px", color: "#ffffff",
-        backgroundColor: "rgba(29,58,138,0.9)", padding: { x: 6, y: 3 }
-      }).setOrigin(0.5).setDepth(5);
-      scene.time.delayedCall(4000, function () { link.destroy(); });
-      // Second click on the label navigates to the section.
-      d._armed = true;
-      scene.time.delayedCall(6000, function () { d._armed = false; });
-    }
-  }
-
-  var config = {
-    type: Phaser.AUTO,
-    parent: "game-container",
-    width: 960, height: 560,
-    backgroundColor: "#79a85b",
-    physics: { default: "arcade", arcade: { debug: false } },
-    scene: {
-      preload: function () { this.load.spritesheet("rakat", "assets/rakat-sprite.png", { frameWidth: 32, frameHeight: 48 }); },
-      create: function () {
-        sceneRef = this;
-        makeTextures(this);
-        buildWorld(this);
-        this.physics.world.setBounds(0, 0, WORLD_W, WORLD_H);
-        this.cameras.main.setBounds(0, 0, WORLD_W, WORLD_H);
-        player = this.physics.add.sprite(800, 660, "rakat", 0).setScale(2).setDepth(10);
-        player.setCollideWorldBounds(true);
-        player.body.setSize(20, 30);
-        var anims = [
-          ["walk-down", 0, 2], ["walk-left", 3, 5], ["walk-right", 6, 8], ["walk-up", 9, 11],
-          ["talk", 12, 14], ["think", 15, 17], ["celebrate", 18, 20],
-          ["wave", 21, 23], ["jump", 24, 26], ["interact", 27, 29]
-        ];
-        anims.forEach(function (a) {
-          this.anims.create({ key: a[0], frames: this.anims.generateFrameNumbers("rakat", { start: a[1], end: a[2] }), frameRate: REDUCED ? 4 : 8, repeat: -1 });
-        }, this);
-        playEmote("wave", 1200);
-        this.cameras.main.startFollow(player, true, 0.08, 0.08);
-        this.cameras.main.setZoom(1);
-        this._keys = this.input.keyboard.addKeys("W,A,S,D,UP,DOWN,LEFT,RIGHT,SHIFT");
-        // Click-to-move
-        this.input.on("pointerdown", function (pointer) {
-          if (paused) return;
-          var world = this.cameras.main.getWorldPoint(pointer.x, pointer.y);
-          clickTarget = { x: world.x, y: world.y };
-          hideDialogue();
-        }, this);
-        this.input.keyboard.on("keydown-E", function () { playEmote("interact", 900); nearestDistrict(); });
-        this.input.keyboard.on("keydown-SPACE", function () { playEmote("interact", 900); nearestDistrict(); });
-        this.input.keyboard.on("keydown-J", function () { playEmote("jump", 700); beep(520, 0.12); });
-        this.input.keyboard.on("keydown-P", function () { togglePause(); });
-        this.input.keyboard.on("keydown-F", function () { toggleFullscreen(); });
-        this.input.keyboard.on("keydown-M", function () { setSound(!soundOn); });
-        updateProgress();
-        if (guideOn) showDialogue(DIALOGUES.welcome);
-      },
-      update: function () {
-        if (!player || paused) return;
-        var keys = this._keys || this.input.keyboard.addKeys("W,A,S,D,UP,DOWN,LEFT,RIGHT,SHIFT");
-        var vx = 0, vy = 0;
-        if (keys.A.isDown || keys.LEFT.isDown) vx = -1;
-        if (keys.D.isDown || keys.RIGHT.isDown) vx = 1;
-        if (keys.W.isDown || keys.UP.isDown) vy = -1;
-        if (keys.S.isDown || keys.DOWN.isDown) vy = 1;
-        if (joy.active) { vx = joy.x; vy = joy.y; }
-        if (vx === 0 && vy === 0 && clickTarget) {
-          var dx = clickTarget.x - player.x, dy = clickTarget.y - player.y;
-          if (Math.hypot(dx, dy) < 10) { clickTarget = null; }
-          else { vx = dx / Math.hypot(dx, dy); vy = dy / Math.hypot(dx, dy); }
-        }
-        if (vx === 0 && vy === 0) {
-          player.setVelocity(0, 0);
-          if (Date.now() < emoteUntil) return; // let the emote finish
-          player.anims.stop(); player.setFrame(player._lastFrame || 0); return;
-        }
-        emoteUntil = 0; // moving cancels any emote
-        var speed = (keys.SHIFT.isDown ? 260 : 160);
-        var len = Math.hypot(vx, vy); vx /= len; vy /= len;
-        player.setVelocity(vx * speed, vy * speed);
-        var anim, frame;
-        if (Math.abs(vx) > Math.abs(vy)) { anim = vx > 0 ? "walk-right" : "walk-left"; frame = vx > 0 ? 6 : 3; }
-        else { anim = vy > 0 ? "walk-down" : "walk-up"; frame = vy > 0 ? 0 : 9; }
-        player._lastFrame = frame;
-        player.anims.play(anim, true);
-        // Proximity: entering a district zone triggers its dialogue once per visit.
-        DISTRICTS.forEach(function (d) {
-          var cx = d.x + d.w / 2, cy = d.y + d.h / 2;
-          if (Math.abs(player.x - cx) < d.w / 2 + 30 && Math.abs(player.y - cy) < d.h / 2 + 30) {
-            if (!d._inside) { d._inside = true; visitDistrict(d, sceneRef); }
-          } else d._inside = false;
-        });
-      }
-    }
-  };
-
-  function nearestDistrict() {
-    if (!player) return;
-    var best = null, bestD = 1e9;
-    DISTRICTS.forEach(function (d) {
-      var dist = Math.hypot(player.x - (d.x + d.w / 2), player.y - (d.y + d.h / 2));
-      if (dist < bestD) { bestD = dist; best = d; }
-    });
-    if (best && bestD < 260) {
-      if (best._armed) { location.hash = best.anchor; hideDialogue(); }
-      else visitDistrict(best, sceneRef);
-    }
-  }
-  function togglePause() {
-    paused = !paused;
-    var b = document.getElementById("btn-pause");
-    if (b) { b.textContent = paused ? "Resume" : "Pause"; b.setAttribute("aria-pressed", String(paused)); }
-    if (sceneRef) { if (paused) sceneRef.physics.world.pause(); else sceneRef.physics.world.resume(); }
-  }
-  function toggleFullscreen() {
-    var wrap = document.getElementById("game-wrap");
-    if (!wrap) return;
-    if (document.fullscreenElement) document.exitFullscreen();
-    else if (wrap.requestFullscreen) wrap.requestFullscreen();
-  }
-  function setSound(on) {
-    soundOn = on;
-    var b = document.getElementById("btn-sound");
-    if (b) { b.textContent = "Sound: " + (on ? "on" : "off"); b.setAttribute("aria-pressed", String(on)); }
-    toggleMusic(on);
-    if (on) beep(660, 0.1);
-  }
-
-  /* Toolbar wiring */
-  var startBtn = document.getElementById("btn-start");
-  var game = null, started = false;
-  function startGame() {
-    if (started) return; started = true;
-    try { game = new Phaser.Game(config); }
-    catch (e) { if (fallback) { fallback.hidden = false; fallback.textContent = "Adventure Mode could not start (" + e.message + "). Quick Access Mode below has everything."; } }
-    if (startBtn) startBtn.textContent = "Adventure running — walk with WASD / arrows";
-  }
-  if (startBtn) startBtn.addEventListener("click", startGame);
-  var pauseBtn = document.getElementById("btn-pause");
-  if (pauseBtn) pauseBtn.addEventListener("click", togglePause);
-  var fsBtn = document.getElementById("btn-fullscreen");
-  if (fsBtn) fsBtn.addEventListener("click", toggleFullscreen);
-  var soundBtn = document.getElementById("btn-sound");
-  if (soundBtn) soundBtn.addEventListener("click", function () { setSound(!soundOn); });
-  var vol = document.getElementById("volume");
-  if (vol) vol.addEventListener("input", function () { volume = vol.value / 100; });
-  var guideBtn = document.getElementById("btn-guide");
-  if (guideBtn) guideBtn.addEventListener("click", function () {
-    guideOn = !guideOn;
-    guideBtn.textContent = "Guide: " + (guideOn ? "on" : "off");
-    guideBtn.setAttribute("aria-pressed", String(guideOn));
-    if (!guideOn) hideDialogue();
-  });
-  // Auto-start when the visitor scrolls the game into view in Adventure Mode.
-  var observer = new IntersectionObserver(function (entries) {
-    entries.forEach(function (en) { if (en.isIntersecting && document.body.classList.contains("adventure")) startGame(); });
-  }, { threshold: 0.2 });
-  var gc = document.getElementById("game-container");
-  if (gc) observer.observe(gc);
-  updateProgress();
+  document.addEventListener("DOMContentLoaded", boot);
 })();
