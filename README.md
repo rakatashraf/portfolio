@@ -1,76 +1,77 @@
-# Rakat World — Interactive 2D RPG Portfolio
+# MY WORLD — Rakat Bin Ashraf's 2D adventure-game portfolio
 
-**Live (after deploy):** https://rakatashraf.github.io/portfolio/
-**Repo:** https://github.com/rakatashraf/portfolio (empty repo supplied by Rakat 2026-12-04; live site is the project page https://rakatashraf.github.io/portfolio/).
-**Stack:** GitHub Pages (static) + Phaser 3 + Supabase free tier (Postgres, Auth, Storage). **$0/month. No FastAPI, no Java.**
+**Live (after merge):** https://rakatashraf.github.io/portfolio/
+**Repo:** https://github.com/rakatashraf/portfolio
+**Stack:** GitHub Pages (static) + vanilla canvas 2D + Supabase free tier
+(Postgres, Auth, Storage, Edge Function). **$0/month. No build step.**
 
-Rakat Bin Ashraf — final-semester CSE student at BAUET — presented as a
-top-down pixel village he guides you through. **Quick Access Mode is the
-primary interface**: the full portfolio is plain semantic HTML on the same
-page, readable by search engines and screen readers without playing anything.
-Adventure Mode is the same content, explored.
+The whole site is one hand-drawn 2D point-and-click adventure game —
+Rakat's room, his character, his projects. There is no static website
+anywhere: no hero section, no nav bar, no stacked sections, no generic
+cards. Visitors walk around the room, click hotspots, open the simulated
+desktop OS, read the journal, check the whiteboard and say goodbye on the
+phone.
 
-## Architecture
+## How to play
 
-```
-Visitor (browser)
-  │
-  ├─ https://rakatashraf.github.io/portfolio/            GitHub Pages (static, free)
-  │    ├─ index.html        Quick Access portfolio (static HTML — SEO + a11y)
-  │    ├─ js/game.js       Phaser 3 village, Option C sprite, dialogue
-  │    ├─ content.json     Source of truth (mirrors Supabase seed)
-  │    └─ js/supabase-config.js   PUBLIC anon key only — never a service key
-  │
-  └─ Supabase (free tier) ── Postgres + Auth + Storage
-       ├─ Tables: profiles, experiences, projects, skills, education,
-       │   research_items, achievements, certifications, publications,
-       │   announcements, dialogues, media
-       ├─ Row Level Security: anon reads PUBLISHED rows only;
-       │   only rakatbinashraf@gmail.com (signed in) can write.
-       └─ Storage bucket "media": public read, admin-only write (CVs, screenshots)
+- Click the floor to walk. Hover hotspots for tooltips; click to interact.
+- **Computer** — simulated desktop OS: menu bar, file manager with
+  Projects / Work Experience / Research / Résumé, Return to Room.
+- **Journal** (bookshelf) — programming skill tree, certifications,
+  education.
+- **Whiteboard** — the 3 verified goals, with animated checkmarks.
+- **Bed** — about / bio dialogue. **Posters** — research interests.
+- **Beanbag** — sit and think. **Door** — the farewell sequence.
+- **Phone** — LinkedIn / GitHub / Email / Phone + contact form.
+- HUD: Journal, Goals, Phone, Sound, Settings, Help. Progress and
+  settings persist in localStorage (`rakatworld-save-v1`).
 
-Admin (unlisted, not linked anywhere public, noindex, robots-disallowed)
-  └─ https://rakatashraf.github.io/portfolio/studio-q7x2/   — clean dashboard, NOT game-styled
-       Sign in with rakatbinashraf@gmail.com + password (Supabase Auth).
-       CRUD + publish/unpublish + reorder + media/CV upload + dialogue editor.
-```
-
-## What is in this repo (Slice 1)
+## What is in this repo
 
 | Path | What it is |
 |---|---|
-| `index.html` | Quick Access portfolio (all sections, static HTML) + game section + SEO meta, Open Graph, JSON-LD |
-| `content.json` | Single source of truth for all portfolio content, with `published` / `placeholder` status per item |
-| `css/style.css` | Quick Access + game chrome styling, responsive, reduced-motion support |
-| `js/content.js` | Search filter, mode toggle, contact-form notice, content.json loader |
-| `js/game.js` | Phaser 3 top-down village: WASD/arrows, click-to-move, touch joystick, proximity dialogue, progress (localStorage), pause, fullscreen, sound (WebAudio, off by default), volume |
-| `js/supabase-config.js` | Placeholder config — paste Project URL + **anon** key here (step 5 below) |
-| `assets/rakat-sprite.png` | Placeholder sprite sheet, Option C palette (navy sweater, white collar, dark jeans, white sneakers), 4 rows × 3 frames of 32×48 |
-| `assets/rakat-portrait.png` | Hero portrait (idle frame, 4×) |
-| `assets/CHARACTER.md` | Character spec — Option C canonical |
-| `supabase/schema.sql` | All tables + seed data matching `content.json` |
-| `supabase/rls-policies.sql` | RLS: public reads published only; sole admin writes |
-| `supabase/README.md` | Beginner-friendly Supabase setup for Rakat (20 min) |
+| `index.html` | Game shell: 1280×720 stage, canvas, dialogue box, HUD, OS overlay, panels, loading screen |
+| `css/game.css` | Hand-drawn game styling, gold-on-ink, WCAG AA, responsive 16:9 stage |
+| `js/game.js` | Engine: loader, intro (dark → lights on), camera pan, click-to-move, whiteboard patch, ambience, save |
+| `js/dialogue.js` | Dialogue graph runner (nodes, choices, typewriter, Continue) |
+| `js/os.js` | Simulated desktop OS: menu bar + live clock, desktop icons, draggable file manager |
+| `js/panels.js` | Journal, whiteboard, posters, phone, settings, help |
+| `js/content.js` | Slim loader: fetches `content.json`, embedded fallback, Supabase live override, contact-form submit |
+| `content.json` | Single source of truth for all portfolio content |
+| `assets/room.jpg` | The room — real reference art (whiteboard text painted out; goals drawn at runtime) |
+| `assets/character/{front,three_quarter,side,back}.png` | Rakat cut out of the real turnaround (rembg u2net + hand-cleaned) |
+| `assets/os-wallpaper.jpg` | OS wallpaper — world map cropped from the room's right monitor |
+| `assets/rakat-photo.png` | Rakat's real photo — dialogue portrait |
+| `2d/docs/` | `CONTRACT.md` (renderer decision), `GDD.md`, `ASSET-MANIFEST.json`, `LIMITATIONS.md`, `TEST-REPORT-2D.md` |
+| `supabase/` | `schema.sql`, `rls-policies.sql`, `README.md`, Edge Function `contact/` |
 | `studio-q7x2/` | Unlisted admin dashboard (login + CRUD + publish + media upload) |
-| `.github/workflows/deploy.yml` | GitHub Pages deploy on push to `main` |
+| `js/supabase.js`, `js/supabase-config.js` | Supabase client + placeholder config |
+| `.nojekyll` | Disables Jekyll — Pages serves the static site as-is (do not remove) |
 | `robots.txt`, `sitemap.xml` | SEO; admin path disallowed + noindex |
+
+**Renderer decision (locked):** vanilla canvas 2D + DOM overlays — no
+engine, no CDN, no vendor binary. The game is one room image + one walking
+character + DOM panels; Phaser/PixiJS would add a ~1 MB vendor file that
+cannot travel through the contents API. See `2d/docs/CONTRACT.md`.
+
+**Binary assets are NOT in this push** (the contents API cannot carry
+them): `assets/room.jpg`, `assets/character/*.png`,
+`assets/os-wallpaper.jpg`. They are uploaded through the GitHub web UI
+after the PR opens — see the PR description.
 
 ## Setup & deploy (Rakat)
 
-1. **Repo:** `rakatashraf/portfolio`, public, empty (supplied by Rakat).
-   Push this folder's contents to `main` (or copy it in). The workflow in
-   `.github/workflows/deploy.yml` deploys automatically.
-2. **Enable Pages:** repo → Settings → Pages → Source: **GitHub Actions**.
-   First deploy takes ~1–2 min. Verify at https://rakatashraf.github.io/portfolio/
-3. **Supabase:** follow `supabase/README.md` exactly (create project →
+1. **Merge the PR** (only you decide). Pages deploys from `main`, root.
+   Verify at https://rakatashraf.github.io/portfolio/
+2. **Supabase:** follow `supabase/README.md` exactly (create project →
    run `schema.sql` → run `rls-policies.sql` → create admin user
    `rakatbinashraf@gmail.com` → create public bucket `media` → paste the
    Project URL + **anon** key into `js/supabase-config.js` → push).
-4. **Verify admin:** open `/studio-q7x2/`, sign in, unpublish one item,
+3. **Verify admin:** open `/studio-q7x2/`, sign in, unpublish one item,
    check it disappears from the public site, publish it again.
-5. **Upload the CV:** admin → Profile → Media upload the current one-page
+4. **Upload the CV:** admin → Profile → Media upload the current one-page
    Bible-format CV PDF → paste its public URL into `cv_url`. Until then the
-   contact section says the download is a placeholder.
+   contact form says the download is a placeholder.
 
 ## Admin guide (summary)
 
@@ -79,7 +80,7 @@ Admin (unlisted, not linked anywhere public, noindex, robots-disallowed)
 - **Publish / unpublish:** toggle per row — unpublished rows are invisible to
   the public site immediately (RLS), no deploy needed. Drafts never leak.
 - **Reorder:** change `order_index` (lowest first).
-- **Dialogue:** the Dialogue tab edits what Rakat says at each district.
+- **Dialogue:** the Dialogue tab edits what Rakat says at each hotspot.
 - **CV / screenshots:** Profile tab → upload to `media` → paste the public URL.
 - **Log out** from the top bar when done. Never share the admin URL publicly.
 
@@ -91,10 +92,8 @@ Admin (unlisted, not linked anywhere public, noindex, robots-disallowed)
   current repo.
 - AgriFusion BD live: **https://rakatashraf.github.io/AgriFusionBD/**, repo
   `rakatashraf/AgriFusionBD`. Lowercase `/agri-fusion-bd/` is **404**.
-  Public name is **AgriFusion BD only** — “FieldShift” appears only as a
-  document filename inside that repo, never in the public UI.
-- ManyDial: worked **with** `/v1/portal/callerId` and
-  `/v1/portal/call/dispatch` — never built them. No API development claimed.
+  Public name is **AgriFusion BD only** — never “FieldShift”.
+- ManyDial: worked **with** API endpoints — never built them.
 - Dhulikona: Managing Director, **not founder**. Never use the old
   “Founded and led the organisation from inception” wording.
 - Certifications (verified from the Coursera PDFs in `workspace/user/files/`):
@@ -102,8 +101,11 @@ Admin (unlisted, not linked anywhere public, noindex, robots-disallowed)
   `G6KFWOFPCBV8`); Mastering Data Analysis in Excel (Duke, 23 Mar 2025,
   `WV5WM1X11AGZ`); Agile with Atlassian Jira (Atlassian, 3 Apr 2025,
   `RVZ60649PHZY`). All online non-credit via Coursera.
-- Character: **Option C** — navy sweater over white collared shirt, dark
-  jeans, white sneakers; short black hair, side part; trimmed beard.
+- **Whiteboard rule (absolute):** the whiteboard shows EXACTLY the 3
+  verified goals — BMI 23 lean athletic build; money under control
+  (debt-free + savings); parallel skill growth in blockchain /
+  cybersecurity / design / sales. Never the reference's other list
+  ("DU IBA MBA", "Work at INSEAD / LBS", …).
 - Admin email: `rakatbinashraf@gmail.com`. No password is stored anywhere.
 
 ## Standing rules carried into this repo
@@ -112,31 +114,21 @@ Admin (unlisted, not linked anywhere public, noindex, robots-disallowed)
   The site links a CV only after it is uploaded via admin; no other CV
   version is linked.
 - **No invented content:** sections with no supplied data (publications,
-  research items, testimonials) are empty states / placeholders in both
-  `content.json` and the database. Project results/methodology fields say
-  “To be added in admin” where no verified metrics exist. No R², yield, or
-  accuracy figures are claimed anywhere.
+  research items, testimonials) are empty states in both `content.json`
+  and the game. No R², yield, or accuracy figures are claimed anywhere.
 
-## Known gaps / still to do (Slice 3+)
+## Known gaps / still to do
 
-1. **Sprite is programmatic pixel art** in the Option C palette
-   (`scripts/build_sprite.py`, 10 rows: walk ×4 + talk/think/celebrate/
-   wave/jump/interact). A hand-drawn sheet in the same 32×48 layout drops
-   in as a file swap — no code change needed.
-2. **Contact form is wired, but the Edge Function is not deployed yet** —
-   it needs Rakat to run supabase/README.md step 7 (CLI deploy + secret).
-   Until then the form keeps its honest "not connected yet" notice.
-3. **Live Supabase reads are wired, but no Supabase project exists yet** —
-   the site falls back to static HTML + `content.json` until the project
-   is created and `js/supabase-config.js` is filled in. Live behaviour
-   (published-row override, contact delivery, admin CRUD) is untested
-   against a real project — that is the first post-creation test.
-4. **Project screenshots/demos** — none supplied; add via admin media library.
-5. **Coursework, awards detail, publications, testimonials** — placeholders
-   until Rakat adds them in admin.
-6. **CV download** — placeholder until the Bible CV PDF is uploaded (step 5 above).
-7. **No push to GitHub and no Supabase project yet** — both need Rakat:
-   create the repo, and create the Supabase project with `supabase/README.md`.
+- See `2d/docs/LIMITATIONS.md` (honest limits: procedural walk, no true
+  walk cycle, no sitting art, landscape-first, synthesized audio) and
+  `2d/docs/TEST-REPORT-2D.md` (Playwright verification, 5 probes, 0
+  console errors).
+- **Supabase not set up yet** — the contact form shows its honest
+  "not connected yet" note until the project is created (step 2 above).
+- **CV download** — placeholder until the Bible CV PDF is uploaded (step 4).
+- **Project screenshots/demos** — none supplied; add via admin media library.
+- **Coursework, awards detail, publications, testimonials** — placeholders
+  until Rakat adds them in admin.
 
 ## Backup & recovery
 
@@ -146,6 +138,6 @@ Admin (unlisted, not linked anywhere public, noindex, robots-disallowed)
   CSVs monthly from Table Editor (see `supabase/README.md`).
 - **If Supabase is lost:** re-run `schema.sql` + `rls-policies.sql` in a new
   project, re-paste the keys, re-upload media. The public site keeps working
-  from its static HTML + `content.json` in the meantime.
+  from `content.json` in the meantime.
 - **If the admin password is lost:** Supabase Dashboard → Authentication →
   Users → reset password for `rakatbinashraf@gmail.com`. Never store it in the repo.
