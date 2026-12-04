@@ -55,34 +55,6 @@ Admin (unlisted, not linked anywhere public, noindex, robots-disallowed)
 | `.github/workflows/deploy.yml` | GitHub Pages deploy on push to `main` |
 | `robots.txt`, `sitemap.xml` | SEO; admin path disallowed + noindex |
 
-## Immersive 3D Room (branch `feature/immersive-3d-portfolio` — NOT merged)
-
-**Entry:** `index.html` → "Enter My 3D Room" → `3d/` (live at
-`https://rakatashraf.github.io/portfolio/3d/` once this branch merges).
-**Stack:** vanilla Three.js `0.160.0` via CDN import map. No React, no bundler,
-no build step, no paid services — still $0/month, still GitHub Pages.
-
-| Path | What it is |
-|---|---|
-| `3d/index.html` | 3D experience shell: loading screen, intro mode select (Guided Tour / Explore / Quick Portfolio), HUD, dialogue + zone panels, minimap, WebGL-failure fallback |
-| `3d/js/main.js` | Wiring: renderer (pixelRatio capped 2 / 1.5 mobile, one shadow light), intro cinematic, HUD, zone panels from `content.json` |
-| `3d/js/room.js` | Procedural room: bed, desk + dual monitors, bookshelves, "Build. Innovate. Lead." sign, "Rakat Ashraf" banner, Goals whiteboard, beanbags, rug, rocket, plants; 8 zone hotspots A–H |
-| `3d/js/avatar.js` | Procedural pivot-jointed avatar (charcoal hoodie, gray tee, olive cargo pants, gray sneakers; swept-up hair, trimmed beard); idle / walk / wave / point / talk / sit / turn |
-| `3d/js/tour.js` | Guided tour: avatar walks waypoints, camera lerps, dialogue from `content.json`; next/prev/pause/resume/skip/replay/restart/exit |
-| `3d/js/dialogue.js` | Typewriter dialogue panel + `content.json` loader (published rows only) |
-| `3d/js/controls.js` | Explore mode: WASD/arrows, click-to-move, touch joystick, click objects, orbit drag, collision |
-| `3d/docs/LIMITATIONS.md` | Honest limits — read before judging the 3D against the references |
-| `3d/docs/TEST-REPORT-3D.md` | Test evidence (static + runtime smoke; live-browser checks listed, not claimed) |
-| `3d/CONTRACT.md` | Shared module contract the three builders worked to |
-
-**Honest limitation (disclosed on the site too):** there is no true
-image-to-3D reconstruction here — no Blender was available on the build
-machine and no reconstruction service was used. The avatar and room are
-**procedural Three.js models built in code** from the two Gemini reference
-images: stylized, semi-realistic, correct outfit colours and layout — **not**
-a photorealistic scan of Rakat's face or body. The hero portrait (his real
-photo) stays in Quick Portfolio. See `3d/docs/LIMITATIONS.md`.
-
 ## Setup & deploy (Rakat)
 
 1. **Repo:** `rakatashraf/portfolio`, public, empty (supplied by Rakat).
