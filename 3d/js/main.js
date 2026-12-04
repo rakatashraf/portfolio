@@ -479,6 +479,9 @@ function startTour() {
   const select = $('mode-select');
   if (select) select.hidden = true;
   hideZonePanel();
+  // Clear the intro welcome line (and any queued duplicate of it) so the
+  // entrance stop presents it exactly once and the first Continue advances.
+  if (dialogue) dialogue.hide();
   setMode('tour');
   if (tour) tour.start();
   updateTourProgress();
