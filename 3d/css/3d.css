@@ -88,6 +88,11 @@ select:focus-visible {
   bottom: 76px;
   z-index: 20;
 }
+/* .btn sets display:inline-block, which beats the UA [hidden] rule —
+   without this the Skip intro button stays visible through the tour. */
+.skip-intro[hidden] {
+  display: none;
+}
 
 /* ---------- overlays ---------- */
 .overlay {
@@ -208,10 +213,12 @@ select:focus-visible {
 }
 
 /* ---------- tour controls ---------- */
+/* Above the dialogue panel (which spans ~64–184px from the bottom) so the
+   tour buttons stay clickable while a line is on screen. */
 .tour-controls {
   position: absolute;
   left: 50%;
-  bottom: 118px;
+  bottom: 200px;
   transform: translateX(-50%);
   z-index: 30;
   display: flex;
