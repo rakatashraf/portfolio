@@ -20,7 +20,7 @@ const CAM = [
 const V=(a:number[])=>new THREE.Vector3(a[0],a[1],a[2])
 const positionCurve=new THREE.CatmullRomCurve3(CAM.map(c=>V(c.p)),false,'catmullrom',.42)
 const targetCurve=new THREE.CatmullRomCurve3(CAM.map(c=>V(c.t)),false,'catmullrom',.42)
-const names=['Introduction','Product & strategy','Business & leadership','Data & AI','Technology & innovation']
+const names=()=>['Introduction',...pillars.map(p=>p.title)]
 const ids:PillarId[]=['product','business','data','technology']
 class Boundary extends Component<{children:ReactNode;fallback:ReactNode},{failed:boolean}>{state={failed:false};static getDerivedStateFromError(){return{failed:true}}render(){return this.state.failed?this.props.fallback:this.props.children}}
 function Scene({progress,reduced}:{progress:number;reduced:boolean}){
@@ -73,10 +73,10 @@ export default function ReferenceJourney({onSelect}:{onSelect:(id:PillarId)=>voi
  <div className="journey-world" aria-hidden="true">{webgl&&inView?<Boundary fallback={fallback}><Canvas dpr={[1,1.5]} frameloop={reduced?'demand':'always'} camera={{position:[0,3.8,13.6],fov:39,near:.1,far:80}}><Scene progress={progress} reduced={reduced}/></Canvas></Boundary>:fallback}</div>
  <div className="journey-shade"/>
  <div className="wrap-wide journey-content">
- <p className="journey-index">RA / 0{active+1} — {names[active]}</p>
+ <p className="journey-index">RA / 0{active+1} — {names()[active]}</p>
  <div className="journey-copy"><p className="eyebrow">{profile.role}</p><h1 id="hero-heading">{profile.name}</h1><p className="journey-headline">{active===0?profile.headline:pillars.find(p=>p.id===ids[active-1])?.title}</p><p className="journey-summary">{active===0?profile.intro:pillars.find(p=>p.id===ids[active-1])?.short}</p>
  <div className="hero-actions"><Link className="btn vanta-action" to="/work">Explore work <span aria-hidden="true">↗</span></Link><Link className="btn btn-ghost" to="/contact">Let's collaborate</Link></div></div>
- <div className="journey-bottom"><a href="#home-services" className="journey-skip">Skip to capabilities ↓</a><div className="journey-chapters" role="group" aria-label="Portfolio chapters">{names.map((name,i)=><button key={name} type="button" aria-pressed={active===i} onClick={()=>move(i)}><span>0{i+1}</span>{name}</button>)}</div></div>
+ <div className="journey-bottom"><a href="#home-services" className="journey-skip">Skip to capabilities ↓</a><div className="journey-chapters" role="group" aria-label="Portfolio chapters">{names().map((name,i)=><button key={name} type="button" aria-pressed={active===i} onClick={()=>move(i)}><span>0{i+1}</span>{name}</button>)}</div></div>
  </div>
  </section></div>
 }

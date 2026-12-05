@@ -11,3 +11,5 @@ The public portfolio remains static and usable without Supabase. The /portfolio/
 7. Static route metadata covers built-in pages; new CMS project/article slugs are routed by the SPA fallback. Rebuild static route entries for direct HTTP 200 and crawler metadata when needed.
 
 Historical repository source is public; deletion from the site removes rendered content, not prior Git history or previously downloaded copies. For fully private admin HTML, use an authenticated server host rather than GitHub Pages. The actual admin data/actions remain protected at the database.
+
+The 3D reference regression checks include motion-enabled chapter navigation, original Sylva renderer readiness, pause/unmount behavior, dimensional recognition paper and reduced-motion/WebGL fallbacks. The checks verify runtime behavior, not exact visual parity with proprietary reference components.
