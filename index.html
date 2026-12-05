@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Rakat Bin Ashraf — MY WORLD | A 2D Adventure Portfolio</title>
 <meta name="description" content="Step into Rakat's room. A hand-drawn 2D point-and-click adventure that is also his portfolio: walk around, open the computer, read the journal, check the whiteboard, and say hello.">
 <meta name="author" content="Rakat Bin Ashraf">
@@ -14,154 +14,209 @@
 </head>
 <body>
 <div id="stage">
-  <canvas id="game-canvas" width="1280" height="720" aria-label="Rakat's room — click anywhere to walk there"></canvas>
+  <canvas id="game-canvas" width="1280" height="720" tabindex="0" aria-label="Rakat's room — click anywhere to walk there, or use arrow keys or W A S D"></canvas>
   <div id="vignette" aria-hidden="true"></div>
   <div id="tooltip" class="hidden" role="status"></div>
+  <p id="fallback-note" class="hidden" role="status">Showing the built-in copy of my content — the live file didn't load. Everything here is still real.</p>
+
+  <!-- Portrait hint: persistent, dismissible, never forces rotation (AUD-04) -->
+  <div id="rotate-banner" class="hidden" role="status">
+    <span>This room is widest in landscape — rotate for the full view, or keep exploring in portrait.</span>
+    <button id="rotate-dismiss" type="button" aria-label="Dismiss rotation tip">✕</button>
+  </div>
+
+  <!-- Quick Tour banner -->
+  <div id="tour-banner" class="hidden" role="status">
+    <span id="tour-banner-label">Quick Tour — 60 seconds, four stops</span>
+    <button id="tour-skip" type="button">Skip tour</button>
+  </div>
 
   <!-- Dialogue box -->
   <div id="dialogue-box" class="hidden" role="dialog" aria-label="Dialogue">
-    <img id="dialogue-portrait" src="assets/rakat-photo.png" alt="Rakat Bin Ashraf">
+    <img id="dialogue-portrait" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Rakat Bin Ashraf">
     <div class="dialogue-main">
       <div id="dialogue-name">RAKAT</div>
-      <p id="dialogue-text"></p>
+      <p id="dialogue-text" aria-live="polite"></p>
       <div id="dialogue-choices" class="hidden"></div>
       <button id="dialogue-continue" type="button">Continue ▸</button>
     </div>
   </div>
 
-  <!-- HUD: in-world game controls (not a nav bar) -->
+  <!-- HUD: in-world game controls (not a nav bar). Icons are drawn SVGs, no emoji (AUD-20). -->
   <div id="hud" role="toolbar" aria-label="Game controls">
     <span id="hud-progress">Explored 0 of 7</span>
-    <button id="hud-journal" type="button" title="Open my journal">📖 Journal</button>
-    <button id="hud-goals" type="button" title="Look at the whiteboard">✓ Goals</button>
-    <button id="hud-phone" type="button" title="Contact me">☏ Phone</button>
-    <button id="hud-sound" type="button" title="Toggle sound">♪ Sound on</button>
-    <button id="hud-settings" type="button" title="Settings">⚙ Settings</button>
-    <button id="hud-help" type="button" title="How to play">? Help</button>
+    <button id="hud-journal" type="button" title="Open my journal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h7a2 2 0 0 1 2 2v12H6a2 2 0 0 1-2-2z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 5h-7a2 2 0 0 0-2 2v12h7a2 2 0 0 0 2-2z" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="hud-label">Journal</span></button>
+    <button id="hud-goals" type="button" title="Look at the whiteboard"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 12l3 3 5-6" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="hud-label">Goals</span></button>
+    <button id="hud-phone" type="button" title="Contact me"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h4l2 5-2.5 1.5a12 12 0 0 0 5 5L16 12l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 4 5a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="hud-label">Phone</span></button>
+    <button id="hud-tour" type="button" title="Take the 60-second tour"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="18" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="6" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 16.5C12 14 12 10 16 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="3 2"/></svg><span class="hud-label">Tour</span></button>
+    <button id="hud-places" type="button" title="Jump to a place in the room" aria-haspopup="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.5-7-11a7 7 0 0 1 14 0c0 4.5-7 11-7 11z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="10" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="hud-label">Places</span></button>
+    <button id="hud-sound" type="button" title="Toggle sound" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="hud-label">Sound on</span></button>
+    <button id="hud-settings" type="button" title="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1" stroke="currentColor" stroke-width="2"/></svg><span class="hud-label">Settings</span></button>
+    <button id="hud-help" type="button" title="How to play"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9.5 9a2.5 2.5 0 1 1 3.4 2.3c-.8.3-.9 1-.9 1.7" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="17" r="1" fill="currentColor"/></svg><span class="hud-label">Help</span></button>
   </div>
+
+  <!-- Room map: jump to any hotspot -->
+  <div id="places-menu" class="hidden" role="menu" aria-label="Places in the room">
+    <button type="button" data-place="bed" role="menuitem">Bed — my story</button>
+    <button type="button" data-place="posters" role="menuitem">Posters — research</button>
+    <button type="button" data-place="journal" role="menuitem">Bookshelf — journal</button>
+    <button type="button" data-place="computer" role="menuitem">Computer — projects</button>
+    <button type="button" data-place="whiteboard" role="menuitem">Whiteboard — goals</button>
+    <button type="button" data-place="beanbag" role="menuitem">Beanbag — relax</button>
+    <button type="button" data-place="door" role="menuitem">Door — say goodbye</button>
+  </div>
+
+  <button id="skip-intro" type="button" class="hidden">Skip intro ▸</button>
 
   <!-- Simulated desktop OS -->
   <div id="os-overlay" class="hidden" role="dialog" aria-label="Rakat's computer">
     <div id="os-menubar">
-      <div class="os-menu"><button type="button">System</button>
-        <div class="os-dropdown">
-          <button type="button" data-action="about">About This Room</button>
-          <button type="button" data-action="return">Return to Room</button>
+      <div class="os-menu"><button type="button" aria-haspopup="true">System</button>
+        <div class="os-dropdown" role="menu">
+          <button type="button" data-action="about" role="menuitem">About This Room</button>
+          <button type="button" data-action="tour" role="menuitem">Take the Quick Tour</button>
+          <button type="button" data-action="return" role="menuitem">Return to Room</button>
         </div>
       </div>
-      <div class="os-menu"><button type="button">File</button>
-        <div class="os-dropdown">
-          <button type="button" data-action="close-window">Close Window</button>
+      <div class="os-menu"><button type="button" aria-haspopup="true">File</button>
+        <div class="os-dropdown" role="menu">
+          <button type="button" data-action="close-window" role="menuitem">Close Window</button>
+          <button type="button" data-action="projects" role="menuitem">Open My Projects</button>
+          <button type="button" data-action="browser" role="menuitem">Open Browser</button>
         </div>
       </div>
-      <div class="os-menu"><button type="button">View</button>
-        <div class="os-dropdown">
-          <button type="button" data-action="help">How this works</button>
+      <div class="os-menu"><button type="button" aria-haspopup="true">View</button>
+        <div class="os-dropdown" role="menu">
+          <button type="button" data-action="show-desktop" role="menuitem">Show Desktop</button>
+          <button type="button" data-action="help" role="menuitem">How this works</button>
         </div>
       </div>
-      <div class="os-menu"><button type="button">Window</button>
-        <div class="os-dropdown">
-          <button type="button" data-action="return">Return to Room</button>
+      <div class="os-menu"><button type="button" aria-haspopup="true">Window</button>
+        <div class="os-dropdown" role="menu">
+          <button type="button" data-action="min-all" role="menuitem">Minimize All Windows</button>
+          <button type="button" data-action="return" role="menuitem">Return to Room</button>
         </div>
       </div>
-      <div class="os-menu"><button type="button">Help</button>
-        <div class="os-dropdown">
-          <button type="button" data-action="help">How this works</button>
-          <button type="button" data-action="about">About This Room</button>
+      <div class="os-menu"><button type="button" aria-haspopup="true">Help</button>
+        <div class="os-dropdown" role="menu">
+          <button type="button" data-action="help" role="menuitem">How this works</button>
+          <button type="button" data-action="about" role="menuitem">About This Room</button>
         </div>
       </div>
       <span id="os-clock" aria-label="Time"></span>
     </div>
     <div id="os-desktop">
-      <button type="button" class="os-icon" data-section="projects"><span class="os-icon-glyph">▦</span><span>My Projects</span></button>
-      <button type="button" class="os-icon" data-section="experience"><span class="os-icon-glyph">▤</span><span>Work Experience</span></button>
-      <button type="button" class="os-icon" data-section="research"><span class="os-icon-glyph">❖</span><span>Research</span></button>
-      <button type="button" class="os-icon" data-section="resume"><span class="os-icon-glyph">✎</span><span>Résumé</span></button>
-      <button type="button" class="os-icon" data-section="github"><span class="os-icon-glyph">GH</span><span>GitHub</span></button>
-      <div id="os-window">
-        <div id="os-window-bar">
-          <span id="os-window-title">My Projects</span>
-          <button id="os-window-close" type="button" aria-label="Close window">✕</button>
-        </div>
-        <div id="os-window-main">
-          <div id="os-sidebar"></div>
-          <div id="os-window-body"></div>
-        </div>
-        <div id="os-status">Ready.</div>
-      </div>
+      <canvas id="os-wallpaper-canvas" aria-hidden="true"></canvas>
+      <button type="button" class="os-icon" data-section="projects"><span class="os-icon-glyph"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="10" width="36" height="28" rx="3" fill="#F5EFE3" stroke="#14100C" stroke-width="2.5"/><path d="M6 18h36" stroke="#14100C" stroke-width="2.5"/><circle cx="14" cy="14" r="2" fill="#E8B84B"/><path d="M12 28l6-6 5 5 4-4 7 7" fill="none" stroke="#2E7D32" stroke-width="2.5"/></svg></span><span>My Projects</span></button>
+      <button type="button" class="os-icon" data-section="experience"><span class="os-icon-glyph"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="12" width="32" height="26" rx="3" fill="#F5EFE3" stroke="#14100C" stroke-width="2.5"/><path d="M8 20h32" stroke="#14100C" stroke-width="2.5"/><rect x="14" y="25" width="20" height="3" fill="#14100C"/><rect x="14" y="31" width="14" height="3" fill="#8a6d3b"/></svg></span><span>Work Experience</span></button>
+      <button type="button" class="os-icon" data-section="research"><span class="os-icon-glyph"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="16" fill="#F5EFE3" stroke="#14100C" stroke-width="2.5"/><path d="M8 24h32M24 8c6 5 6 27 0 32M24 8c-6 5-6 27 0 32" fill="none" stroke="#2E7D32" stroke-width="2"/></svg></span><span>Research</span></button>
+      <button type="button" class="os-icon" data-section="resume"><span class="os-icon-glyph"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="10" y="8" width="28" height="34" rx="2" fill="#F5EFE3" stroke="#14100C" stroke-width="2.5"/><path d="M16 17h16M16 23h16M16 29h10" stroke="#14100C" stroke-width="2.5"/><circle cx="33" cy="33" r="5" fill="#E8B84B" stroke="#14100C" stroke-width="2"/></svg></span><span>Résumé</span></button>
+      <button type="button" class="os-icon" data-section="browser"><span class="os-icon-glyph"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="17" fill="#F5EFE3" stroke="#14100C" stroke-width="2.5"/><path d="M7 24h34M24 7c5 5 5 29 0 34M24 7c-5 5-5 29 0 34" fill="none" stroke="#2E7D32" stroke-width="2"/><path d="M12 14l24 20" stroke="#E8B84B" stroke-width="2"/></svg></span><span>Browser</span></button>
+      <button type="button" class="os-icon" data-section="github"><span class="os-icon-glyph"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="17" fill="#14100C"/><path d="M15 18c2-3 5-4 9-4s7 1 9 4c1 2 1 5 0 8-1 4-4 6-9 6s-8-2-9-6c-1-3-1-6 0-8z" fill="#F5EFE3"/><circle cx="20" cy="24" r="2" fill="#14100C"/><circle cx="28" cy="24" r="2" fill="#14100C"/></svg></span><span>GitHub</span></button>
+      <div id="os-windows"></div>
+      <div id="os-taskbar" role="toolbar" aria-label="Open windows"></div>
+      <span id="os-status" role="status">Ready.</span>
+      <button id="os-return" type="button">Return to Room</button>
     </div>
-    <button id="os-return" type="button">Return to Room</button>
   </div>
 
-  <!-- Panels: journal, whiteboard, posters, phone, settings, help -->
-  <div id="panel-overlay" class="hidden">
-    <section class="panel book hidden" data-panel="journal" role="dialog" aria-label="My journal">
-      <button class="panel-close" type="button" data-close-panel aria-label="Close journal">✕</button>
-      <div class="book-pages">
-        <div class="book-page" id="journal-left"></div>
-        <div class="book-page" id="journal-right"></div>
-      </div>
-      <div class="book-nav">
-        <button id="journal-prev" type="button">← Prev</button>
-        <span id="journal-page-label">Page 1 of 2</span>
-        <button id="journal-next" type="button">Next →</button>
-      </div>
-    </section>
+  <!-- Panels -->
+  <section class="panel book hidden" id="panel-journal" role="dialog" aria-label="My journal">
+    <button class="panel-close" type="button" data-close-panel aria-label="Close journal">✕</button>
+    <div id="journal-body"></div>
+    <div class="book-nav">
+      <button id="journal-prev" type="button">← Prev</button>
+      <span id="journal-page-label">Spread 1 of 3</span>
+      <button id="journal-next" type="button">Next →</button>
+    </div>
+  </section>
 
-    <section class="panel board hidden" data-panel="whiteboard" role="dialog" aria-label="Goals whiteboard">
-      <button class="panel-close" type="button" data-close-panel aria-label="Close whiteboard">✕</button>
-      <h3>Goals</h3>
-      <ul id="whiteboard-list"></ul>
-      <p id="whiteboard-progress"></p>
-      <p class="panel-note">Tap a goal to check it off. This is the real list — the only one.</p>
-    </section>
+  <section class="panel board hidden" id="panel-whiteboard" role="dialog" aria-label="Goals whiteboard">
+    <button class="panel-close" type="button" data-close-panel aria-label="Close whiteboard">✕</button>
+    <h3>Goals</h3>
+    <div id="whiteboard-body"></div>
+  </section>
 
-    <section class="panel wall hidden" data-panel="posters" role="dialog" aria-label="Research posters">
-      <button class="panel-close" type="button" data-close-panel aria-label="Close posters">✕</button>
-      <h3>What I'm thinking about</h3>
-      <div id="posters-grid"></div>
-    </section>
+  <section class="panel wall hidden" id="panel-posters" role="dialog" aria-label="Research posters">
+    <button class="panel-close" type="button" data-close-panel aria-label="Close posters">✕</button>
+    <div id="posters-body"></div>
+  </section>
 
-    <section class="panel phone-panel hidden" data-panel="phone" role="dialog" aria-label="Contact">
-      <button class="panel-close" type="button" data-close-panel aria-label="Close phone">✕</button>
-      <h3>Reach me</h3>
-      <div id="phone-rows"></div>
-      <form id="contact-form">
-        <label>Name <input name="name" type="text" autocomplete="name" required></label>
-        <label>Email <input name="email" type="email" autocomplete="email" required></label>
-        <label>Message <textarea name="message" rows="3" required></textarea></label>
-        <button type="submit">Send message</button>
-        <p id="contact-note" role="status"></p>
-      </form>
-    </section>
+  <section class="panel phone-panel hidden" id="panel-phone" role="dialog" aria-label="Contact">
+    <button class="panel-close" type="button" data-close-panel aria-label="Close phone">✕</button>
+    <h3>Reach me</h3>
+    <div id="phone-rows"></div>
+    <button id="phone-cv-btn" type="button">Download my one-page CV (PDF)</button>
+    <p id="phone-cv-note" class="panel-note" role="status"></p>
+    <div class="phone-form">
+      <label>Name <input id="phone-name" type="text" autocomplete="name"></label>
+      <label>Email <input id="phone-email" type="email" autocomplete="email"></label>
+      <label>Message <textarea id="phone-message" rows="3"></textarea></label>
+      <button id="phone-send" type="button">Send message</button>
+      <p id="phone-status" role="status"></p>
+    </div>
+  </section>
 
-    <section class="panel card hidden" data-panel="settings" role="dialog" aria-label="Settings">
-      <button class="panel-close" type="button" data-close-panel aria-label="Close settings">✕</button>
-      <h3>Settings</h3>
-      <button id="setting-sound" type="button">Sound: On</button>
-      <button id="setting-motion" type="button">Reduce motion: Off</button>
-      <div class="setting-row">Text speed:
-        <button type="button" data-text-speed="slow">Slow</button>
-        <button type="button" data-text-speed="normal" class="active">Normal</button>
-        <button type="button" data-text-speed="fast">Fast</button>
-      </div>
-      <button id="setting-restart" type="button">Restart the visit (clear save)</button>
-    </section>
+  <section class="panel card hidden" id="panel-tour" role="dialog" aria-label="Quick tour — content index">
+    <button class="panel-close" type="button" data-close-panel aria-label="Close tour index">✕</button>
+    <h3>Quick Tour — everything, fast</h3>
+    <p class="panel-note">No tasks, no gates. Jump straight to what you need:</p>
+    <div class="tour-jumps">
+      <button type="button" data-jump="projects">Projects</button>
+      <button type="button" data-jump="experience">Work Experience</button>
+      <button type="button" data-jump="skills">Skills</button>
+      <button type="button" data-jump="resume">Résumé</button>
+      <button type="button" data-jump="certs">Certifications</button>
+      <button type="button" data-jump="goals">Goals</button>
+      <button type="button" data-jump="contact">Contact</button>
+    </div>
+  </section>
 
-    <section class="panel card hidden" data-panel="help" role="dialog" aria-label="How to play">
-      <button class="panel-close" type="button" data-close-panel aria-label="Close help">✕</button>
-      <h3>How to play</h3>
-      <ul>
-        <li><strong>Click anywhere</strong> and I'll walk over there.</li>
-        <li><strong>Hover over things</strong> to see what they are — then click them.</li>
-        <li><strong>The computer</strong> opens my desktop: projects, experience, research, résumé.</li>
-        <li><strong>The journal</strong> (bookshelf) holds my skills and milestones.</li>
-        <li><strong>The whiteboard</strong> is my real goals list — tap to check one off.</li>
-        <li><strong>The door</strong> ends the visit — that's where you say goodbye.</li>
-        <li><strong>Esc</strong> closes any window. Your progress is saved on this device.</li>
-      </ul>
-    </section>
-  </div>
+  <section class="panel card hidden" id="panel-settings" role="dialog" aria-label="Settings">
+    <button class="panel-close" type="button" data-close-panel aria-label="Close settings">✕</button>
+    <h3>Settings</h3>
+    <label class="setting-row">Volume <input id="setting-volume" type="range" min="0" max="100" value="80"> <span id="setting-volume-val">80%</span></label>
+    <label class="setting-row"><input id="setting-mute" type="checkbox"> Mute all sound</label>
+    <label class="setting-row"><input id="setting-music" type="checkbox" checked> Background music</label>
+    <label class="setting-row">Text speed
+      <select id="setting-text-speed">
+        <option value="slow">Slow</option>
+        <option value="normal" selected>Normal</option>
+        <option value="fast">Fast</option>
+      </select>
+    </label>
+    <label class="setting-row"><input id="setting-reduce-motion" type="checkbox"> Reduce motion</label>
+    <label class="setting-row">Quality
+      <select id="setting-quality">
+        <option value="full" selected>Full</option>
+        <option value="reduced">Reduced (fewer effects)</option>
+      </select>
+    </label>
+    <button id="setting-unstuck" type="button">Return to the centre of the room</button>
+    <button id="setting-restart" type="button">Restart the visit (clear save)</button>
+  </section>
+
+  <section class="panel card hidden" id="panel-restart" role="dialog" aria-label="Restart the visit">
+    <button class="panel-close" type="button" data-close-panel aria-label="Close restart">✕</button>
+    <h3>Start over?</h3>
+    <p>This leaves the room and starts a fresh visit. Your saved progress on this device is cleared.</p>
+    <button id="restart-confirm-yes" type="button">Yes, start over</button>
+    <button id="restart-confirm-no" type="button">No, keep exploring</button>
+  </section>
+
+  <section class="panel card hidden" id="panel-help" role="dialog" aria-label="How to play">
+    <button class="panel-close" type="button" data-close-panel aria-label="Close help">✕</button>
+    <h3>How to play</h3>
+    <ul>
+      <li><strong>Click anywhere</strong> and I'll walk over there. <strong>Arrow keys / W A S D</strong> move me too.</li>
+      <li><strong>Hover over things</strong> to see what they are — then click them.</li>
+      <li><strong>The computer</strong> opens my desktop: projects, experience, research, résumé — all inside the game.</li>
+      <li><strong>The journal</strong> (bookshelf) holds my skills, education and milestones.</li>
+      <li><strong>The whiteboard</strong> is my real goals list — tap to check one off.</li>
+      <li><strong>The door</strong> ends the visit — that's where you say goodbye.</li>
+      <li><strong>Esc</strong> closes any window. Your progress is saved on this device.</li>
+    </ul>
+  </section>
 
   <!-- Loading screen -->
   <div id="loading-screen" role="dialog" aria-label="Loading">
@@ -170,8 +225,10 @@
     <div id="loading-bar"><div id="loading-bar-fill"></div></div>
     <p id="loading-label">Loading the room…</p>
     <p id="loading-error" class="hidden">The room image didn't load — check your connection and refresh the page. Everything else is ready.</p>
+    <button id="loading-retry" type="button" class="hidden">Try loading again</button>
     <button id="enter-room" type="button" disabled>Enter the room</button>
     <button id="continue-game" type="button" class="hidden" disabled>Continue where I left off</button>
+    <button id="quick-tour" type="button" disabled>Take the 60-second tour</button>
     <p class="loading-note">Sound on recommended · Click to walk · No tracking, no accounts</p>
     <p class="rotate-hint">Tip: this room is widest in landscape — rotate your phone for the full view.</p>
   </div>
@@ -179,6 +236,7 @@
 <script src="js/supabase-config.js"></script>
 <script src="js/supabase.js"></script>
 <script src="js/content.js"></script>
+<script src="js/character.js"></script>
 <script src="js/dialogue.js"></script>
 <script src="js/os.js"></script>
 <script src="js/panels.js"></script>
