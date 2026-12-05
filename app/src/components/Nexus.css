@@ -1,0 +1,121 @@
+/* The Intelligence Nexus — hero sculpture */
+
+.nexus {
+  width: 100%;
+}
+
+.nexus-stage {
+  position: relative;
+  height: 520px;
+  background:
+    radial-gradient(ellipse 70% 55% at 50% 62%, rgba(103, 207, 202, 0.07), transparent 70%),
+    var(--surface);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.nexus-stage--compact {
+  height: 340px;
+}
+
+.nexus-stage canvas {
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y;
+}
+
+.nexus-fallback {
+  width: 100%;
+  height: 100%;
+}
+
+.nexus-fallback svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* HTML overlay label — mirrors hover / selection, never WebGL-only. */
+.nexus-label {
+  position: absolute;
+  left: var(--space-4);
+  top: var(--space-4);
+  max-width: min(560px, calc(100% - 2rem));
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--text-sm);
+  color: var(--text-2);
+  background: rgba(9, 12, 16, 0.72);
+  border: 1px solid var(--line-soft);
+  border-radius: 8px;
+  pointer-events: none;
+}
+
+.nexus-label strong {
+  color: var(--text);
+}
+
+.nexus-label-index {
+  font-family: var(--font-mono);
+  color: var(--accent);
+  margin-right: 0.5rem;
+}
+
+/* Keyboard-accessible pillar buttons — the real controls. */
+.nexus-pillars {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+}
+
+.nexus-pillar-btn {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  font-size: var(--text-sm);
+  color: var(--text-2);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  transition:
+    border-color var(--dur-ui) var(--ease-out),
+    color var(--dur-ui) var(--ease-out),
+    background var(--dur-ui) var(--ease-out);
+}
+
+.nexus-pillar-btn:hover {
+  color: var(--text);
+  border-color: var(--accent-line);
+}
+
+.nexus-pillar-btn[aria-pressed='true'] {
+  color: var(--accent-ink);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.nexus-pillar-btn[aria-pressed='true'] .nexus-pillar-index {
+  color: var(--accent-ink);
+}
+
+.nexus-pillar-index {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--accent);
+}
+
+@media (max-width: 640px) {
+  .nexus-stage {
+    height: 400px;
+  }
+
+  .nexus-stage--compact {
+    height: 300px;
+  }
+
+  .nexus-label-short {
+    display: none;
+  }
+}
