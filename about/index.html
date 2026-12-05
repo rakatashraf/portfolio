@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <!--
+      Single Page Apps for GitHub Pages
+      https://github.com/rafgraph/spa-github-pages
+      This script takes the redirect query (?/path) written by 404.html
+      and restores the intended route before React Router starts.
+    -->
+    <script>
+      (function (l) {
+        if (l.search[1] === '/') {
+          var decoded = l.search
+            .slice(1)
+            .split('&')
+            .map(function (s) {
+              return s.replace(/~and~/g, '&')
+            })
+            .join('?')
+          window.history.replaceState(
+            null,
+            null,
+            l.pathname.slice(0, -1) + decoded + l.hash
+          )
+        }
+      })(window.location)
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>About &amp; Experience — Rakat Bin Ashraf</title>
+    <meta
+      name="description"
+      content="Professional experience, education, research and skills."
+    />
+    <meta name="author" content="Rakat Bin Ashraf" />
+    <link rel="canonical" href="https://rakatashraf.github.io/portfolio/about/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Rakat Bin Ashraf" />
+    <meta
+      property="og:title"
+      content="About &amp; Experience — Rakat Bin Ashraf"
+    />
+    <meta
+      property="og:description"
+      content="Professional experience, education, research and skills."
+    />
+    <meta property="og:url" content="https://rakatashraf.github.io/portfolio/about/" />
+    <meta property="og:image" content="https://rakatashraf.github.io/portfolio/assets/rakat-photo.png" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="theme-color" content="#090c10" />
+    <link rel="icon" type="image/svg+xml" href="/portfolio/favicon.svg" />
+    <!-- Fonts are self-hosted in /portfolio/fonts/ (see src/index.css). -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Rakat Bin Ashraf",
+        "url": "https://rakatashraf.github.io/portfolio/",
+        "jobTitle": "Product · Data · AI",
+        "alumniOf": {
+          "@type": "CollegeOrUniversity",
+          "name": "Bangladesh Army University of Engineering & Technology"
+        },
+        "address": { "@type": "PostalAddress", "addressLocality": "Rajshahi", "addressCountry": "BD" },
+        "sameAs": [
+          "https://www.linkedin.com/in/rakatashraf1/",
+          "https://github.com/rakatashraf",
+          "https://www.facebook.com/rakat.ashraf.3"
+        ]
+      }
+    </script>
+    <script type="module" crossorigin src="/portfolio/assets/index-Cj9jmghy.js"></script>
+    <link rel="modulepreload" crossorigin href="/portfolio/assets/rolldown-runtime-BLXQ4ufn.js">
+    <link rel="modulepreload" crossorigin href="/portfolio/assets/three-ByRiqVgb.js">
+    <link rel="stylesheet" crossorigin href="/portfolio/assets/index-_sXugumo.css">
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript><main><h1>About &amp; Experience</h1><p>Professional experience, education, research and skills.</p><p><a href="https://rakatashraf.github.io/portfolio/">Portfolio home</a> · <a href="https://rakatashraf.github.io/portfolio/work/">Work</a> · <a href="https://rakatashraf.github.io/portfolio/contact/">Contact</a></p></main></noscript>
+  </body>
+</html>
