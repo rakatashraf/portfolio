@@ -1,0 +1,69 @@
+/* Shared button styles for pages — mirrors the .btn rules in Nav.css
+   so pages do not depend on Nav's stylesheet import order. */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 22px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  line-height: 1;
+  color: var(--accent-ink);
+  background: var(--accent);
+  border: 1px solid var(--accent);
+  text-decoration: none;
+  transition:
+    transform var(--dur-hover) var(--ease-out),
+    background var(--dur-hover),
+    color var(--dur-hover),
+    border-color var(--dur-hover);
+}
+.btn:hover {
+  background: #7fd8d3;
+  text-decoration: none;
+  transform: translateY(-1px);
+}
+.btn .btn-arrow {
+  transition: transform var(--dur-hover) var(--ease-out);
+}
+.btn:hover .btn-arrow {
+  transform: translateX(3px);
+}
+.btn-small {
+  padding: 9px 16px;
+  font-size: 0.85rem;
+}
+.btn-ghost {
+  background: transparent;
+  color: var(--text);
+  border-color: var(--line);
+}
+.btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: var(--muted-2);
+}
+
+/* Light-section variant: ghost button on paper background. */
+.section-light .btn-ghost {
+  color: var(--ink);
+  border-color: var(--ink-muted);
+}
+.section-light .btn-ghost:hover {
+  background: rgba(20, 24, 29, 0.06);
+  border-color: var(--ink);
+}
+
+/* Visually hidden but available to screen readers. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
