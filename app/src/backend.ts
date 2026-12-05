@@ -1,5 +1,5 @@
 // Public configuration only. Never use service_role keys here.
-export const backendConfig = { url: '', anonKey: '', contactEnabled: false }
+export const backendConfig = { url: 'https://tqmgaiuivkqxifgduibp.supabase.co', anonKey: 'sb_publishable_xbmjDOSvJ85JJHEqp9z5Rw_Q3dvV_es', contactEnabled: false }
 export const backendConfigured = /^https:\/\/[a-z0-9-]+\.supabase\.co\/?$/i.test(backendConfig.url) && Boolean(backendConfig.anonKey) && !backendConfig.anonKey.startsWith('sb_secret_')
 export async function api<T>(path:string, options:RequestInit={}, token?:string):Promise<T> {
   if(!backendConfigured)throw Error('Supabase is not configured.')
