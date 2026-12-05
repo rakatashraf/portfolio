@@ -10,6 +10,8 @@ import Services from './pages/Services'
 import Insights from './pages/Insights'
 import Contact from './pages/Contact'
 import NotFound from './pages/NotFound'
+import InsightArticle from './pages/InsightArticle'
+import { publishedInsights } from './editorial'
 import { profile, projects } from './content'
 
 function ScrollToTop() {
@@ -32,12 +34,14 @@ function ScrollToTop() {
 function PageMeta() {
   const { pathname } = useLocation()
   useEffect(() => {
-    const project = projects.find((p) => pathname === '/work/' + p.slug)
+    const route = pathname.replace(/\/+$/, '') || '/'
+    const project = projects.find((p) => route === '/work/' + p.slug)
     const labels: Record<string, string> = { '/about': 'About & Experience', '/work': 'Selected Work', '/services': 'Services & Capabilities', '/insights': 'Insights', '/contact': 'Contact' }
-    const label = project?.name ?? labels[pathname]
+    const article = publishedInsights.find((item) => route === '/insights/' + item.slug)
+    const label = project?.name ?? article?.title ?? labels[route]
     const title = label ? label + ' — ' + profile.name : profile.name + ' — Product · Data · AI'
-    const description = project?.tagline ?? (label ? label + ' | ' + profile.name + ' — product, business, data and technology.' : profile.intro)
-    const url = 'https://rakatashraf.github.io/portfolio' + (pathname === '/' ? '/' : pathname)
+    const description = project?.tagline ?? article?.summary ?? (label ? label + ' | ' + profile.name + ' — product, business, data and technology.' : profile.intro)
+    const url = 'https://rakatashraf.github.io/portfolio' + (route === '/' ? '/' : route + '/')
     document.title = title
     document.querySelector('meta[name="description"]')?.setAttribute('content', description)
     document.querySelector('meta[property="og:title"]')?.setAttribute('content', title)
@@ -63,6 +67,7 @@ export default function App() {
           <Route path="/about" element={<About />} />
           <Route path="/work" element={<Work />} />
           <Route path="/work/:slug" element={<CaseStudy />} />
+          <Route path="/insights/:slug" element={<InsightArticle />} />
           <Route path="/services" element={<Services />} />
           <Route path="/insights" element={<Insights />} />
           <Route path="/contact" element={<Contact />} />

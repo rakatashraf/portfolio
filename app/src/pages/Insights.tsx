@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { pillars, profile, researchItems } from '../content'
+import { publishedInsights } from '../editorial'
 import './Insights.css'
 import '../components/buttons.css'
 
@@ -17,6 +18,7 @@ export default function Insights() {
           </p>
         </div>
       </section>
+      {publishedInsights.length > 0 && <section className="section"><div className="wrap"><h2>Published writing</h2><ul className="research-list">{publishedInsights.map((item) => <li key={item.slug}><p className="research-kind">{item.date}</p><h3><Link to={'/insights/' + item.slug}>{item.title}</Link></h3><p>{item.summary}</p></li>)}</ul></div></section>}
       <section className="section"><div className="wrap">
         <h2>Topics of interest</h2>
         <ul className="insights-topics">{pillars.map((p) => <li key={p.id}><h3>{p.title}</h3><p>{p.short}</p></li>)}</ul>

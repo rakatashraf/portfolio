@@ -107,6 +107,7 @@ export default function ServicesTabs({
         })}
       </div>
 
+      {pillars.filter((p) => p.id !== selected.id).map((p) => <div key={p.id} role="tabpanel" id={`pillar-panel-${p.id}`} aria-labelledby={`pillar-tab-${p.id}`} hidden />)}
       <div
         role="tabpanel"
         id={`pillar-panel-${selected.id}`}

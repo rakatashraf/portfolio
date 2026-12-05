@@ -2,6 +2,7 @@ import { Link, useParams } from 'react-router-dom'
 import Reveal from '../components/Reveal'
 import ProjectVisual from '../components/ProjectVisual'
 import { projects } from '../content'
+import { ProjectEvidence } from '../components/ProjectEvidence'
 import NotFound from './NotFound'
 import './CaseStudy.css'
 import '../components/buttons.css'
@@ -35,7 +36,7 @@ export default function CaseStudy() {
           {inProgress && <span className="status-chip status-wip">Work in progress</span>}
         </p>
 
-        <ProjectVisual project={project.id} interactive />
+        <ProjectVisual key={project.id} project={project.id} interactive />
         <nav className="case-jump" aria-label="In this case study">
           {[['overview','Overview'],['problem','Problem & role'],['method','Approach'],['features','Features'],['results','Results'],['links','Demo & source']].map(([id,label]) => <a key={id} href={'#cs-' + id + '-heading'}>{label}</a>)}
         </nav>
@@ -92,6 +93,7 @@ export default function CaseStudy() {
           </section>
         </Reveal>
 
+        <ProjectEvidence project={project.id} />
         <Reveal>
           <section aria-labelledby="cs-results-heading">
             <h2 id="cs-results-heading">Results</h2>

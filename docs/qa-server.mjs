@@ -4,10 +4,10 @@
 // Serves the built site at /portfolio/ like the live site.
 import { createReadStream, existsSync, statSync } from 'node:fs'
 import { createServer } from 'node:http'
-import { extname, join, normalize } from 'node:path'
+import { extname, join, normalize, resolve, sep } from 'node:path'
 
 const port = Number(process.argv[2] || 8905)
-const distDir = process.argv[3] || process.cwd()
+const distDir = resolve(process.argv[3] || process.cwd())
 const prefix = '/portfolio'
 
 const MIME = {
@@ -25,15 +25,16 @@ const MIME = {
 createServer((req, res) => {
   const url = new URL(req.url || '/', 'http://localhost')
   let path = decodeURIComponent(url.pathname)
-  if (!path.startsWith(prefix)) {
+  if (path !== prefix && !path.startsWith(prefix + '/')) {
     res.writeHead(404, { 'content-type': 'text/plain' })
     res.end('Not found — serve under /portfolio')
     return
   }
   let rel = path.slice(prefix.length) || '/'
   if (rel.endsWith('/')) rel += 'index.html'
-  const file = normalize(join(distDir, rel))
-  if (!file.startsWith(distDir) || !existsSync(file) || !statSync(file).isFile()) {
+  let file = normalize(join(distDir, rel))
+  if (existsSync(file) && statSync(file).isDirectory()) file = join(file, 'index.html')
+  if (!file.startsWith(distDir + sep) || !existsSync(file) || !statSync(file).isFile()) {
     // GitHub Pages behaviour: unknown path -> 404.html
     const fallback = join(distDir, '404.html')
     res.writeHead(404, { 'content-type': MIME['.html'] })

@@ -16,6 +16,7 @@ import {
   skillGroups,
 } from '../content'
 import './About.css'
+import { credentialDocuments } from '../editorial'
 import '../components/buttons.css'
 
 export default function About() {
@@ -324,6 +325,7 @@ export default function About() {
                     {cert.issuer} · {cert.platform}
                     {cert.date ? ` · ${cert.date}` : ''}
                   </p>
+                  {credentialDocuments[cert.title] && <p><a href={credentialDocuments[cert.title]} target="_blank" rel="noreferrer">View certificate document ↗</a></p>}
                   {cert.verifyUrl ? (
                     <a href={cert.verifyUrl} target="_blank" rel="noreferrer">
                       Verify on Coursera <span aria-hidden="true">↗</span>
