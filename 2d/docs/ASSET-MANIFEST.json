@@ -1,1 +1,301 @@
-{"audio_cues":[{"duration_ms":60,"freq_end":660,"freq_start":880,"gain":0.15,"name":"click","type":"square"},{"duration_ms":90,"freq_end":70,"freq_start":120,"gain":0.2,"name":"footstep","type":"sine"},{"duration_ms":120,"freq_end":180,"freq_start":300,"gain":0.12,"name":"page","type":"triangle"},{"duration_ms":300,"freq_end":1320,"freq_start":880,"gain":0.2,"name":"chime","type":"sine"},{"duration_ms":400,"freq_end":990,"freq_start":660,"gain":0.18,"name":"farewell","type":"sine"}],"character":{"id":"rakat","palette_locks":["#2E2E33","#6B6F75","#7A7A55","#C98A5E","#4A4A4E","#1E1B18"],"palette_notes":"jacket charcoal, tee grey, cargo olive, skin, sneakers, hair. Outfit matches the reference turnaround exactly.","sheet_dimensions":{"height":1792,"width":2400},"sheet_source":"Gemini_Generated_Image_xqlk0lxqlk0lxqlk.jpg (user-uploaded turnaround)","turnaround_views":["front","three_quarter","profile","back"]},"engine":"canvas2d","game_id":"rakat-world-2d","room":{"scene":{"camera_x_max":419,"drawn_height":720,"drawn_width":1699},"shipped":"assets/room.jpg (2048x868, q82)","source":"Gemini_Generated_Image_6heqb06heqb06heq.jpg (user-uploaded room reference, 3168x1344)","whiteboard_edit":"The reference whiteboard's unverified goal list was painted over with a gradient sampled from the board itself; the game draws the 3 verified goals on the board at runtime from content (never baked into pixels)."},"showcase":{"badge":"Point-and-Click Adventure","contrast_notes":"Gold #E8B84B on dark #14100C = 10.27:1; body text #F5EFE3 on dark = 16.53:1 (WCAG 2.2 AA, computed).","contrast_ratio":10.27,"theme_accent":"#E8B84B"},"sprites":[{"action":"idle","file":"assets/character/front.png","fps":12,"frames":1,"notes":"Procedural breathing bob + blink-free sway in code; single frame.","tile_size":[277,800],"view":"front"},{"action":"walk","file":"assets/character/side.png","fps":8,"frames":2,"notes":"Procedural walk: side view + vertical bob + +-1.5deg tilt + shadow squash. No frame-by-frame leg cycle exists in the source art; see LIMITATIONS.md. Flipped horizontally for leftward walking.","tile_size":[153,800],"view":"profile"},{"action":"talk","file":"assets/character/three_quarter.png","fps":12,"frames":1,"notes":"Used when Rakat faces the visitor to speak (farewell, dialogue beats).","tile_size":[274,800],"view":"three_quarter"},{"action":"sit","file":"assets/character/front.png","fps":12,"frames":1,"notes":"Front view at 0.78 scale on the beanbag with a sunk pose; no separate sitting art exists in the source. See LIMITATIONS.md.","tile_size":[277,800],"view":"front"},{"action":"back","file":"assets/character/back.png","fps":12,"frames":1,"notes":"Reserved for walking away / door exit beats.","tile_size":[278,800],"view":"back"}],"title":"Rakat World — MY WORLD","validation":"game-universe-studio validator script (game_manifest_validator.py) was NOT shipped with the installed skill (only SKILL.md + references were installed), so this manifest was checked by hand against references/game-manifest-schema.md: all required fields present, palette 6 colors, all sprite frames/fps/tile_size positive, all audio gains in (0, 0.4], frequencies in range, contrast above 4.5.","version":"1.0.0","viewport":{"aspect_ratio":"16:9","canvas_id":"game-canvas","height":720,"width":1280}}
+{
+ "audio_cues": [
+  {
+   "name": "click",
+   "type": "square",
+   "freq_start": 880,
+   "freq_end": 660,
+   "duration_ms": 60,
+   "gain": 0.05
+  },
+  {
+   "name": "footstep",
+   "type": "sine/triangle + noise",
+   "freq_start": 105,
+   "freq_end": 70,
+   "duration_ms": 90,
+   "gain": 0.08,
+   "notes": "Two variants, randomized; synced to walk contacts."
+  },
+  {
+   "name": "page",
+   "type": "triangle + noise",
+   "freq_start": 300,
+   "freq_end": 180,
+   "duration_ms": 120,
+   "gain": 0.07
+  },
+  {
+   "name": "chime",
+   "type": "sine",
+   "freq_start": 880,
+   "freq_end": 1320,
+   "duration_ms": 300,
+   "gain": 0.08
+  },
+  {
+   "name": "farewell",
+   "type": "sine",
+   "freq_start": 660,
+   "freq_end": 990,
+   "duration_ms": 400,
+   "gain": 0.07
+  },
+  {
+   "name": "sit",
+   "type": "sine + noise",
+   "freq_start": 140,
+   "freq_end": 70,
+   "duration_ms": 140,
+   "gain": 0.09
+  },
+  {
+   "name": "stand",
+   "type": "sine",
+   "freq_start": 90,
+   "freq_end": 150,
+   "duration_ms": 120,
+   "gain": 0.07
+  },
+  {
+   "name": "type",
+   "type": "square",
+   "freq_start": 1200,
+   "freq_end": 900,
+   "duration_ms": 30,
+   "gain": 0.025,
+   "notes": "Randomized pitch per keystroke."
+  },
+  {
+   "name": "monitor",
+   "type": "sine",
+   "freq_start": 440,
+   "freq_end": 1320,
+   "duration_ms": 220,
+   "gain": 0.06
+  },
+  {
+   "name": "door",
+   "type": "sine + noise",
+   "freq_start": 180,
+   "freq_end": 90,
+   "duration_ms": 500,
+   "gain": 0.05
+  },
+  {
+   "name": "marker",
+   "type": "noise",
+   "freq_start": 2400,
+   "freq_end": 2400,
+   "duration_ms": 250,
+   "gain": 0.035
+  },
+  {
+   "name": "book",
+   "type": "triangle + noise",
+   "freq_start": 320,
+   "freq_end": 200,
+   "duration_ms": 140,
+   "gain": 0.07
+  },
+  {
+   "name": "ambient_bed",
+   "type": "generative Web Audio",
+   "freq_start": null,
+   "freq_end": null,
+   "duration_ms": null,
+   "gain": 0.5,
+   "notes": "Original chords (4 progressions) + pentatonic plucks; no licence issue; no recorded music."
+  }
+ ],
+ "character": {
+  "id": "rakat",
+  "rig": "js/character.js \u2014 procedural 2D skeletal vector rig drawn from the turnaround; NOT frame-by-frame sprites (no walk frames exist in the source art). Poses: idle, walk (side + front), sit-chair, type, sit-bed, sit-beanbag, relax, read, reach, wave, present, phone, stretch. Walk phase advances by distance travelled (foot planting, no slide).",
+  "height_px": 250,
+  "height_note": "CHAR_H 250 = 69% of the 360 px door (door scene y 185-545). Down from 290.",
+  "palette_locks": [
+   "#2E2E33",
+   "#6B6F75",
+   "#7A7A55",
+   "#C98A5E",
+   "#4A4A4E",
+   "#1E1B18"
+  ],
+  "palette_notes": "jacket charcoal, tee grey, cargo olive, skin, sneakers, hair. Outfit matches the reference turnaround exactly.",
+  "sheet_dimensions": {
+   "height": 1792,
+   "width": 2400
+  },
+  "sheet_source": "Gemini_Generated_Image_xqlk0lxqlk0lxqlk.jpg (user-uploaded turnaround)",
+  "turnaround_views": [
+   "front",
+   "three_quarter",
+   "profile",
+   "back"
+  ],
+  "turnaround_pngs": "assets/character/{front,three_quarter,side,back}.png \u2014 source reference for the rig only; never rendered in-world. Known extraction artifacts (ghost shoe, grid sliver, jacket halo) left as-is, AUD-29 deferred."
+ },
+ "engine": "canvas2d",
+ "game_id": "rakat-world-2d",
+ "room": {
+  "scene": {
+   "camera_x_max": 419,
+   "drawn_height": 720,
+   "drawn_width": 1699,
+   "door": {
+    "x": [
+     1327,
+     1493
+    ],
+    "y": [
+     185,
+     545
+    ],
+    "height_px": 360
+   },
+   "whiteboard": {
+    "x": [
+     1141,
+     1286
+    ],
+    "y": [
+     145,
+     415
+    ],
+    "patch": [
+     1148,
+     188,
+     1280,
+     408
+    ]
+   },
+   "beanbag": {
+    "x": [
+     1330,
+     1550
+    ],
+    "y": [
+     540,
+     700
+    ]
+   },
+   "navmesh": "grid A* 10 px cells, 138x16; 910 walkable cells, all reachable from spawn; A* 56/56 approach-point pairs (Node check 2026-12-05)",
+   "spawn": [
+    1300,
+    660
+   ],
+   "hotspots": {
+    "bed": [
+     500,
+     668
+    ],
+    "posters": [
+     400,
+     668
+    ],
+    "journal": [
+     700,
+     668
+    ],
+    "computer": [
+     860,
+     648
+    ],
+    "whiteboard": [
+     1250,
+     645
+    ],
+    "beanbag": [
+     1425,
+     700
+    ],
+    "door": [
+     1505,
+     650
+    ]
+   }
+  },
+  "shipped": "assets/room.jpg (2048x868, q82)",
+  "source": "Gemini_Generated_Image_6heqb06heqb06heq.jpg (user-uploaded room reference, 3168x1344)",
+  "whiteboard_edit": "The reference whiteboard's unverified goal list was painted over with a gradient sampled from the board itself; the game draws the 3 verified goals on the board at runtime from content (never baked into pixels)."
+ },
+ "showcase": {
+  "badge": "Point-and-Click Adventure",
+  "contrast_notes": "Gold #E8B84B on dark #14100C = 10.27:1; body text #F5EFE3 on dark = 16.53:1 (WCAG 2.2 AA, computed).",
+  "contrast_ratio": 10.27,
+  "theme_accent": "#E8B84B"
+ },
+ "sprites": [
+  {
+   "action": "idle",
+   "file": "js/character.js (rig pose)",
+   "frames": "procedural",
+   "fps": 12,
+   "view": "front",
+   "notes": "Breathing + blinking; no sprite frame."
+  },
+  {
+   "action": "walk",
+   "file": "js/character.js (rig pose)",
+   "frames": "procedural",
+   "fps": 8,
+   "view": "profile",
+   "notes": "Interpolated skeletal walk, side + front; phase by distance travelled, foot planting, no slide. No frame-by-frame leg cycle exists in the source art; see LIMITATIONS.md."
+  },
+  {
+   "action": "sit-chair/type",
+   "file": "js/character.js (rig pose)",
+   "frames": "procedural",
+   "fps": 12,
+   "view": "profile",
+   "notes": "Seated at the desk facing the monitor; profile torso + arms forward to the keyboard."
+  },
+  {
+   "action": "sit-bed/sit-beanbag",
+   "file": "js/character.js (rig pose)",
+   "frames": "procedural",
+   "fps": 12,
+   "view": "front",
+   "notes": "Real seated rig poses (bent knees, weight transfer), facing the visitor. Not a scaled standing sprite."
+  },
+  {
+   "action": "read/wave/present/phone",
+   "file": "js/character.js (rig pose)",
+   "frames": "procedural",
+   "fps": 12,
+   "view": "front",
+   "notes": "Standing interaction poses with props (book, certificate, phone)."
+  },
+  {
+   "action": "back",
+   "file": "js/character.js (rig pose)",
+   "frames": "procedural",
+   "fps": 12,
+   "view": "back",
+   "notes": "Door-exit beats."
+  }
+ ],
+ "title": "Rakat World \u2014 MY WORLD",
+ "validation": "Checked by hand 2026-12-05: palette 6 colors, cue gains in (0, 0.4] (the ambient-bed music bus is 0.5 pre-master, scaled by the master volume), contrast above 4.5. The game-universe-studio validator script was NOT shipped with the installed skill (only SKILL.md + references), so no automated schema run exists.",
+ "version": "2.0.0",
+ "viewport": {
+  "aspect_ratio": "16:9 landscape / 9:16 portrait",
+  "canvas_id": "game-canvas",
+  "width": 1280,
+  "height": 720,
+  "portrait": {
+   "width": 720,
+   "height": 1280,
+   "camera_zoom": 1.6
+  }
+ },
+ "remaster": "2026-12-05 Phase 2-7 build on branch feature/my-world-remaster. Vanilla canvas 2D + DOM overlays (unchanged). Character is now a procedural skeletal rig, not sprite frames; the old sprite entries below describe rig poses.",
+ "binary_assets": [
+  {
+   "path": "assets/Rakat_Bin_Ashraf.pdf",
+   "bytes": 68798,
+   "md5": "7ee7adcf55f40d1ebe7c1b07f1b9342f",
+   "notes": "Canonical Bible-format CV for download. Contents API cannot carry it \u2014 upload via the browser flow."
+  }
+ ]
+}
