@@ -62,11 +62,11 @@ export default function ReferenceJourney({onSelect}:{onSelect:(id:PillarId)=>voi
  const active=Math.min(4,Math.max(0,Math.round(progress)))
  useEffect(()=>{
   let raf=0;const update=()=>{raf=0;const el=ref.current;if(!el)return;const r=el.getBoundingClientRect();const travel=Math.max(1,r.height-innerHeight);setProgress(Math.max(0,Math.min(4,-r.top/travel*4)))}
-  const scroll=()=>{if(!raf)raf=requestAnimationFrame(update)}
+  const scroll=()=>{if(!reduced&&!raf)raf=requestAnimationFrame(update)}
   window.addEventListener('scroll',scroll,{passive:true});window.addEventListener('resize',scroll);update()
   return()=>{window.removeEventListener('scroll',scroll);window.removeEventListener('resize',scroll);if(raf)cancelAnimationFrame(raf)}
- },[ref])
- const move=(index:number)=>{const el=ref.current;if(!el)return;const y=el.getBoundingClientRect().top+window.scrollY;const h=Math.max(0,el.offsetHeight-innerHeight);window.scrollTo({top:y+h*index/4,behavior:reduced?'auto':'smooth'});if(index>0)onSelect(ids[index-1])}
+ },[ref,reduced])
+ const move=(index:number)=>{if(reduced){setProgress(index);if(index>0)onSelect(ids[index-1]);return}const el=ref.current;if(!el)return;const y=el.getBoundingClientRect().top+window.scrollY;const h=Math.max(0,el.offsetHeight-innerHeight);window.scrollTo({top:y+h*index/4,behavior:reduced?'auto':'smooth'});if(index>0)onSelect(ids[index-1])}
  const fallback=<div className="journey-fallback" aria-hidden="true"><div/><div/><div/><div/></div>
  return <div className="reference-journey" ref={ref}>
  <section className="journey-sticky" aria-labelledby="hero-heading">

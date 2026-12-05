@@ -22,7 +22,7 @@ import '../components/buttons.css'
 
 export default function About() {
   const [expanded, setExpanded] = useState<Set<string>>(new Set())
-  const [selectedCategory, setSelectedCategory] = useState(skillGroups[0].category)
+  const [selectedCategory, setSelectedCategory] = useState(skillGroups[0]?.category??'')
   const [selectedSkill, setSelectedSkill] = useState<string | null>(null)
 
   const toggleRole = (id: string) => {
@@ -38,7 +38,7 @@ export default function About() {
   }
 
   const activeGroup =
-    skillGroups.find((g) => g.category === selectedCategory) ?? skillGroups[0]
+    skillGroups.find((g) => g.category === selectedCategory) ?? skillGroups[0] ?? {category:'Skills',items:[]}
 
   const normalized = (value: string) => value.toLowerCase().replace(/[^a-z0-9]/g, '')
   const skillKey = normalized(selectedSkill ?? '')
@@ -60,14 +60,14 @@ export default function About() {
       <Reveal>
         <section className="section section-light" aria-labelledby="about-bio-heading">
           <div className="wrap about-bio-grid">
-            <img
+            {profile.photoUrl&&<img
               loading="lazy"
               className="about-photo"
               src={profile.photoUrl}
               alt="Portrait of Rakat Bin Ashraf"
               width={480}
               height={600}
-            />
+            />}
             <div>
               <h2 id="about-bio-heading">Professional introduction</h2>
               <p>{profile.bio}</p>
@@ -134,6 +134,7 @@ export default function About() {
                     </p>
                     <h3>{role.title}</h3>
                     <p className="timeline-org">{role.organization}</p>
+                    {role.photoUrl&&<img className="experience-photo" src={role.photoUrl} alt={role.organization} loading="lazy"/>}
                     <p>{role.summary}</p>
                     <button
                       type="button"
@@ -314,7 +315,7 @@ export default function About() {
                   <p className="achievement-date">{achievement.date || '—'}</p>
                   <h3>{achievement.title}</h3>
                   <p className="achievement-org">{achievement.org}</p>
-                  <p>{achievement.detail}</p>
+                  <p>{achievement.detail}</p>{achievement.documentUrl&&<a href={achievement.documentUrl} target="_blank" rel="noreferrer">View evidence ↗</a>}
                 </li>
               ))}
             </ol>
@@ -327,7 +328,7 @@ export default function About() {
                     {cert.issuer} · {cert.platform}
                     {cert.date ? ` · ${cert.date}` : ''}
                   </p>
-                  {credentialDocuments[cert.title] && <p><a href={credentialDocuments[cert.title]} target="_blank" rel="noreferrer">View certificate document ↗</a></p>}
+                  {(cert.documentUrl||credentialDocuments[cert.title]) && <p><a href={cert.documentUrl||credentialDocuments[cert.title]} target="_blank" rel="noreferrer">View certificate document ↗</a></p>}
                   {cert.verifyUrl ? (
                     <a href={cert.verifyUrl} target="_blank" rel="noreferrer">
                       Verify on Coursera <span aria-hidden="true">↗</span>

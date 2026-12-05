@@ -24,9 +24,7 @@ import './Home.css'
 import '../components/buttons.css'
 
 /** Experience preview: the two current roles plus the most recent dated role. */
-const experiencePreview = ['exp-hult', 'exp-brainbee', 'exp-manydial']
-  .map((id) => experiences.find((e) => e.id === id))
-  .filter((e): e is (typeof experiences)[number] => Boolean(e))
+const getExperiencePreview = () => experiences.filter(e=>e.current).concat(experiences.filter(e=>!e.current).slice().reverse()).slice(0,3)
 
 export default function Home() {
   // The hero Nexus and the Services tabs share one selection: clicking a
@@ -54,14 +52,14 @@ export default function Home() {
       <Reveal>
         <section className="section section-light" aria-labelledby="home-about-heading">
           <div className="wrap home-about-grid">
-            <img
+            {profile.photoUrl&&<img
               loading="lazy"
               className="home-photo"
               src={profile.photoUrl}
               alt="Portrait of Rakat Bin Ashraf"
               width={480}
               height={600}
-            />
+            />}
             <div>
               <SectionHead
                 eyebrow="Introduction"
@@ -102,7 +100,7 @@ export default function Home() {
             <SectionHead
               eyebrow="Selected Work"
               title="Flagship projects"
-              lede="Three projects, taken from a real problem through research, modelling and a working product."
+              lede="Selected work across research, product thinking and technology."
             />
             <h3 id="home-work-heading" className="sr-only">
               Selected work
@@ -147,7 +145,7 @@ export default function Home() {
               Experience preview
             </h3>
             <ol className="timeline-excerpt">
-              {experiencePreview.map((role) => (
+              {getExperiencePreview().map((role) => (
                 <li key={role.id}>
                   <p className="timeline-dates">{role.dates}</p>
                   <h3>{role.title}</h3>

@@ -39,7 +39,7 @@ function Sheet({item,drag,reduced}:{item:Item;drag:{x:number;y:number};reduced:b
  return <mesh ref={ref} geometry={geo}><meshPhysicalMaterial map={tex} side={THREE.DoubleSide} transparent opacity={.94} roughness={.58} metalness={.04} clearcoat={.25}/></mesh>
 }
 export default function RecognitionPaper(){
- const items:Item[]=useMemo(()=>[...achievements.map(a=>({title:a.title,issuer:a.org,date:a.date,detail:a.detail})),...certifications.map(c=>({title:c.title,issuer:c.issuer,date:c.date,detail:c.platform,url:credentialDocuments[c.title]||c.verifyUrl||undefined}))],[])
+ const items:Item[]=useMemo(()=>[...achievements.map(a=>({title:a.title,issuer:a.org,date:a.date,detail:a.detail,url:a.documentUrl})),...certifications.map(c=>({title:c.title,issuer:c.issuer,date:c.date,detail:c.platform,url:c.documentUrl||credentialDocuments[c.title]||c.verifyUrl||undefined}))],[])
  const [index,setIndex]=useState(0),[drag,setDrag]=useState({x:0,y:0}),[supported]=useState(()=>{try{return Boolean(document.createElement('canvas').getContext('webgl2'))}catch{return false}})
  const active=items[index]??items[0],reduced=useReducedMotion(),{ref,inView}=useInViewPause<HTMLDivElement>('0px')
  const pointer=useRef<number|null>(null)

@@ -95,6 +95,7 @@ export default function CaseStudy() {
         </Reveal>
 
         {project.id==='agrifusion-bd' && <LivingWorld />}
+        {!!project.galleryUrls?.length && <section aria-labelledby="project-gallery"><h2 id="project-gallery">Project gallery</h2><div className="evidence-grid">{project.galleryUrls.map((url,i)=><figure className="evidence-card" key={url}><a href={url} target="_blank" rel="noreferrer"><img src={url} loading="lazy" alt={project.name+' project image '+(i+1)}/></a></figure>)}</div></section>}
         <ProjectEvidence project={project.id} />
         <Reveal>
           <section aria-labelledby="cs-results-heading">

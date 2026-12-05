@@ -139,7 +139,8 @@ export const pillars: {
   },
 ]
 
-export type ProjectId = 'lupus-cortex' | 'agrifusion-bd' | 'hallmate'
+export type KnownProjectId = 'lupus-cortex' | 'agrifusion-bd' | 'hallmate'
+export type ProjectId = string
 
 export const projects: {
   id: ProjectId
@@ -157,6 +158,8 @@ export const projects: {
   liveUrl: string | null
   repoUrl: string | null
   status: string
+  coverUrl?: string
+  galleryUrls?: string[]
 }[] = [
   {
     id: 'lupus-cortex',
@@ -241,6 +244,7 @@ export const experiences: {
   responsibilities: string[]
   achievements: string[]
   skills: string[]
+  photoUrl?: string
 }[] = [
   {
     id: 'exp-futuregen',
@@ -377,7 +381,7 @@ export const coursework = [
   'Software Development Project',
 ]
 
-export const achievements = [
+export const achievements: { date:string; org:string; title:string; detail:string; documentUrl?:string }[] = [
   { date: '2024', org: 'NASA Space Apps Challenge', title: '2nd Runner-Up, Khulna', detail: 'Team Lead, Demeters Crew. The team placed 2nd runner-up in the Khulna regional and progressed to the global round.' },
   { date: '2025', org: 'BAUET Tech Fair', title: '2nd Runner-Up — Software Showcasing (Lupus Cortex)', detail: 'Software Showcasing category at the BAUET Tech Fair 2025.' },
   { date: '2024', org: 'Hult Prize at BAUET', title: '2nd Runner-Up — Hult Prize 2024', detail: 'BAUET Hult Prize team placed 2nd runner-up in 2024, advancing to the international round.' },
@@ -385,7 +389,7 @@ export const achievements = [
   { date: '', org: 'Futuregen Bangladesh', title: 'Best Employee', detail: 'Best Employee award during the Assistant Director of Graphics role.' },
 ]
 
-export const certifications = [
+export const certifications: { title:string; issuer:string; platform:string; date:string; verifyUrl:string|null; documentUrl?:string }[] = [
   { title: 'Introduction to Software Product Management', issuer: 'University of Alberta', platform: 'Coursera', date: '26 Feb 2025', verifyUrl: 'https://coursera.org/verify/G6KFWOFPCBV8' },
   { title: 'Mastering Data Analysis in Excel', issuer: 'Duke University', platform: 'Coursera', date: '23 Mar 2025', verifyUrl: 'https://coursera.org/verify/WV5WM1X11AGZ' },
   { title: 'Agile with Atlassian Jira', issuer: 'Atlassian', platform: 'Coursera', date: '3 Apr 2025', verifyUrl: 'https://coursera.org/verify/RVZ60649PHZY' },
