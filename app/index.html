@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <!--
+      Single Page Apps for GitHub Pages
+      https://github.com/rafgraph/spa-github-pages
+      This script takes the redirect query (?/path) written by 404.html
+      and restores the intended route before React Router starts.
+    -->
+    <script>
+      (function (l) {
+        if (l.search[1] === '/') {
+          var decoded = l.search
+            .slice(1)
+            .split('&')
+            .map(function (s) {
+              return s.replace(/~and~/g, '&')
+            })
+            .join('?')
+          window.history.replaceState(
+            null,
+            null,
+            l.pathname.slice(0, -1) + decoded + l.hash
+          )
+        }
+      })(window.location)
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Rakat Bin Ashraf — Product · Data · AI</title>
+    <meta
+      name="description"
+      content="Rakat Bin Ashraf is a final-semester Computer Science and Engineering student at BAUET, working across product management, business development, data analytics and AI — building Lupus Cortex and AgriFusion BD."
+    />
+    <meta name="author" content="Rakat Bin Ashraf" />
+    <link rel="canonical" href="https://rakatashraf.github.io/portfolio/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Rakat Bin Ashraf" />
+    <meta
+      property="og:title"
+      content="Rakat Bin Ashraf — Building at the intersection of technology, intelligence and human impact"
+    />
+    <meta
+      property="og:description"
+      content="Product thinking, business strategy, data and emerging technologies — turned into meaningful solutions. Lupus Cortex · AgriFusion BD · Hallmate."
+    />
+    <meta property="og:url" content="https://rakatashraf.github.io/portfolio/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#090c10" />
+    <link rel="icon" type="image/svg+xml" href="/portfolio/favicon.svg" />
+    <!-- Fonts are self-hosted in /portfolio/fonts/ (see src/index.css). -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Rakat Bin Ashraf",
+        "url": "https://rakatashraf.github.io/portfolio/",
+        "jobTitle": "Product · Data · AI",
+        "alumniOf": {
+          "@type": "CollegeOrUniversity",
+          "name": "Bangladesh Army University of Engineering & Technology"
+        },
+        "address": { "@type": "PostalAddress", "addressLocality": "Rajshahi", "addressCountry": "BD" },
+        "sameAs": [
+          "https://www.linkedin.com/in/rakatashraf1/",
+          "https://github.com/rakatashraf",
+          "https://www.facebook.com/rakat.ashraf.3"
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>
+      <main style="max-width: 720px; margin: 0 auto; padding: 48px 20px; font-family: system-ui, sans-serif; color: #f2f0e9; background: #090c10;">
+        <h1>Rakat Bin Ashraf</h1>
+        <p>
+          Final-semester Computer Science and Engineering student at BAUET,
+          working across product management, business development, data
+          analytics and AI.
+        </p>
+        <p>
+          Flagship work: Lupus Cortex — AI-powered urban intelligence
+          (lupuscortexdata.tech); AgriFusion BD — agricultural intelligence
+          for Bangladesh; Hallmate — integrated hall management (Android).
+        </p>
+        <p>
+          Contact: <a href="mailto:rakatbinashraf@gmail.com">rakatbinashraf@gmail.com</a>
+          · <a href="https://www.linkedin.com/in/rakatashraf1/">LinkedIn</a>
+          · <a href="https://github.com/rakatashraf">GitHub</a>
+        </p>
+        <p>This portfolio needs JavaScript enabled for the full experience.</p>
+      </main>
+    </noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

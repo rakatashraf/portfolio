@@ -1,0 +1,97 @@
+/* Work index — reuses the project-card language from Home.css. */
+
+.page-head {
+  padding-top: calc(72px + var(--space-12));
+  padding-bottom: var(--space-8);
+}
+.page-head h1 {
+  font-size: clamp(var(--text-3xl), 5vw, var(--text-4xl));
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-5);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.project-card {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-6);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  transition:
+    border-color var(--dur-hover),
+    transform var(--dur-hover) var(--ease-out);
+}
+.project-card:hover {
+  border-color: var(--accent-line);
+  transform: translateY(-2px);
+}
+.project-card h2 {
+  font-size: var(--text-xl);
+  margin-bottom: var(--space-2);
+}
+.project-card h2 a {
+  color: var(--text);
+}
+.project-card h2 a:hover {
+  color: var(--accent);
+  text-decoration: none;
+}
+.project-status {
+  margin-bottom: var(--space-3);
+}
+.status-chip {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--accent-line);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.project-tagline {
+  font-weight: 600;
+  color: var(--text-2);
+}
+.project-overview {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+.tech-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  list-style: none;
+  margin: 0 0 var(--space-4);
+  padding: 0;
+}
+.tech-list li {
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: var(--text-sm);
+  color: var(--text-2);
+}
+.project-meta {
+  font-size: var(--text-sm);
+  color: var(--muted);
+  margin-bottom: var(--space-4);
+}
+.project-link {
+  font-weight: 700;
+  margin-top: auto;
+}
+
+@media (max-width: 960px) {
+  .project-grid {
+    grid-template-columns: 1fr;
+  }
+}

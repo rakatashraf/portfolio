@@ -1,0 +1,172 @@
+/* ServicesTabs — four pillar tabs. Dark by default; inherits the
+   page's light-section colours when placed inside .section-light. */
+
+.services-tablist {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+}
+
+.services-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  text-align: left;
+  padding: var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  transition:
+    border-color var(--dur-hover),
+    background var(--dur-hover);
+}
+.services-tab:hover {
+  border-color: var(--muted-2);
+  background: var(--surface-2);
+}
+.services-tab.is-selected {
+  border-color: var(--accent-line);
+  background: var(--accent-soft);
+}
+.services-tab-index {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.14em;
+  color: var(--accent);
+}
+.services-tab-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.05rem;
+  line-height: 1.25;
+  color: var(--text);
+}
+.services-tab-short {
+  font-size: var(--text-sm);
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.services-panel {
+  padding: var(--space-6);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+.services-panel h3 {
+  font-size: var(--text-2xl);
+  margin-bottom: var(--space-3);
+}
+.services-panel h4 {
+  font-size: var(--text-sm);
+  font-family: var(--font-mono);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: var(--space-5) 0 var(--space-3);
+}
+.services-panel-desc {
+  font-size: var(--text-lg);
+  color: var(--text-2);
+  max-width: 72ch;
+}
+.services-capabilities {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.services-capabilities li {
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--bg-2);
+  font-size: 0.92rem;
+  color: var(--text-2);
+}
+.services-evidence {
+  margin-top: var(--space-5);
+  color: var(--text-2);
+  max-width: 72ch;
+}
+.services-evidence-label {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.services-note {
+  font-size: var(--text-sm);
+  color: var(--muted);
+  max-width: 72ch;
+}
+.services-panel .btn {
+  margin-top: var(--space-3);
+}
+
+/* Light editorial sections */
+.section-light .services-tab {
+  background: #fff;
+  border-color: #d8d2c2;
+}
+.section-light .services-tab:hover {
+  border-color: var(--ink-muted);
+}
+.section-light .services-tab.is-selected {
+  background: rgba(63, 168, 163, 0.12);
+  border-color: var(--accent-deep);
+}
+.section-light .services-tab-title {
+  color: var(--ink);
+}
+.section-light .services-tab-short {
+  color: var(--ink-muted);
+}
+.section-light .services-tab-index {
+  color: var(--accent-deep);
+}
+.section-light .services-panel {
+  background: #fff;
+  border-color: #d8d2c2;
+}
+.section-light .services-panel h3 {
+  color: var(--ink);
+}
+.section-light .services-panel h4 {
+  color: var(--accent-deep);
+}
+.section-light .services-panel-desc,
+.section-light .services-evidence {
+  color: var(--ink-2);
+}
+.section-light .services-capabilities li {
+  background: var(--paper);
+  border-color: #d8d2c2;
+  color: var(--ink-2);
+}
+.section-light .services-evidence-label {
+  color: var(--accent-deep);
+}
+.section-light .services-note {
+  color: var(--ink-muted);
+}
+
+@media (max-width: 860px) {
+  .services-tablist {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 520px) {
+  .services-tablist {
+    grid-template-columns: 1fr;
+  }
+  .services-panel {
+    padding: var(--space-5);
+  }
+}

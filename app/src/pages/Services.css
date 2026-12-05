@@ -1,0 +1,19 @@
+/* Services page */
+
+.page-head {
+  padding-top: calc(72px + var(--space-12));
+  padding-bottom: var(--space-8);
+}
+.page-head h1 {
+  font-size: clamp(var(--text-3xl), 5vw, var(--text-4xl));
+}
+.page-head .lede {
+  max-width: 68ch;
+}
+
+.services-body {
+  padding-top: 0;
+}
+.services-body h2 {
+  font-size: var(--text-2xl);
+}
