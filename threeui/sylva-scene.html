@@ -1573,7 +1573,8 @@ window.__seek   = v => { clock = v; drawn = null; };
   function startTick() {
     if (ticking) return;
     ticking = true;
-    (function loop() { if (!document.hidden) tick(); requestAnimationFrame(loop); })();
+    var lastPaint = 0;
+    (function loop(now) { if (!document.hidden && now - lastPaint >= 32) { lastPaint = now; tick(); } requestAnimationFrame(loop); })(performance.now());
   }
 
   var lastTick = 0;
@@ -3216,15 +3217,17 @@ window.__seek   = v => { clock = v; drawn = null; };
   function build() {
     var narrow = NARROW.matches;
     var small = narrow || (window.innerWidth * window.innerHeight) < 620000;
-    var BLADES_NEAR = small ? 70000 : 190000;
-    var BLADES_FAR  = small ? 20000 :  60000;
+    // Preserve authored composition while bounding workload on portable devices.
+    var lowPower = small || (navigator.hardwareConcurrency || 4) <= 4;
+    var BLADES_NEAR = lowPower ? 45000 : 95000;
+    var BLADES_FAR  = lowPower ? 12000 : 25000;
 
     var q = /[?&]blades=(\d+)/.exec(location.search);
     if (q) { BLADES_NEAR = +q[1]; BLADES_FAR = Math.round(+q[1] * 0.21); }
 
-    renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: !small });
+    renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: false, powerPreference: 'low-power' });
     renderer.setClearColor(0x000000, 0);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, small ? 1.6 : 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.25));
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.30;
     if ('sRGBEncoding' in THREE) renderer.outputEncoding = THREE.sRGBEncoding;
@@ -3996,6 +3999,7 @@ window.__seek   = v => { clock = v; drawn = null; };
      place around a pinned landmark, exactly as the artwork was. */
   function layout() {
     W = hero.clientWidth; H = hero.clientHeight;
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.25, 1100 / Math.max(W,1), 750 / Math.max(H,1)));
     renderer.setSize(W, H, false);
     camera.fov = 2 * Math.atan((H / 2) / DIST) * 180 / Math.PI;
     camera.aspect = W / H;
@@ -4083,7 +4087,7 @@ window.__seek   = v => { clock = v; drawn = null; };
   /* ── frame ─────────────────────────────────────────────────────────── */
   var frames = 0;
   function renderFrame() {
-    var dt = Math.min(clock.getDelta(), 0.05);
+    var dt = Math.min(clock.getDelta(), 0.10);
     if (!REDUCED) uTime.value += dt;
 
     camera.position.x = -smooth.x * 26;
