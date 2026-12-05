@@ -920,7 +920,106 @@
     });
   }
 
+  // Segment endpoints stay in the coordinate system of the inked turnaround.
+  // Only the along-bone axis changes length, preserving sleeve and trouser width.
+  function drawArticulated(ctx, atlas, o) {
+    var view = o.view === "back" ? "back" : o.view === "front" ? "front" : "three_quarter";
+    var parts = window.RakatParts[view], j = parts.joints;
+    var mirror = o.facing === "left" ? -1 : 1;
+    var walk = o.walk, sit = o.sit, phase = o.phase * 2 * Math.PI;
+    var side = view === "three_quarter", t = o.time, pose = o.pose;
+    var breath = Math.sin(t * 1.7) * (o.still ? 0 : 2);
+    var pelvisY = sit * (pose === "sit-beanbag" || pose === "relax" ? 222 : 178);
+    var pelvisX = side ? -sit * 115 : 0;
+    var torsoX = pelvisX + (pose === "type" ? 18 : pose === "relax" ? -12 : 0) * sit;
+    var body = [j.axis + pelvisX, 400 + pelvisY];
+    var top = [j.axis + torsoX, 150 + pelvisY + breath];
+    function bone(name, a, b) {
+      var p = parts[name], dx = b[0]-a[0], dy = b[1]-a[1];
+      ctx.save(); ctx.translate(a[0], a[1]);
+      ctx.rotate(Math.atan2(dy,dx));
+      ctx.scale(Math.hypot(dx,dy)/Math.hypot(p[8],p[9]), 1);
+      ctx.rotate(-Math.atan2(p[9],p[8]));
+      ctx.drawImage(atlas,p[0],p[1],p[2],p[3],p[4],p[5],p[6],p[7]);
+      ctx.restore();
+    }
+    function blend(a,b,k) { return [lerp(a[0],b[0],k),lerp(a[1],b[1],k)]; }
+    function elbow(a,b,l1,l2,bend) {
+      var dx=b[0]-a[0],dy=b[1]-a[1],d=Math.max(1,Math.hypot(dx,dy));
+      var along=clamp((d*d+l1*l1-l2*l2)/(2*d),0,l1);
+      var out=Math.sqrt(Math.max(0,l1*l1-along*along))*bend;
+      return [a[0]+(dx*along-dy*out)/d,a[1]+(dy*along+dx*out)/d];
+    }
+    function leg(i) {
+      var hip=j.hips[i], knee=j.knees[i], ankle=j.ankles[i], toe=j.toes[i];
+      var p=(o.phase+i*.5)%1;
+      // During stance, the foot travels backward by one world step as the hips advance.
+      var stride=(p<.5 ? .5-p*2 : -.5+(p-.5)*2)*o.stride;
+      var lift=p>.5 ? Math.sin((p-.5)*Math.PI*2)*48*walk : 0;
+      var h=[hip[0]+pelvisX,hip[1]+pelvisY];
+      var a=[ankle[0]+(side?stride*walk:0)+sit*(side?36:(i?25:-25)),ankle[1]-lift];
+      var k=[knee[0]+(side?stride*.5*walk+lift*.8:10*Math.sin(phase+i*Math.PI)*walk),knee[1]-lift*.7];
+      k=blend(k,[h[0]+(side?140:(i?50:-50)),h[1]+32],sit);
+      bone("thigh"+i,h,k);bone("shin"+i,k,a);
+      bone("shoe"+i,a,[a[0]+toe[0]-ankle[0],a[1]+toe[1]-ankle[1]-lift*.15]);
+    }
+    var palms=[];
+    function arm(i) {
+      var sh=j.shoulders[i],el=j.elbows[i],hand=j.hands[i];
+      var s=[sh[0]+torsoX,sh[1]+pelvisY+breath], swing=Math.sin(phase+i*Math.PI)*walk;
+      var rest=[hand[0]+torsoX+(side?88:19)*swing,hand[1]+pelvisY-16*Math.abs(swing)];
+      var e=[el[0]+torsoX+swing*39,el[1]+pelvisY], target=rest;
+      var axis=j.axis+torsoX, level=pelvisY+breath, move=o.gesture;
+      if (sit) {
+        target=blend(rest,[axis+(side?105:(i?82:-82)),level+391],sit);
+      }
+      if (pose==="type") {
+        var mouse=i===0 && Math.sin(t*1.35)>.42;
+        target=[axis+(mouse?236:198)+i*19,level+217+(mouse?Math.sin(t*4)*4:Math.sin(t*8+i*2)*7)];
+      } else if (pose==="read" || pose==="present") target=[axis+61+(i?64:-57),level+270+i*14];
+      else if (pose==="phone" && !i) target=[axis+49,level+195];
+      else if (["write","reach","switch","handle"].includes(pose) && !i)
+        target=[axis+(pose==="write"?146+Math.sin(t*4)*13:162),level+(pose==="write"?125+Math.sin(t*6)*9:pose==="switch"?232:187)];
+      else if (pose==="wave" && !i) target=[axis+118+Math.sin(t*9)*29,level+67];
+      else if (pose==="stretch") target=[axis+(i?115:-115),level+45];
+      var weight=Math.max(sit,move);
+      var palm=blend(rest,target,weight);
+      var bent=elbow(s,palm,121,141,i===0?1:-1);
+      e=blend(e,bent,weight);
+      bone("arm"+i+"Upper",s,e);bone("arm"+i+"Lower",e,palm);
+      palms[i]=palm;
+    }
+    ctx.save();ctx.translate(o.x,o.y);ctx.scale(mirror*o.h/784,o.h/784);
+    ctx.translate(-j.axis,-(view==="back"?782:788));
+    leg(1);leg(0);arm(1);bone("body",body,top);
+    // Briefly compress only the eye strip, preserving the original brows and beard.
+    if(o.blink && view!=="back") {
+      var eye=parts.body, ey=view==="front"?72:69;
+      var ex=view==="front"?125:125, ew=view==="front"?52:48;
+      var rx=eye[4]+j.axis, ry=eye[5]+400;
+      var u=eye[0]+(ex-rx)*eye[2]/eye[6], v=eye[1]+(ey-ry)*eye[3]/eye[7];
+      ctx.drawImage(atlas,u,v-4,ew*eye[2]/eye[6],3,ex+torsoX,ey+pelvisY+breath-2,ew,7);
+    }
+    arm(0);
+    var palm=palms[0], prop=new Rig(ctx,palm[0],palm[1],800,false);
+    if(o.gesture>.46 && pose==="present") drawCertificate(prop,.074,.013);
+    if(o.gesture>.46 && pose==="read") {
+      ctx.save();ctx.translate(palm[0],palm[1]);ctx.scale(.2+.8*o.gesture,1);
+      drawBook(new Rig(ctx,0,0,800,false),.052,.018,Math.max(0,Math.sin(t*2.2)));
+      ctx.restore();
+    }
+    if(o.gesture>.55 && pose==="phone") {
+      ctx.fillStyle="#211e24";ctx.fillRect(palm[0]-12,palm[1]-35,25,42);
+      ctx.fillStyle="#89a8af";ctx.fillRect(palm[0]-9,palm[1]-31,19,30);
+    }
+    if(o.gesture>.55 && pose==="write") {
+      ctx.strokeStyle="#353147";ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(palm[0],palm[1]);ctx.lineTo(palm[0]+19,palm[1]-11);ctx.stroke();
+    }
+    ctx.restore();
+  }
+
   window.RakatRig = {
+    drawArticulated: drawArticulated,
     draw: draw,
     drawSprite: drawSprite,
     setCharacterImage: setCharacterImage,

@@ -36,14 +36,16 @@
   var LAND_W = 1280, LAND_H = 720, PORT_W = 720, PORT_H = 1280;
   var STAGE_W = 1280, STAGE_H = 720;
   var SCENE_W = 1699, SCENE_H = 720;
-  var CHAR_H = 250; /* 69% of the 360 px door; old 290 was 81% */
+  var CHAR_H = 285;
   var WALK_SPEED = 140; /* scene px per second */
   var WALK_SPEED_Y = 95;
   var STRIDE = 55; /* scene px per step; walk phase advances by distance */
   var SAVE_KEY = "rakatworld-save-v1";
-  var SPAWN = { x: 870, y: 685 }; /* QA: open rug between the bed foot and
-    the coffee table. The old spawn (1300, 660) stood ON the painted
-    beanbag (its left edge is scene x ~1286). */
+  var SPAWN = { x: 1204, y: 667 };
+  var sequence = null, sequenceTime = 0, seatWeight = 0, gaitWeight = 0;
+  var journalLamp = true, doorAngle = 0, monitorOn = false, releaseSeat = null;
+  var SEATS = { computer: [817,593], bed: [857,625], beanbag: [1353,690] };
+  var MONITOR = { x: 930, y: 374, w: 112, h: 64 };
 
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
   function lerp(a, b, t) { return a + (b - a) * t; }
@@ -93,43 +95,34 @@
   /* --- Hotspots (scene coords, measured from room.jpg). approach = feet
      position the pathfinder targets; pose = the pose played on arrival. --- */
   var HOTSPOTS = [
-    { id: "bed", label: "Bed — About me", rect: [280, 430, 890, 650], approach: { x: 500, y: 668 }, node: "bed", pose: "sit-bed" },
-    { id: "posters", label: "Posters — Research interests", rect: [300, 240, 660, 410], approach: { x: 400, y: 668 }, node: "posters", pose: "look" },
-    { id: "journal", label: "Bookshelf — My journal", rect: [650, 180, 800, 470], approach: { x: 700, y: 668 }, node: "journal", pose: "reach" },
-    { id: "computer", label: "Computer — Discover my projects", rect: [780, 300, 1110, 480], approach: { x: 815, y: 648 }, node: "computer", pose: "sit-chair" },
-    { id: "whiteboard", label: "Whiteboard — Explore my goals", rect: [1141, 175, 1286, 420], approach: { x: 1250, y: 645 }, node: "whiteboard", pose: "reach" },
-    { id: "beanbag", label: "Beanbag — Take a break", rect: [1330, 540, 1520, 705], approach: { x: 1370, y: 700 }, node: "beanbag", pose: "sit-beanbag" },
-    { id: "door", label: "Door — Say goodbye", rect: [1327, 185, 1493, 550], approach: { x: 1505, y: 650 }, node: "door", pose: "back" }
+    { id:"bed", label:"Bed — My story", rect:[247,455,840,712], approach:{x:857,y:582}, node:"bed", pose:"sit-bed" },
+    { id:"posters", label:"Posters — Research", rect:[260,274,612,413], approach:{x:858,y:577}, node:"posters", pose:"look" },
+    { id:"journal", label:"Bookshelf — My journal", rect:[644,216,729,447], approach:{x:1093,y:575}, node:"journal", pose:"reach" },
+    { id:"computer", label:"Computer — Projects", rect:[730,325,1080,475], approach:{x:880,y:572}, node:"computer" },
+    { id:"whiteboard", label:"Whiteboard — Goals", rect:[1129,179,1300,429], approach:{x:1216,y:586}, node:"whiteboard", pose:"write" },
+    { id:"beanbag", label:"Beanbag — Take a break", rect:[1239,550,1467,699], approach:{x:1222,y:655}, node:"beanbag", pose:"sit-beanbag" },
+    { id:"door", label:"Door — Say goodbye", rect:[1336,199,1476,546], approach:{x:1314,y:546}, node:"door", pose:"handle" },
+    { id:"certificates", label:"Certificate folio", rect:[1155,483,1225,521], approach:{x:1154,y:581}, pose:"present" },
+    { id:"phone", label:"Phone — Contact", rect:[1159,594,1185,613], approach:{x:1200,y:626}, node:"phone", pose:"phone" }
   ];
-  /* Ambient objects: small dialogue beats, not tour stops. */
   var AMBIENT = [
-    { id: "window", label: "Window — Night over Rajshahi", rect: [800, 230, 1080, 360], node: "window" },
-    { id: "lamp", label: "Moon lamp", rect: [620, 420, 720, 500], node: "lamp" },
-    { id: "sign", label: "Build · Innovate · Lead", rect: [380, 130, 580, 250], node: "sign" },
-    { id: "books", label: "Books — Data Science, Product Management…", rect: [990, 600, 1180, 710], node: "books" },
-    { id: "plant", label: "Plant", rect: [220, 380, 310, 630], node: "plant" },
-    { id: "fan", label: "Ceiling fan", rect: [780, 0, 1000, 110], node: "fan" }
+    { id:"window", label:"Window — Night over Rajshahi", rect:[735,220,1030,324], node:"window", approach:{x:926,y:578} },
+    { id:"lamp", label:"Moon lamp", rect:[571,406,644,471], node:"lamp", approach:{x:1075,y:576}, pose:"switch" },
+    { id:"sign", label:"Build · Innovate · Lead", rect:[373,139,550,252], node:"sign", approach:{x:856,y:576} },
+    { id:"books", label:"Books — Reading stack", rect:[902,603,1110,714], node:"books", approach:{x:967,y:579}, pose:"read" },
+    { id:"plant", label:"Plant", rect:[161,389,243,616], node:"plant", approach:{x:868,y:577} },
+    { id:"fan", label:"Ceiling fan", rect:[740,0,1012,96], node:"fan", approach:{x:994,y:577} }
   ];
-  var PANEL_TO_HOTSPOT = { os: "computer", journal: "journal", whiteboard: "whiteboard", posters: "posters", phone: "door" };
-
-  /* --- Navmesh: grid A* over the walkable floor. Cell 10 px.
-     Obstacles are feet-plane rects + one bed polygon (the bed is a
-     parallelogram in perspective). Verified connected by a Node test
-     (see 2d/docs/TEST-REPORT-REMASTER.md): every approach point is
-     reachable from every other. --- */
-  var NAV = { minX: 140, maxX: 1520, minY: 545, maxY: 705, cell: 10 };
+  var PANEL_TO_HOTSPOT = { os:"computer", journal:"journal", whiteboard:"whiteboard", posters:"posters", phone:"phone" };
+  var NAV = { minX: 130, maxX: 1540, minY: 535, maxY: 710, cell: 5 };
   var OBSTACLES = [
-    { type: "poly", pts: [[270, 480], [700, 450], [860, 560], [860, 630], [270, 645]] }, /* bed */
-    { type: "rect", r: [620, 440, 720, 560] },   /* nightstand */
-    { type: "rect", r: [820, 550, 880, 595] },   /* chair base (painted to ~920; trimmed so the bed-foot passage stays open) */
-    { type: "rect", r: [1030, 480, 1110, 580] }, /* desk pedestal */
-    { type: "rect", r: [1100, 475, 1320, 560] }, /* low cabinet */
-    { type: "rect", r: [900, 595, 1225, 720] },  /* coffee table (painted from ~870; trimmed so the passage stays open) */
-    { type: "rect", r: [1345, 555, 1495, 695] }, /* beanbag */
-    { type: "rect", r: [230, 500, 300, 620] },   /* floor plant */
-    { type: "rect", r: [60, 470, 180, 650] },    /* laundry basket */
-    { type: "rect", r: [0, 0, 100, 660] },       /* left closet */
-    { type: "rect", r: [1520, 0, 1699, 660] }    /* right wardrobe */
+    {type:"poly",pts:[[0,460],[550,465],[716,518],[805,548],[847,580],[873,619],[738,720],[0,720]]},
+    {type:"poly",pts:[[648,460],[815,460],[824,546],[852,559],[866,575],[844,579],[795,555],[650,526]]},
+    {type:"rect",r:[935,450,1066,568]},
+    {type:"poly",pts:[[1070,450],[1295,456],[1290,540],[1242,579],[1080,555]]},
+    {type:"poly",pts:[[898,589],[1166,595],[1202,720],[742,720]]},
+    {type:"poly",pts:[[1237,626],[1251,579],[1282,551],[1354,540],[1420,549],[1451,576],[1467,627],[1461,675],[1438,695],[1377,707],[1291,698],[1249,680]]},
+    {type:"rect",r:[1500,0,1699,552]}
   ];
   var navGrid = null, navCols = 0, navRows = 0;
   function pointInPoly(x, y, pts) {
@@ -177,11 +170,12 @@
         if (navWalkable(nx, ny)) return { x: nx, y: ny };
       }
     }
-    return { x: SPAWN.x, y: SPAWN.y };
+    return null;
   }
   /* A* (8-direction, no corner cutting) + line-of-sight smoothing. */
   function findPath(x0, y0, x1, y1) {
     var start = nearestWalkable(x0, y0), goal = nearestWalkable(x1, y1);
+    if (!start || !goal || !navWalkable(x0,y0)) return [];
     var sc = Math.floor((start.x - NAV.minX) / NAV.cell), sr = Math.floor((start.y - NAV.minY) / NAV.cell);
     var gc = Math.floor((goal.x - NAV.minX) / NAV.cell), gr = Math.floor((goal.y - NAV.minY) / NAV.cell);
     function key(c, r) { return r * navCols + c; }
@@ -190,7 +184,7 @@
     var best = {}, closed = {};
     best[key(sc, sr)] = 0;
     var goalNode = null, guard = 0;
-    while (open.length && guard++ < 4000) {
+    while (open.length && guard++ < navGrid.length * 8) {
       var bi = 0;
       for (var i = 1; i < open.length; i++) if (open[i].f < open[bi].f) bi = i;
       var n = open.splice(bi, 1)[0];
@@ -213,20 +207,30 @@
         }
       }
     }
-    if (!goalNode) return [goal];
+    if (!goalNode) return [];
     var cells = [];
     for (var nd = goalNode; nd; nd = nd.parent) cells.unshift(nd);
     var pts = cells.map(function (nd) {
       return { x: NAV.minX + nd.c * NAV.cell + NAV.cell / 2, y: NAV.minY + nd.r * NAV.cell + NAV.cell / 2 };
     });
-    pts[0] = { x: start.x, y: start.y };
-    pts[pts.length - 1] = { x: goal.x, y: goal.y };
-    /* smooth: drop waypoints with a clear line of sight */
-    function los(a, b) {
-      var dx = b.x - a.x, dy = b.y - a.y, d = Math.sqrt(dx * dx + dy * dy);
-      var steps = Math.ceil(d / 5);
-      for (var s = 1; s < steps; s++) {
-        if (!navWalkable(a.x + dx * s / steps, a.y + dy * s / steps)) return false;
+    pts.unshift(start);
+    pts.push(goal);
+    // Visit every crossed grid boundary, including both neighbours at a corner.
+    function los(a,b) {
+      var dx=b.x-a.x, dy=b.y-a.y;
+      var cell=navCell(a.x,a.y), c=cell%navCols, r=Math.floor(cell/navCols);
+      var sx=Math.sign(dx), sy=Math.sign(dy);
+      var tx=dx ? (NAV.minX+(c+(sx>0?1:0))*NAV.cell-a.x)/dx : Infinity;
+      var ty=dy ? (NAV.minY+(r+(sy>0?1:0))*NAV.cell-a.y)/dy : Infinity;
+      var end=navCell(b.x,b.y);
+      while (key(c,r)!==end) {
+        if (Math.min(tx,ty)>1+1e-9) return false;
+        if (Math.abs(tx-ty)<1e-9) {
+          if (navGrid[key(c+sx,r)] || navGrid[key(c,r+sy)]) return false;
+          c+=sx;r+=sy;tx+=NAV.cell/Math.abs(dx);ty+=NAV.cell/Math.abs(dy);
+        } else if (tx<ty) { c+=sx;tx+=NAV.cell/Math.abs(dx); }
+        else { r+=sy;ty+=NAV.cell/Math.abs(dy); }
+        if(c<0||r<0||c>=navCols||r>=navRows||navGrid[key(c,r)]) return false;
       }
       return true;
     }
@@ -386,7 +390,7 @@
       settings = Object.assign({ sound: true, textSpeed: "normal", reduceMotion: false, volume: 0.8, music: true }, s.settings || {});
       if (s.playerX) player.x = s.playerX;
       if (s.playerY) player.y = s.playerY;
-      if (!navWalkable(player.x, player.y)) { var p = nearestWalkable(player.x, player.y); player.x = p.x; player.y = p.y; }
+      if (!navWalkable(player.x, player.y)) { player.x = SPAWN.x; player.y = SPAWN.y; }
       /* QA: saves made at the old spawn / beanbag approach (1300,660) /
          (1425,700) restore the character standing ON the painted beanbag
          (bag spans scene x ~1286–1448, y ~552–693). Step onto open floor. */
@@ -405,37 +409,26 @@
     } catch (e) {}
   }
   function loadAssets(onDone) {
-    total = 1; loaded = 0;
-    var bar = document.getElementById("loading-bar-fill");
-    var label = document.getElementById("loading-label");
-    /* Character cut-outs load in parallel and are optional: if a PNG
-       fails, the rig draws instead (drawSprite returns false), so a
-       missing cut-out never blocks entering the room. */
-    ["front", "side", "back", "three_quarter"].forEach(function (v) {
-      var cimg = new Image();
-      cimg.onload = function () {
-        images["char_" + v] = cimg;
-        if (window.RakatRig) {
-          window.RakatRig.setCharacterImage(v, cimg);
-          if (v === "front") { window.RakatRig.setPortraitSource(cimg); refreshPortrait(); }
-        }
+    var entries = { room:"assets/room.jpg", actor:"assets/character/articulated.webp", portrait:"assets/character/front.png" };
+    total=Object.keys(entries).length; loaded=0;
+    var failed=false;
+    Object.keys(entries).forEach(function(key) {
+      var img=new Image();
+      img.onload=function() {
+        if(failed) return;
+        images[key]=img;
+        if(key==="portrait") { window.RakatRig.setPortraitSource(img); refreshPortrait(); }
+        document.getElementById("loading-bar-fill").style.width=(++loaded/total*100)+"%";
+        if(loaded===total) { document.getElementById("loading-label").textContent="The room is ready."; onDone(true); }
       };
-      cimg.onerror = function () {};
-      cimg.src = "assets/character/" + v + ".png";
+      img.onerror=function() {
+        if(failed) return;
+        failed=true;showLoadError();
+        document.getElementById("loading-label").textContent="Could not load "+entries[key]+".";
+        onDone(false);
+      };
+      img.src=entries[key];
     });
-    var img = new Image();
-    img.onload = function () {
-      images.room = img; loaded = 1;
-      if (bar) bar.style.width = "100%";
-      if (label) label.textContent = "The room is ready.";
-      onDone(true);
-    };
-    img.onerror = function () {
-      showLoadError();
-      if (label) label.textContent = "The room image didn't load.";
-      onDone(false);
-    };
-    img.src = "assets/room.jpg";
   }
   function showLoadError() {
     var err = document.getElementById("loading-error");
@@ -475,12 +468,10 @@
       camera.targetZoom = portrait ? 1.6 : 1;
       if (settings.reduceMotion) camera.zoom = camera.targetZoom;
     }
-    if (window.visualViewport) {
-      window.visualViewport.addEventListener("resize", fitStage);
-    }
+
   }
   function depthScale(y) {
-    return 0.92 + clamp((y - NAV.minY) / (NAV.maxY - NAV.minY), 0, 1) * 0.16;
+    return 0.92 + clamp((y - NAV.minY) / (NAV.maxY - NAV.minY), 0, 1) * 0.12;
   }
 
   /* --- Poses --- */
@@ -500,15 +491,16 @@
   }
 
   /* --- Movement --- */
-  function walkToPoint(x, y, onArrive) {
-    cancelBehavior();
+  function walkToPoint(x, y, onArrive, autonomous) {
+    if (!autonomous) cancelBehavior();
     player.sitSpot = null;
     if (player.pose !== "idle" && player.pose !== "walk") setPose("idle");
-    var p = nearestWalkable(x, y);
-    var path = findPath(player.x, player.y, p.x, p.y);
+    var path = findPath(player.x, player.y, x, y);
+    if (!path.length) { stopWalking(); return false; }
     player.path = path; player.pathI = 0;
     player.moving = true;
     player.onArrive = onArrive || null;
+    return true;
   }
   function walkTo(sceneX, onArrive) {
     walkToPoint(sceneX, player.y, onArrive);
@@ -555,6 +547,12 @@
     /* pose blend */
     if (player.poseBlend < 1) player.poseBlend = Math.min(1, player.poseBlend + dt / 0.25);
     player.poseT += dt;
+    var sitting=!!player.sitSpot && player.pose!=="stand";
+    seatWeight=clamp(seatWeight+(sitting?1:-1)*dt/.52,0,1);
+    gaitWeight=clamp(gaitWeight+(player.moving?1:-1)*dt/.14,0,1);
+    doorAngle=clamp(doorAngle+((player.pose==="wave")?1:-1)*dt*2,0,1);
+    if(releaseSeat && !seatWeight) { var done=releaseSeat; releaseSeat=null; player.sitSpot=null; setPose("idle"); done(); }
+    if(sequence) { sequenceTime-=dt; if(sequenceTime<=0) nextBeat(); }
 
     /* keyboard movement (hold to walk; 2D within the navmesh) */
     var kx = 0, ky = 0;
@@ -569,7 +567,8 @@
       if (player.pose !== "idle" && player.pose !== "walk") setPose("idle");
       var nx = player.x + kx * WALK_SPEED * dt;
       var ny = player.y + ky * WALK_SPEED_Y * dt;
-      var moved = 0;
+      var moved = 0, oldX=player.x, oldY=player.y;
+      if(kx && ky) { nx=lerp(player.x,nx,Math.SQRT1_2); ny=lerp(player.y,ny,Math.SQRT1_2); }
       if (navWalkable(nx, player.y)) { moved += Math.abs(nx - player.x); player.x = nx; }
       if (navWalkable(player.x, ny)) { moved += Math.abs(ny - player.y) * 0.6; player.y = ny; }
       if (moved > 0) {
@@ -579,7 +578,7 @@
         else if (kx < 0) { player.facing = "left"; player.view = "side"; }
         else if (ky < 0) { player.facing = "back"; player.view = "back"; }
         else { player.facing = "front"; player.view = "front"; }
-        stepPhase(moved);
+        stepPhase(Math.hypot(player.x-oldX,player.y-oldY));
       } else {
         player.moving = false;
       }
@@ -594,6 +593,7 @@
         var d = Math.sqrt(dx * dx + dy * dy);
         var sp = WALK_SPEED * dt;
         if (d <= sp) {
+          if(d>0) stepPhase(d);
           player.x = target.x; player.y = target.y;
           player.pathI++;
           if (player.pathI >= player.path.length) arrive();
@@ -625,12 +625,12 @@
 
     /* idle life (FSM-lite): only when truly idle in the room */
     if (!player.moving && mode === "room" && !inputLocked() && !tour.active) {
-      if (player.pose === "idle") {
+      if (player.pose === "idle" && !sequence) {
         if (time > player.glanceT) {
           player.glanceUntil = time + 2;
           player.glanceT = time + 11 + Math.random() * 6;
         }
-        player.view = (time < player.glanceUntil) ? "three_quarter" : (player.facing === "back" ? "back" : "front");
+        if (player.facing === "front") player.view = time < player.glanceUntil ? "three_quarter" : "front";
         if (player.idleT > 25 && !settings.reduceMotion) startIdleBehavior();
       }
     }
@@ -657,7 +657,7 @@
          follow branch eased the shot from 700 to 540 (player-centred) during
          the computer dialogue, clipping the whiteboard/HUD at the right edge
          and shifting the seated character off the chair. */
-      if (camera.holdX != null && !portrait) tx = camera.holdX;
+      if (camera.holdX != null) tx = camera.holdX;
       camera.targetX = tx;
       camera.targetY = (camera.holdY != null ? camera.holdY : 360);
       var follow = settings.reduceMotion ? 1 : Math.min(1, dt * 4);
@@ -729,45 +729,44 @@
     } else if (b === "desk") {
       if (player.behaviorStep === 0) {
         player.behaviorStep = 1;
-        walkToPoint(860, 648, function () {
+        walkToPoint(880, 572, function () {
           setPose("sit-chair", { spot: "computer" });
           playCue("sit");
           player.behaviorStep = 2;
           player.behaviorT = 0;
-        });
+        },true);
       } else if (player.behaviorStep === 2) {
         setPose("type");
         if (Math.random() < dt * 2) playCue("type");
         if (t > 14) {
-          setPose("idle"); playCue("stand");
           player.behaviorStep = 3;
-          walkToPoint(SPAWN.x, SPAWN.y, function () { player.behavior = null; });
+          standUp(function(){ walkToPoint(SPAWN.x, SPAWN.y, function(){player.behavior=null;},true); });
         }
       }
     } else if (b === "bedread") {
       if (player.behaviorStep === 0) {
         player.behaviorStep = 1;
-        walkToPoint(500, 668, function () {
+        walkToPoint(857, 582, function () {
           setPose("sit-bed", { spot: "bed" });
           playCue("sit");
           player.behaviorStep = 2;
           player.behaviorT = 0;
-        });
+        },true);
       } else if (player.behaviorStep === 2) {
         setPose("read");
         if (t > 12) {
-          setPose("idle"); playCue("stand");
+          standUp();
           player.behavior = null;
         }
       }
     } else if (b === "window") {
       if (player.behaviorStep === 0) {
         player.behaviorStep = 1;
-        walkToPoint(950, 585, function () {
+        walkToPoint(926, 578, function () {
           player.facing = "back"; player.view = "back";
           player.behaviorStep = 2;
           player.behaviorT = 0;
-        });
+        },true);
       } else if (player.behaviorStep === 2 && t > 5) {
         player.facing = "front"; player.view = "front";
         player.behavior = null;
@@ -777,10 +776,10 @@
 
   /* --- Quick Tour --- */
   var TOUR_STOPS = [
-    { x: 815, y: 648, say: "This is my desk — where the projects live. Let me open the computer.", open: "os", hold: 7 },
-    { x: 700, y: 668, say: "The bookshelf is my journal — skills, certifications, milestones.", open: "journal", hold: 6 },
-    { x: 1250, y: 645, say: "Three goals, and only these three. No noise.", open: "whiteboard", hold: 5 },
-    { x: 1370, y: 700, say: "And the beanbag — where I recharge. When you're ready, the door is how you reach me.", open: "phone", hold: 6 }
+    { x: 880, y: 572, say: "This is my desk — where the projects live. Let me open the computer.", open: "os", hold: 7 },
+    { x: 1093, y: 575, say: "The bookshelf is my journal — skills, certifications, milestones.", open: "journal", hold: 6 },
+    { x: 1216, y: 586, say: "Three goals, and only these three. No noise.", open: "whiteboard", hold: 5 },
+    { x: 1222, y: 655, say: "And the beanbag — where I recharge. When you're ready, the door is how you reach me.", open: "phone", hold: 6 }
   ];
   function startTour() {
     tour.active = true;
@@ -828,7 +827,7 @@
     if (window.RakatPanels) window.RakatPanels.close(true);
     if (window.RakatOS) window.RakatOS.close(true);
     if (window.RakatDialogue) window.RakatDialogue.close();
-    setPose("idle");
+    stopWalking(); sequence=null; releaseSeat=null; player.sitSpot=null; seatWeight=0; setPose("idle");
     cameraFollow();
     if (finished) {
       tourDone = true;
@@ -849,7 +848,7 @@
        buttons and read as clipped fragments — the visitor is looking at the
        desk, not the board, so skip the patch text there. The painted board
        itself still shows. */
-    if (camera.zoom > 1.5) return;
+    if (monitorOn && camera.zoom > 2.2) return;
     /* Board measured from room.jpg pixels: scene x 1141–1286, y ~145–415.
        Patch sits inside it (1148–1280) so the goal text never runs off
        the painted board's right edge. */
@@ -891,87 +890,36 @@
   /* --- Foreground masks: room-image crops drawn OVER the character when
      he is seated behind furniture (desk / beanbag / bed). The pixels are
      the room's own, so the mask matches the painting exactly. --- */
+  // Restore only opaque furniture silhouettes in front of the actor.
+  var OCCLUDERS = [
+    {depth:711, pts:[[898,590],[1164,596],[1200,720],[741,720]]},
+    {depth:594, pts:[[973,589],[971,579],[953,574],[967,566],[963,554],[983,561],[992,548],[1002,558],[1013,552],[1010,565],[1032,564],[1016,579],[1007,590],[1004,611],[978,611]]},
+    {depth:574,pts:[[696,400],[721,385],[755,390],[777,436],[797,474],[798,504],[785,527],[813,519],[832,514],[841,521],[832,533],[795,548],[768,550],[711,524],[704,512],[718,487],[705,445]]},
+    {depth:619,pts:[[654,502],[746,523],[801,546],[834,567],[855,593],[870,618],[842,641],[742,720],[587,720]]}
+  ];
   function drawForegroundMasks() {
-    /* No-op by design (2026-12-05): the character is always IN FRONT of
-       the furniture at every approach point (bed edge, beanbag front,
-       desk chair), so a foreground mask drawn over him hides his seated
-       torso and leaves a floating head. The earlier masks did exactly
-       that for sit-bed / sit-beanbag / sit-chair. The room's own
-       perspective already reads correctly without them: he sits on the
-       bed's edge, on the beanbag, and in front of the desk. */
-    return;
+    if(!images.room) return;
+    OCCLUDERS.forEach(function(m,i){
+      if(player.y>=m.depth || (i===2 && player.sitSpot==="computer") || (i===3 && player.sitSpot==="bed")) return;
+      ctx.save();ctx.beginPath();m.pts.forEach(function(v,k){ if(k)ctx.lineTo(v[0],v[1]);else ctx.moveTo(v[0],v[1]); });
+      ctx.closePath();ctx.clip();ctx.drawImage(images.room,0,0,SCENE_W,SCENE_H);ctx.restore();
+    });
   }
-
-  /* --- Character drawing (Rig + contact shadow) --- */
   function drawCharacter() {
-    var scale = depthScale(player.y);
-    var h = CHAR_H * scale;
-    var sx = player.x;
-    var feetY = player.y;
-    /* contact shadow: planted at the feet, squashes while walking */
-    ctx.save();
-    var shW = 34 * scale * (player.pose === "walk" ? 1 - 0.08 * Math.abs(Math.sin(player.walkPhase * Math.PI * 2)) : 1);
-    ctx.fillStyle = "rgba(10,6,4,0.30)";
-    ctx.beginPath();
-    ctx.ellipse(sx, feetY + 4, shW, 8 * scale, 0, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.restore();
-    if (!window.RakatRig) return;
-    var blink = time < player.blinkUntil;
-    var opts = {
-      x: sx, y: feetY, h: h,
-      view: player.view, facing: player.facing,
-      pose: poseName(), phase: player.walkPhase % 1,
-      time: time, blink: blink,
-      look: (time < player.glanceUntil) ? 0.7 : 0,
-      stretchT: player.pose === "stretch" ? clamp(player.poseT / 1.2, 0, 1) : 0
-    };
-    if (player.pose === "sit-bed") opts.pose = "sit-chair";
-    if (player.pose === "sit-chair" || player.pose === "type") {
-      /* seated at the desk: side view facing the monitor */
-      opts.view = "side"; opts.facing = "right";
-    }
-    if (player.pose === "sit-bed" || player.pose === "sit-beanbag" || player.pose === "relax") {
-      /* seated on the bed / beanbag: front view facing the visitor, so the
-         seated torso and the face agree (the rig's seated torso is front
-         except at the desk, where the profile torso is used) */
-      opts.view = "front"; opts.facing = "front";
-    }
-    if (player.pose === "look") opts.view = "three_quarter";
-    /* QA hybrid: standing still shows the real turnaround cut-out, so the
-       character at rest IS the hand-drawn art. The rig draws walking,
-       gestures and sitting. Crossfade between the two on pose change. */
-    var idleStanding = (player.pose === "idle" || player.pose === "look") && !player.moving;
-    var bobPx = Math.sin(time * 1.6) * 1.5;
-    if (idleStanding && player.poseBlend >= 1) {
-      if (!window.RakatRig.drawSprite(ctx, { x: sx, y: feetY, h: h, view: player.view, facing: player.facing, bob: bobPx })) {
-        window.RakatRig.draw(ctx, opts);
-      }
-      return;
-    }
-    /* pose transition: crossfade standing <-> seated (and rig -> cut-out) */
-    if (player.poseBlend < 1 && player.poseFrom) {
-      ctx.save();
-      ctx.globalAlpha = 1 - player.poseBlend;
-      var from = Object.assign({}, opts, { pose: player.poseFrom === "sit-bed" ? "sit-chair" : player.poseFrom });
-      window.RakatRig.draw(ctx, from);
-      ctx.restore();
-      if (idleStanding) {
-        if (!window.RakatRig.drawSprite(ctx, { x: sx, y: feetY, h: h, view: player.view, facing: player.facing, alpha: player.poseBlend, bob: bobPx })) {
-          ctx.save();
-          ctx.globalAlpha = player.poseBlend;
-          window.RakatRig.draw(ctx, opts);
-          ctx.restore();
-        }
-      } else {
-        ctx.save();
-        ctx.globalAlpha = player.poseBlend;
-        window.RakatRig.draw(ctx, opts);
-        ctx.restore();
-      }
-    } else {
-      window.RakatRig.draw(ctx, opts);
-    }
+    if(!images.actor) return;
+    var k=sstep(seatWeight), seat=SEATS[player.sitSpot];
+    var x=seat?lerp(player.x,seat[0],k):player.x, y=seat?lerp(player.y,seat[1],k):player.y;
+    var h=CHAR_H*depthScale(player.y), pose=player.pose;
+    var view=player.view, facing=player.facing;
+    if(seat) { view=player.sitSpot==="beanbag"?"front":"three_quarter"; facing="right"; }
+    ctx.save();ctx.translate(x,y-1);ctx.scale(1,.20);
+    var shadow=ctx.createRadialGradient(0,0,2,0,0,39);
+    shadow.addColorStop(0,"rgba(22,14,19,.51)");shadow.addColorStop(1,"rgba(22,14,19,0)");
+    ctx.fillStyle=shadow;ctx.fillRect(-40,-40,80,80);ctx.restore();
+    var gesture=["type","present","read","reach","phone","write","wave","handle","switch","stretch"].indexOf(pose)>=0;
+    window.RakatRig.drawArticulated(ctx,images.actor,{ x:x,y:y,h:h,pose:pose,view:view,facing:facing,
+      sit:k,walk:gaitWeight,phase:player.walkPhase%1,stride:STRIDE*784/h,time:time,still:settings.reduceMotion,
+      gesture:gesture?sstep(player.poseT/.42):0,blink:time<player.blinkUntil });
   }
 
   /* --- Render --- */
@@ -1003,7 +951,7 @@
       ctx.lineTo(1150 + drift, 560); ctx.lineTo(880 + drift, 560);
       ctx.closePath(); ctx.fill();
       /* monitor flicker */
-      var flick = 0.05 + 0.02 * Math.sin(time * 7.3) + 0.012 * Math.sin(time * 13.7);
+      var flick = (monitorOn?.19:.035) + 0.012 * Math.sin(time * 7.3) + 0.012 * Math.sin(time * 13.7);
       [[920, 385, 70], [1040, 385, 70]].forEach(function (g) {
         var grad = ctx.createRadialGradient(g[0], g[1], 4, g[0], g[1], g[2]);
         grad.addColorStop(0, "rgba(120,190,255," + flick + ")");
@@ -1089,7 +1037,7 @@
     };
   }
   function hotspotAt(mx, my) {
-    var list = HOTSPOTS.concat(AMBIENT);
+    var list = AMBIENT.concat(HOTSPOTS);
     for (var i = 0; i < list.length; i++) {
       var h = list[i];
       if (mx >= h.rect[0] && mx <= h.rect[2] && my >= h.rect[1] && my <= h.rect[3]) return h;
@@ -1097,7 +1045,7 @@
     return null;
   }
   function inputLocked() {
-    return mode !== "room" || (window.RakatDialogue && window.RakatDialogue.active()) ||
+    return !!sequence || !!releaseSeat || mode !== "room" || (window.RakatDialogue && window.RakatDialogue.active()) ||
       (window.RakatOS && window.RakatOS.isOpen()) ||
       (window.RakatPanels && window.RakatPanels.isOpen());
   }
@@ -1109,8 +1057,9 @@
       var h = hotspotAt(p.x, p.y);
       if (h) {
         tip.textContent = h.label;
-        tip.style.left = ((p.x - (camera.x)) * (canvas.clientWidth / STAGE_W) * camera.zoom + 14) + "px";
-        tip.style.top = ((p.y - 360) * (canvas.clientHeight / STAGE_H) * camera.zoom - 10) + "px";
+        var bounds=canvas.getBoundingClientRect();
+        tip.style.left=clamp((ev.clientX-bounds.left)*STAGE_W/bounds.width+12,4,STAGE_W-245)+"px";
+        tip.style.top=clamp((ev.clientY-bounds.top)*STAGE_H/bounds.height-36,2,STAGE_H-45)+"px";
         tip.classList.remove("hidden");
         canvas.style.cursor = "pointer";
       } else {
@@ -1130,14 +1079,13 @@
       if (h) {
         useHotspot(h);
       } else {
-        var dest = nearestWalkable(p.x, p.y);
-        walkToPoint(dest.x, dest.y, null);
+        walkToPoint(p.x,p.y,null);
       }
     });
     document.addEventListener("keydown", function (ev) {
       if (ev.target && (ev.target.tagName === "INPUT" || ev.target.tagName === "TEXTAREA")) return;
       keys[ev.code] = true;
-      if (["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Space"].indexOf(ev.code) >= 0) ev.preventDefault();
+      if (!inputLocked() && ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Space"].indexOf(ev.code) >= 0) ev.preventDefault();
       if (tour.active) { endTour(false); return; }
       if (mode === "room" && !inputLocked()) {
         var n = parseInt(ev.key, 10);
@@ -1151,69 +1099,73 @@
     window.addEventListener("blur", function () { keys = {}; });
   }
 
+  // Each beat is driven by the game clock. Nothing fires after leaving its sequence.
+  function nextBeat() {
+    if(!sequence || !sequence.length) { sequence=null; return; }
+    var beat=sequence.shift();sequenceTime=beat[0];
+    if(!sequence.length) sequence=null;
+    beat[1]();
+  }
+  function beats(list) { sequence=list;nextBeat(); }
+  function standUp(done) {
+    if(!player.sitSpot) { setPose("idle");if(done)done();return; }
+    setPose("stand");playCue("stand");releaseSeat=done || function(){};
+  }
   function useHotspot(h) {
-    if (h.node === "computer") {
-      startComputerSequence();
-      return;
-    }
-    walkToPoint(h.approach.x, h.approach.y, function () {
-      if (h.pose === "sit-beanbag") {
-        setPose("sit-beanbag", { spot: "beanbag" });
-        playCue("sit");
-      } else if (h.pose === "sit-bed") {
-        setPose("sit-bed", { spot: "bed" });
-        playCue("sit");
-      } else if (h.pose === "reach") {
-        setPose("reach");
-        playCue("book");
-      } else if (h.pose === "look") {
-        player.facing = "front"; player.view = "three_quarter";
-      } else if (h.pose === "back") {
-        player.facing = "back"; player.view = "back";
+    if(h.id==="computer") { startComputerSequence();return; }
+    walkToPoint(h.approach.x,h.approach.y,function(){
+      player.facing="right";player.view="three_quarter";player.idleT=0;
+      var seat=h.id==="bed" || h.id==="beanbag";
+      var steps=[[.64,function(){
+        var first=(h.id==="certificates" || h.id==="phone")?"reach":h.pose || "look";
+        setPose(first,seat?{spot:h.id}:{});if(seat)playCue("sit");
+      }]];
+      if(h.id==="door") steps.push([.85,function(){ setPose("wave");playCue("door"); }]);
+      if(h.id==="lamp") steps.push([.3,function(){ journalLamp=!journalLamp;playCue("click"); }]);
+      if(h.id==="journal" || h.id==="certificates" || h.id==="phone") {
+        steps.push([.8,function(){setPose(h.id==="journal"?"read":h.pose);playCue(h.id==="journal"?"page":"click");}]);
       }
-      startDialogue(h.node, function () {
-        /* dialogue done: stand back up */
-        player.idleT = 0; /* QA: don't let the idle FSM walk him off the
-          moment a conversation ends — he just got here on purpose. */
-        var spot = player.sitSpot;
-        if (player.pose !== "idle" && player.pose !== "walk") {
-          setPose("idle");
-          playCue("stand");
-          player.sitSpot = null;
-          cameraFollow();
-        }
-        /* QA: standing up in place on the bed / beanbag reads as standing
-           ON the furniture (both approach points are on the painted
-           furniture). Step onto open floor instead. */
-        if (spot === "bed") walkToPoint(880, 682);
-        else if (spot === "beanbag") walkToPoint(1240, 688);
-      });
+      steps.push([0,function(){
+        if(h.id==="certificates") {
+          visited.certificates=true;updateHud();save();
+          var cert=content && (content.certifications||[]).find(function(c){return c.status==="published";});
+          if(cert){window.RakatOS.open("resume");window.RakatOS.openCert(cert.id);} else openPanel("journal");
+        } else startDialogue(h.node,function(){
+          player.idleT=0;if(mode==="room") standUp();
+        });
+      }]);
+      beats(steps);
     });
   }
-
-  /* Computer sequence (AUD-07): walk -> sit -> monitor zoom -> OS. */
-  function startComputerSequence() {
-    var h = HOTSPOTS[3];
-    walkToPoint(h.approach.x, h.approach.y, function () {
-      setPose("sit-chair", { spot: "computer" });
-      playCue("sit");
-      cameraShot(700, 470, 2.0, 0.9); /* left edge 700: monitor (870–1080) + seated character (815) both in the 640-wide zoomed view; y 470 frames the seated torso above the dialogue box (top ~560 screen). QA: 440 was tuned for the old (wrong) 0.47 seat height; with the corrected 0.30 seat the head top sits ~448, so 470 shows more torso. */
-      camera.holdY = 470; /* hold the vertical framing after the shot ends, or the follow branch would ease back to y 360 and drop the torso behind the dialogue box */
-      camera.holdX = 700; /* QA: hold the horizontal framing too — the follow branch otherwise eases the left edge to 540 and clips the whiteboard/HUD */
-      camera.targetZoom = 2.0; /* hold the zoom after the shot ends: the follow branch eases zoom toward targetZoom, so without this the monitor close-up would drift back to wide during the computer dialogue */
-      setTimeout(function () {
-        playCue("monitor");
-        startDialogue("computer", function () {
-          openPanel("os");
-        });
-      }, settings.reduceMotion ? 60 : 850);
+  function monitorShot() {
+    var z=portrait?2.55:2.35, left=MONITOR.x-STAGE_W/(2*z);
+    camera.holdX=left;camera.holdY=MONITOR.y;camera.targetZoom=z;
+    cameraShot(left,MONITOR.y,z,.78);
+  }
+  function startComputerSequence(section) {
+    var h=HOTSPOTS[3];
+    walkToPoint(h.approach.x,h.approach.y,function(){
+      beats([[.64,function(){setPose("sit-chair",{spot:"computer"});playCue("sit");}],
+        [.8,function(){setPose("type");playCue("type");}],
+        [settings.reduceMotion?.04:.8,function(){monitorOn=true;playCue("monitor");monitorShot();}],
+        [0,function(){
+          visited.computer=true;save();updateHud();
+          window.RakatOS.open(section || "projects");
+        }]]);
     });
+  }
+  function monitorOrigin() {
+    var vw=STAGE_W/camera.zoom,vh=STAGE_H/camera.zoom;
+    var left=clamp(camera.x,0,Math.max(0,SCENE_W-vw));
+    var top=vh>=SCENE_H?(SCENE_H-vh)/2:clamp(camera.y-vh/2,0,SCENE_H-vh);
+    var el=document.getElementById("os-overlay");
+    el.style.setProperty("--screen-x",((MONITOR.x-left)*camera.zoom/STAGE_W*100)+"%");
+    el.style.setProperty("--screen-y",((MONITOR.y-top)*camera.zoom/STAGE_H*100)+"%");
+    el.style.setProperty("--screen-w",MONITOR.w*camera.zoom/STAGE_W);
+    el.style.setProperty("--screen-h",MONITOR.h*camera.zoom/STAGE_H);
   }
   function returnFromComputer() {
-    cameraFollow();
-    setPose("idle");
-    playCue("stand");
-    player.sitSpot = null;
+    monitorOn=false;cameraFollow();standUp();player.idleT=0;
   }
 
   function startDialogue(nodeId, done) {
@@ -1356,9 +1308,9 @@
       var el = document.getElementById(id);
       if (el) el.addEventListener("click", function () { ensureAudio(); fn(); });
     }
-    bind("hud-journal", function () { if (!inputLocked()) openPanel("journal", this); });
-    bind("hud-goals", function () { if (!inputLocked()) openPanel("whiteboard", this); });
-    bind("hud-phone", function () { if (!inputLocked()) startDialogue("phone"); });
+    bind("hud-journal", function () { if (!inputLocked()) useHotspot(HOTSPOTS[2]); });
+    bind("hud-goals", function () { if (!inputLocked()) useHotspot(HOTSPOTS[4]); });
+    bind("hud-phone", function () { if (!inputLocked()) useHotspot(HOTSPOTS[8]); });
     bind("hud-tour", function () { if (!inputLocked()) openPanel("tour", this); });
     bind("hud-places", function () {
       var m = document.getElementById("places-menu");
@@ -1444,6 +1396,11 @@
     startTour: startTour,
     endTour: endTour,
     returnFromComputer: returnFromComputer,
+    monitorOrigin: monitorOrigin,
+    computerActive: function(){return monitorOn;},
+    startComputerSequence: startComputerSequence,
+    usePlace:function(id){var h=HOTSPOTS.find(function(o){return o.id===id;});if(h)useHotspot(h);},
+    standUp: standUp,
     lastInvoker: function () { return lastInvoker; },
     hotspots: function () { return HOTSPOTS.map(function (h) { return { id: h.id, approach: h.approach }; }); },
     findPath: findPath,
