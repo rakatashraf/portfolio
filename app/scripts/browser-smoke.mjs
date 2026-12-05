@@ -28,6 +28,10 @@ try {
       if(!route || route==='work/lupus-cortex/' || route==='services/') await page.screenshot({path:'../qa-evidence/'+(route.replaceAll('/','-')||'home')+'-'+viewport.width+'.png'})
       report.push({route,viewport,title,passed:true})
     }
+    await page.goto(base+'studio/')
+    await page.getByRole('heading',{name:'Portfolio Studio'}).waitFor()
+    assert.ok(await page.getByText('The secure content backend has not been connected.',{exact:false}).isVisible())
+    for(const file of ['lupus-urban-model.png','agrifusion-coverage.png']) assert.equal((await page.request.get(base+'assets/projects/'+file)).status(),200)
     await page.goto(base+'services/')
     await page.getByRole('tab',{name:/Data & AI/}).click()
     await page.getByRole('link',{name:/Discuss Data & AI/}).click()

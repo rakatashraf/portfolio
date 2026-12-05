@@ -61,20 +61,22 @@ serve(async (req: Request) => {
     return json(500, { error: "Contact service is not configured yet" });
   }
 
-  const res = await fetch(`${url}/rest/v1/contact_messages`, {
+  const res = await fetch(`${url}/rest/v1/rpc/submit_portfolio_contact`, {
     method: "POST",
     headers: {
       "apikey": serviceKey,
       "Authorization": `Bearer ${serviceKey}`,
       "Content-Type": "application/json",
-      "Prefer": "return=minimal",
+      "Prefer": "return=representation",
     },
-    body: JSON.stringify({ name, email, message }),
+    body: JSON.stringify({ p_name: name, p_email: email, p_message: message }),
   });
 
   if (!res.ok) {
     console.error("contact: insert failed", res.status, await res.text());
     return json(500, { error: "Could not save your message — please email instead" });
   }
+  const accepted = await res.json().catch(() => false);
+  if (accepted !== true) return json(429, { error: "Too many messages. Please try later or email directly." });
   return json(200, { ok: true });
 });

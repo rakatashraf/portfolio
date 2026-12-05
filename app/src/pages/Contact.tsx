@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react'
 import Reveal from '../components/Reveal'
 import { useSearchParams } from 'react-router-dom'
 import { contactEndpoint } from '../editorial'
+import { backendConfig } from '../backend'
 import { pillars, profile } from '../content'
 import './Contact.css'
 import '../components/buttons.css'
@@ -72,7 +73,7 @@ export default function Contact() {
       setSending(true)
       setStatus('Submitting your message…')
       try {
-        const response = await fetch(contactEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: name.trim(), email: email.trim(), message: bodyLines.filter(Boolean).join('\n'), website: honeypot }), signal: AbortSignal.timeout(12000) })
+        const response = await fetch(contactEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: backendConfig.anonKey }, body: JSON.stringify({ name: name.trim(), email: email.trim(), message: [`Inquiry type: ${inquiryType}`, organization.trim() ? `Organization: ${organization.trim()}` : '', message.trim()].filter(Boolean).join('\n'), website: honeypot }), signal: AbortSignal.timeout(12000) })
         const result = await response.json()
         if (!response.ok || result.ok !== true) throw new Error('Delivery unavailable')
         setStatus('Message received. Thank you for reaching out.')

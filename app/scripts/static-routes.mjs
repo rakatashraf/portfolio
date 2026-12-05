@@ -13,16 +13,17 @@ const routes = [
   ['contact','Contact','Discuss a project, role or research collaboration.'],
 ]
 const escape = (s) => s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
-for (const [route,label,desc] of routes) {
+for (const [route,label,desc] of [...routes,['studio','Portfolio Studio','Private administration sign-in.']]) {
   const title = escape(label + ' — Rakat Bin Ashraf')
   const url = base + route + '/'
-  const html = root.replace(/<title>[^<]*<\/title>/, '<title>'+title+'</title>')
+  let html = root.replace(/<title>[^<]*<\/title>/, '<title>'+title+'</title>')
     .replace(/(<meta\s+name="description"\s+content=")[^"]*(")/, '$1'+escape(desc)+'$2')
     .replace(/(<meta\s+property="og:title"\s+content=")[^"]*(")/, '$1'+title+'$2')
     .replace(/(<meta\s+property="og:description"\s+content=")[^"]*(")/, '$1'+escape(desc)+'$2')
     .replace(/(<meta\s+property="og:url"\s+content=")[^"]*(")/, '$1'+url+'$2')
     .replace(/(<link rel="canonical" href=")[^"]*(")/, '$1'+url+'$2')
     .replace(/<noscript>[\s\S]*?<\/noscript>/, '<noscript><main><h1>'+escape(label)+'</h1><p>'+escape(desc)+'</p><p><a href="'+base+'">Portfolio home</a> · <a href="'+base+'work/">Work</a> · <a href="'+base+'contact/">Contact</a></p></main></noscript>')
+  if(route==='studio') html=html.replace('</head>','<meta name="robots" content="noindex,nofollow" /></head>')
   await mkdir('dist/'+route, {recursive:true})
   await writeFile('dist/'+route+'/index.html',html)
 }

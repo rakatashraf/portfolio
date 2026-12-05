@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { lazy, Suspense, useEffect } from 'react'
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom'
 import Nav from './components/Nav'
 import Footer from './components/Footer'
@@ -13,6 +13,7 @@ import NotFound from './pages/NotFound'
 import InsightArticle from './pages/InsightArticle'
 import { publishedInsights } from './editorial'
 import { profile, projects } from './content'
+const Studio = lazy(() => import('./pages/Studio'))
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation()
@@ -42,7 +43,7 @@ function PageMeta() {
     const title = label ? label + ' — ' + profile.name : profile.name + ' — Product · Data · AI'
     const description = project?.tagline ?? article?.summary ?? (label ? label + ' | ' + profile.name + ' — product, business, data and technology.' : profile.intro)
     const url = 'https://rakatashraf.github.io/portfolio' + (route === '/' ? '/' : route + '/')
-    document.title = title
+    document.title = route === '/studio' ? 'Portfolio Studio' : title
     document.querySelector('meta[name="description"]')?.setAttribute('content', description)
     document.querySelector('meta[property="og:title"]')?.setAttribute('content', title)
     document.querySelector('meta[property="og:description"]')?.setAttribute('content', description)
@@ -71,6 +72,7 @@ export default function App() {
           <Route path="/services" element={<Services />} />
           <Route path="/insights" element={<Insights />} />
           <Route path="/contact" element={<Contact />} />
+          <Route path="/studio" element={<Suspense fallback={<p className="wrap">Loading Studio…</p>}><Studio /></Suspense>} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>

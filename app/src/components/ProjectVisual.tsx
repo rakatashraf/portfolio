@@ -1,6 +1,6 @@
 import type { ProjectId } from '../content'
 import { projects } from '../content'
-import { lazy, Suspense } from 'react'
+import { lazy, Suspense, useState, type ReactNode } from 'react'
 import './ProjectVisual.css'
 
 const ProjectScene = lazy(() => import('./ProjectScene'))
@@ -116,18 +116,17 @@ function HallmateVisual() {
   )
 }
 
+function RepositoryCover({src,alt,fallback}:{src:string;alt:string;fallback:ReactNode}) { const [failed,setFailed]=useState(false);return failed?<>{fallback}<small>Conceptual fallback illustration</small></>:<img loading="lazy" className="project-evidence-cover" src={src} alt={alt} onError={()=>setFailed(true)}/> }
+
 export default function ProjectVisual({ project, interactive = false }: ProjectVisualProps) {
   const meta = projects.find((p) => p.id === project)
-  const label =
-    project === 'hallmate'
-      ? 'Interface concept'
-      : 'Illustrative concept — not research data'
+  const label = project === 'hallmate' ? 'Interface concept' : interactive ? 'Illustrative concept — not research data' : project === 'lupus-cortex' ? 'Project repository image' : 'Historical project report'
 
   return (
     <figure className={`project-visual project-visual--${project}`}>
       {interactive ? <Suspense fallback={<p className="project-visual-loading">Loading project illustration…</p>}><ProjectScene project={project} /></Suspense> : <>
-        {project === 'lupus-cortex' && <LupusVisual />}
-        {project === 'agrifusion-bd' && <AgriFusionVisual />}
+        {project === 'lupus-cortex' && <RepositoryCover src="/portfolio/assets/projects/lupus-urban-model.png" alt="Original urban model image from the Lupus Cortex repository" fallback={<LupusVisual />} />}
+        {project === 'agrifusion-bd' && <RepositoryCover src="/portfolio/assets/projects/agrifusion-coverage.png" alt="Original satellite observation coverage heatmap from the AgriFusion BD report" fallback={<AgriFusionVisual />} />}
         {project === 'hallmate' && <HallmateVisual />}
       </>}
       <figcaption className="project-visual-caption">

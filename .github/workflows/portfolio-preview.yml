@@ -26,7 +26,7 @@ jobs:
         working-directory: app
       - name: Check static output
         run: |
-          for f in index.html 404.html work/lupus-cortex/index.html assets/Rakat_Bin_Ashraf.pdf assets/rakat-photo.png fonts/Manrope-400.woff2; do
+          for f in index.html 404.html work/lupus-cortex/index.html assets/Rakat_Bin_Ashraf.pdf assets/rakat-photo.png fonts/Manrope-400.woff2 assets/projects/lupus-urban-model.png assets/projects/agrifusion-coverage.png studio/index.html; do
             test -s "app/dist/$f" || { echo "Missing $f"; exit 1; }
           done
       - name: Browser regression
@@ -50,7 +50,7 @@ jobs:
       - name: Sync verified build to improvement branch
         run: |
           cp -a app/dist/. .
-          git add index.html 404.html assets fonts favicon.svg robots.txt sitemap.xml about work services insights contact
+          git add index.html 404.html assets fonts favicon.svg robots.txt sitemap.xml about work services insights contact studio
           if git diff --cached --quiet; then exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
