@@ -44,6 +44,12 @@ try {
     await page.locator('.nexus-pillars button').nth(2).click()
     assert.equal(await page.locator('.nexus-pillars button').nth(2).getAttribute('aria-pressed'),'true')
     assert.equal(await page.getByRole('tab',{name:/Data & AI/}).getAttribute('aria-selected'),'true')
+    await page.getByRole('button',{name:'Next recognition'}).click()
+    assert.ok(await page.getByRole('combobox',{name:'Select recognition'}).inputValue() !== '0')
+    await page.goto(base+'services/')
+    await page.getByRole('tab',{name:/Data & AI/}).click()
+    assert.ok(await page.locator('.vanta-feature').isVisible())
+    assert.equal((await page.request.get(base+'threeui/sylva-scene.html')).status(),200)
     assert.deepEqual(errors,[])
     await page.close()
   }

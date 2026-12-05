@@ -7,10 +7,9 @@ export default function Footer() {
     <footer className="site-footer">
       <div className="wrap-wide footer-inner">
         <div className="footer-brand">
-          <p className="footer-name">Rakat Bin Ashraf</p>
+          <p className="footer-name">{profile.name}</p>
           <p className="footer-tag">
-            Building at the intersection of technology, intelligence and human
-            impact.
+            {profile.headline}
           </p>
           <p className="footer-loc">
             {profile.location} · {profile.availability}

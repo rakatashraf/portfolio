@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import Reveal from '../components/Reveal'
 import SectionHead from '../components/SectionHead'
+import RecognitionPaper from '../components/RecognitionPaper'
 import {
   achievements,
   certifications,
@@ -305,6 +306,7 @@ export default function About() {
             <h3 id="about-achievements-heading" className="sr-only">
               Achievements and certifications
             </h3>
+            <RecognitionPaper />
             <h3 className="about-subhead">Achievements</h3>
             <ol className="achievements-list">
               {achievements.map((achievement) => (

@@ -26,8 +26,8 @@ export default function Nav() {
           <span className="brand-mark" aria-hidden="true">
             R
           </span>
-          <span className="brand-name">Rakat Bin Ashraf</span>
-          <span className="brand-tag">Product · Data · AI</span>
+          <span className="brand-name">{profile.name}</span>
+          <span className="brand-tag">{profile.role}</span>
         </Link>
 
         <nav aria-label="Primary">

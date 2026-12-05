@@ -1,6 +1,7 @@
 import { useRef, useState, type KeyboardEvent } from 'react'
 import { Link } from 'react-router-dom'
-import { pillars, type PillarId } from '../content'
+import { pillars, projects, type PillarId } from '../content'
+import ProjectVisual from './ProjectVisual'
 import './ServicesTabs.css'
 import './buttons.css'
 
@@ -75,6 +76,7 @@ export default function ServicesTabs({
 
   const inquiryHref = '/contact?inquiry=' + encodeURIComponent(selected.title)
   const offering = engagement[selected.id]
+  const featured = projects.find(p=>p.id===(selected.id==='data'?'agrifusion-bd':selected.id==='technology'?'hallmate':'lupus-cortex')) ?? projects[0]
 
   return (
     <div className={`services-tabs${compact ? ' is-compact' : ''}`}>
@@ -116,6 +118,10 @@ export default function ServicesTabs({
       >
         <p className="eyebrow">Pillar {selected.index} of 04</p>
         {compact ? <h3>{selected.title}</h3> : <h2>{selected.title}</h2>}
+        <div className="vanta-feature" key={selected.id}>
+          <div className="vanta-feature-visual">{featured&&<ProjectVisual project={featured.id}/>}<span className="vanta-feature-caption">Selected work / {selected.index}</span></div>
+          <div className="vanta-feature-info"><p className="eyebrow">Capability / {selected.index}</p><h3>{selected.short}</h3><p>{selected.evidence}</p>{featured&&<Link className="vanta-action btn btn-ghost" to={'/work/'+featured.slug}>Explore related work ↗</Link>}</div>
+        </div>
         <div className="capability-intro">
           <div><p className="services-panel-desc">{selected.description}</p><p><strong>Where I can help:</strong> {offering.problem}</p></div>
           <ol className="capability-flow" aria-label="Typical approach" key={selected.id}>{offering.steps.map((step, i) => <li key={step}><span>0{i + 1}</span>{step}</li>)}</ol>

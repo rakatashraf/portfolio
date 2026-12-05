@@ -1,6 +1,7 @@
 import { Link, useParams } from 'react-router-dom'
 import Reveal from '../components/Reveal'
 import ProjectVisual from '../components/ProjectVisual'
+import LivingWorld from '../components/LivingWorld'
 import { projects } from '../content'
 import { ProjectEvidence } from '../components/ProjectEvidence'
 import NotFound from './NotFound'
@@ -93,6 +94,7 @@ export default function CaseStudy() {
           </section>
         </Reveal>
 
+        {project.id==='agrifusion-bd' && <LivingWorld />}
         <ProjectEvidence project={project.id} />
         <Reveal>
           <section aria-labelledby="cs-results-heading">

@@ -272,3 +272,6 @@ button {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Unified reference palette: muted botanical green, architectural ink, paper. */
+:root{--accent:#b9e18a;--accent-ink:#14231a;--accent-soft:rgba(185,225,138,.1);--accent-line:rgba(185,225,138,.45);--accent-on-paper:#356136;--accent-deep:#356136}

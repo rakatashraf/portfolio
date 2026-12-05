@@ -67,3 +67,8 @@
   white-space: nowrap;
   border: 0;
 }
+
+/* Restrained rolling-label / arrow treatment, adapted to the portfolio. */
+.vanta-action{position:relative;isolation:isolate;overflow:hidden;border-radius:3px;transition:transform .25s ease,background .25s ease}
+.vanta-action:after{content:'';position:absolute;inset:-20% -55%;background:linear-gradient(110deg,transparent 40%,#fff4 49%,transparent 58%);transform:translateX(-60%);transition:transform .6s ease;pointer-events:none;z-index:-1}
+.vanta-action:hover:after{transform:translateX(60%)}.vanta-action:hover{transform:translateY(-2px)}
