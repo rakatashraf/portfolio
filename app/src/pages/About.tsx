@@ -78,9 +78,9 @@ export default function About() {
                 <a className="btn" href={`mailto:${profile.email}`}>
                   Email Rakat <span className="btn-arrow" aria-hidden="true">→</span>
                 </a>{' '}
-                <a className="btn btn-ghost" href={profile.cvUrl} download="Rakat_Bin_Ashraf.pdf">
+                {profile.cvUrl&&<a className="btn btn-ghost" href={profile.cvUrl} download="Rakat_Bin_Ashraf.pdf">
                   Download CV
-                </a>
+                </a>}
               </p>
             </div>
           </div>

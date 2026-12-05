@@ -30,6 +30,8 @@ try {
     }
     await page.goto(base+'studio/')
     await page.getByRole('heading',{name:'Portfolio Studio'}).waitFor()
+    assert.equal(await page.getByRole('navigation',{name:'Primary'}).count(),0)
+    assert.equal(await page.getByRole('button',{name:'Publish changes'}).count(),0)
     assert.ok(await page.getByText('The secure content backend has not been connected.',{exact:false}).isVisible())
     for(const file of ['lupus-urban-model.png','agrifusion-coverage.png']) assert.equal((await page.request.get(base+'assets/projects/'+file)).status(),200)
     await page.goto(base+'services/')

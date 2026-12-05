@@ -44,6 +44,7 @@ function PageMeta() {
     const description = project?.tagline ?? article?.summary ?? (label ? label + ' | ' + profile.name + ' — product, business, data and technology.' : profile.intro)
     const url = 'https://rakatashraf.github.io/portfolio' + (route === '/' ? '/' : route + '/')
     document.title = route === '/studio' ? 'Portfolio Studio' : title
+    let robots=document.querySelector('meta[name="robots"]');if(route==='/studio'){if(!robots){robots=document.createElement('meta');robots.setAttribute('name','robots');document.head.append(robots)}robots.setAttribute('content','noindex,nofollow')}else if(robots?.getAttribute('content')==='noindex,nofollow')robots.remove()
     document.querySelector('meta[name="description"]')?.setAttribute('content', description)
     document.querySelector('meta[property="og:title"]')?.setAttribute('content', title)
     document.querySelector('meta[property="og:description"]')?.setAttribute('content', description)
@@ -53,6 +54,8 @@ function PageMeta() {
   return null
 }
 
+function PublicChrome({children}:{children:React.ReactNode}){const {pathname}=useLocation();const privateRoute=pathname.replace(/\/+$/,'')==='/studio';return <>{!privateRoute&&<Nav/>}{children}{!privateRoute&&<Footer/>}</>}
+
 export default function App() {
   return (
     <BrowserRouter basename="/portfolio">
@@ -61,7 +64,7 @@ export default function App() {
       <a className="skip-link" href="#main">
         Skip to content
       </a>
-      <Nav />
+      <PublicChrome>
       <main id="main" tabIndex={-1}>
         <Routes>
           <Route path="/" element={<Home />} />
@@ -76,7 +79,7 @@ export default function App() {
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
-      <Footer />
+      </PublicChrome>
     </BrowserRouter>
   )
 }

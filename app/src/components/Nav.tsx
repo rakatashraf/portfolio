@@ -57,7 +57,7 @@ export default function Nav() {
                 </NavLink>
               </li>
             ))}
-            <li>
+            {profile.cvUrl&&<li>
               <a
                 className="btn btn-small"
                 href={profile.cvUrl}
@@ -65,7 +65,7 @@ export default function Nav() {
               >
                 Download CV
               </a>
-            </li>
+            </li>}
           </ul>
         </nav>
       </div>

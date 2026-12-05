@@ -7,7 +7,7 @@ import { pillars, profile } from '../content'
 import './Contact.css'
 import '../components/buttons.css'
 
-const INQUIRY_TYPES = [...pillars.map((p) => p.title), 'Recruitment / career opportunity', 'Research collaboration', 'Something else'] as const
+const inquiryTypes = () => [...pillars.map((p) => p.title), 'Recruitment / career opportunity', 'Research collaboration', 'Something else']
 
 type FormErrors = {
   name?: string
@@ -16,6 +16,7 @@ type FormErrors = {
 }
 
 export default function Contact() {
+  const INQUIRY_TYPES=inquiryTypes()
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
   const [organization, setOrganization] = useState('')

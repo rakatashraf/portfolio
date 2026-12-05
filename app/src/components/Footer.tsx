@@ -32,11 +32,11 @@ export default function Footer() {
             <li>
               <Link to="/contact">Contact</Link>
             </li>
-            <li>
+            {profile.cvUrl&&<li>
               <a href={profile.cvUrl} download="Rakat_Bin_Ashraf.pdf">
                 Download CV
               </a>
-            </li>
+            </li>}
           </ul>
         </nav>
         <div className="footer-social">
