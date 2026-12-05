@@ -116,3 +116,22 @@
 .project-visual--hallmate .project-visual-caption {
   align-self: stretch;
 }
+
+/* Conceptual model and native, keyboard-accessible controls */
+.project-card .project-visual{margin:0 0 var(--space-4);min-height:0}
+.project-card .project-visual svg{aspect-ratio:16/9;object-fit:cover}
+.project-card .project-visual--hallmate{height:clamp(155px,18vw,230px);padding-top:12px;overflow:hidden;position:relative}
+.project-card .project-visual-phone{transform:scale(.67);transform-origin:top center}
+.project-card .project-visual--hallmate .project-visual-caption{position:absolute;inset:auto 0 0;background:var(--surface)}
+.case-study > .wrap > .project-visual{margin:var(--space-5) 0 var(--space-4)}
+.project-visual:has(.project-scene){display:block;padding:0}
+.project-scene-canvas{height:clamp(260px,43vw,480px);background:radial-gradient(ellipse at center,#263b47,#0e1319 72%)}
+.project-scene-controls{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding:16px}
+.project-scene-controls>div{display:flex;flex-wrap:wrap;gap:8px}
+.project-scene-controls button{padding:8px 12px;border:1px solid var(--line);border-radius:6px;min-height:44px}
+.project-scene-controls button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink)}
+.project-scene-note,.project-visual-loading{padding:0 16px 12px;color:var(--muted);font-size:.85rem}
+.project-scene-fallback{height:100%;display:grid;align-content:center;text-align:center;padding:24px}
+.case-jump{display:flex;flex-wrap:wrap;gap:10px 20px;margin:0 0 var(--space-8);padding:12px 0;border-bottom:1px solid var(--line)}
+.case-jump a{font-size:.9rem}
+.case-study h2{scroll-margin-top:100px}

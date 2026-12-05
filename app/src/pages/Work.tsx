@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import Reveal from '../components/Reveal'
+import ProjectVisual from '../components/ProjectVisual'
 import { projects } from '../content'
 import './Work.css'
 
@@ -17,6 +18,7 @@ export default function Work() {
           <ul className="project-grid">
             {projects.map((project) => (
               <li key={project.id} className="project-card">
+                <ProjectVisual project={project.id} />
                 <p className="project-status">
                   <span className="status-chip">{project.status}</span>
                 </p>

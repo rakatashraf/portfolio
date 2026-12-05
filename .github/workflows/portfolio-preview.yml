@@ -1,0 +1,44 @@
+name: Build portfolio improvement preview
+on:
+  push:
+    branches: [improve/professional-3d-experience]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: portfolio-improvement-preview
+  cancel-in-progress: true
+jobs:
+  build:
+    if: github.ref == 'refs/heads/improve/professional-3d-experience'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - run: npm ci
+        working-directory: app
+      - run: npm run build
+        working-directory: app
+      - name: Check static output
+        run: |
+          test -s app/dist/index.html
+          test -s app/dist/404.html
+          test -s app/dist/assets/Rakat_Bin_Ashraf.pdf
+          test -s app/dist/assets/rakat-photo.png
+      - uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-preview
+          path: app/dist/
+      - name: Sync verified build to the improvement branch only
+        run: |
+          cp -a app/dist/. .
+          git add index.html 404.html assets fonts favicon.svg robots.txt sitemap.xml
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Build professional portfolio improvements"
+          git push origin HEAD:improve/professional-3d-experience

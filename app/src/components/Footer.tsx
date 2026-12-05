@@ -54,11 +54,8 @@ export default function Footer() {
         </div>
       </div>
       <div className="wrap-wide footer-base">
-        <p>© {new Date().getFullYear()} Rakat Bin Ashraf. All content is verified from my own record.</p>
-        <p>
-          The previous 2D game portfolio is preserved at{' '}
-          <code>archive/my-world-2d</code> in the repository.
-        </p>
+        <p>© {new Date().getFullYear()} Rakat Bin Ashraf.</p>
+        <p>Product · Business · Data · Technology</p>
       </div>
     </footer>
   )

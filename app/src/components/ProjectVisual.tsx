@@ -1,6 +1,9 @@
 import type { ProjectId } from '../content'
 import { projects } from '../content'
+import { lazy, Suspense } from 'react'
 import './ProjectVisual.css'
+
+const ProjectScene = lazy(() => import('./ProjectScene'))
 
 /* ============================================================
    PROJECT VISUAL — lightweight, non-WebGL header visual per
@@ -11,6 +14,7 @@ import './ProjectVisual.css'
 
 export interface ProjectVisualProps {
   project: ProjectId
+  interactive?: boolean
 }
 
 function LupusVisual() {
@@ -112,7 +116,7 @@ function HallmateVisual() {
   )
 }
 
-export default function ProjectVisual({ project }: ProjectVisualProps) {
+export default function ProjectVisual({ project, interactive = false }: ProjectVisualProps) {
   const meta = projects.find((p) => p.id === project)
   const label =
     project === 'hallmate'
@@ -121,9 +125,11 @@ export default function ProjectVisual({ project }: ProjectVisualProps) {
 
   return (
     <figure className={`project-visual project-visual--${project}`}>
-      {project === 'lupus-cortex' && <LupusVisual />}
-      {project === 'agrifusion-bd' && <AgriFusionVisual />}
-      {project === 'hallmate' && <HallmateVisual />}
+      {interactive ? <Suspense fallback={<p className="project-visual-loading">Loading project illustration…</p>}><ProjectScene project={project} /></Suspense> : <>
+        {project === 'lupus-cortex' && <LupusVisual />}
+        {project === 'agrifusion-bd' && <AgriFusionVisual />}
+        {project === 'hallmate' && <HallmateVisual />}
+      </>}
       <figcaption className="project-visual-caption">
         <span className="project-visual-tag">{label}</span>
         {meta && <span className="project-visual-name">{meta.name}</span>}

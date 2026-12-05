@@ -1,10 +1,11 @@
 import { useState, type FormEvent } from 'react'
 import Reveal from '../components/Reveal'
+import { useSearchParams } from 'react-router-dom'
 import { pillars, profile } from '../content'
 import './Contact.css'
 import '../components/buttons.css'
 
-const INQUIRY_TYPES = [...pillars.map((p) => p.title), 'Something else'] as const
+const INQUIRY_TYPES = [...pillars.map((p) => p.title), 'Recruitment / career opportunity', 'Research collaboration', 'Something else'] as const
 
 type FormErrors = {
   name?: string
@@ -16,7 +17,9 @@ export default function Contact() {
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
   const [organization, setOrganization] = useState('')
-  const [inquiryType, setInquiryType] = useState<string>(INQUIRY_TYPES[0])
+  const [params] = useSearchParams()
+  const requested = params.get('inquiry')
+  const [inquiryType, setInquiryType] = useState<string>(INQUIRY_TYPES.find((type) => type === requested) ?? INQUIRY_TYPES[0])
   const [message, setMessage] = useState('')
   const [errors, setErrors] = useState<FormErrors>({})
   const [status, setStatus] = useState('')
@@ -72,9 +75,7 @@ export default function Contact() {
           <p className="eyebrow">Contact</p>
           <h1 id="contact-heading">Get in touch</h1>
           <p className="lede">
-            Available for work from 4:00 PM, after classes (8:00 AM – 3:00 PM). Email is the
-            fastest way to reach Rakat — there is no contact database behind this form, so your
-            message opens as a draft in your own email app instead.
+            Have a project, role or research collaboration in mind? Share what you are working on and the outcome you want to achieve.
           </p>
         </div>
       </section>

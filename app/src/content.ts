@@ -25,7 +25,7 @@ export const profile = {
   name: 'Rakat Bin Ashraf',
   role: 'Product · Data · AI',
   location: 'Rajshahi, Bangladesh',
-  availability: 'Classes 8:00 AM – 3:00 PM · Available for work from 4:00 PM',
+  availability: 'Open to professional opportunities and collaboration',
   email: 'rakatbinashraf@gmail.com',
   linkedin: 'https://www.linkedin.com/in/rakatashraf1',
   github: 'https://github.com/rakatashraf',
@@ -42,6 +42,12 @@ export const profile = {
   mission:
     'To transform complex real-world challenges into practical, scalable and human-centered solutions by combining product thinking, business strategy, data intelligence and technology.',
 }
+
+export const professionalGoals = [
+  { title: 'Develop product leadership', detail: 'Grow the ability to connect discovery, strategy and reliable product delivery.' },
+  { title: 'Apply responsible intelligence', detail: 'Explore evidence-led AI, usable security and geospatial technologies for real problems.' },
+  { title: 'Connect technology and business', detail: 'Contribute to collaborative innovation, sustainable operations and human-centered outcomes.' },
+]
 
 export type PillarId = 'product' | 'business' | 'data' | 'technology'
 

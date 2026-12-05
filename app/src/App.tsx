@@ -10,6 +10,7 @@ import Services from './pages/Services'
 import Insights from './pages/Insights'
 import Contact from './pages/Contact'
 import NotFound from './pages/NotFound'
+import { profile, projects } from './content'
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation()
@@ -28,10 +29,30 @@ function ScrollToTop() {
   return null
 }
 
+function PageMeta() {
+  const { pathname } = useLocation()
+  useEffect(() => {
+    const project = projects.find((p) => pathname === '/work/' + p.slug)
+    const labels: Record<string, string> = { '/about': 'About & Experience', '/work': 'Selected Work', '/services': 'Services & Capabilities', '/insights': 'Insights', '/contact': 'Contact' }
+    const label = project?.name ?? labels[pathname]
+    const title = label ? label + ' — ' + profile.name : profile.name + ' — Product · Data · AI'
+    const description = project?.tagline ?? (label ? label + ' | ' + profile.name + ' — product, business, data and technology.' : profile.intro)
+    const url = 'https://rakatashraf.github.io/portfolio' + (pathname === '/' ? '/' : pathname)
+    document.title = title
+    document.querySelector('meta[name="description"]')?.setAttribute('content', description)
+    document.querySelector('meta[property="og:title"]')?.setAttribute('content', title)
+    document.querySelector('meta[property="og:description"]')?.setAttribute('content', description)
+    document.querySelector('meta[property="og:url"]')?.setAttribute('content', url)
+    document.querySelector('link[rel="canonical"]')?.setAttribute('href', url)
+  }, [pathname])
+  return null
+}
+
 export default function App() {
   return (
     <BrowserRouter basename="/portfolio">
       <ScrollToTop />
+      <PageMeta />
       <a className="skip-link" href="#main">
         Skip to content
       </a>

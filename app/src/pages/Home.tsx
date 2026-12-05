@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { NexusCanvas } from '../components/Nexus'
+import Nexus from '../components/Nexus'
+import ProjectVisual from '../components/ProjectVisual'
 import Reveal from '../components/Reveal'
 import SectionHead from '../components/SectionHead'
 import ServicesTabs from '../components/ServicesTabs'
@@ -10,6 +11,7 @@ import {
   pillars,
   profile,
   projects,
+  professionalGoals,
   researchInterests,
   researchItems,
   skillGroups,
@@ -30,10 +32,6 @@ export default function Home() {
 
   const handleNexusSelect = (id: string) => {
     setPillar(id as PillarId)
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    document
-      .getElementById('home-services')
-      ?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' })
   }
 
   return (
@@ -58,14 +56,16 @@ export default function Home() {
               <span aria-hidden="true">●</span> {profile.location} · {profile.availability}
             </p>
           </div>
-          <div className="hero-nexus" aria-hidden="true">
-            <NexusCanvas activePillar={pillar} onSelectPillar={handleNexusSelect} />
+          <div className="hero-nexus">
+            <Nexus activePillar={pillar} onSelectPillar={handleNexusSelect} />
+            <a className="nexus-explore" href="#home-services">Explore {pillars.find((p) => p.id === pillar)?.title} <span aria-hidden="true">↓</span></a>
           </div>
         </div>
-        <p className="wrap hero-nexus-caption">
-          The Intelligence Nexus — four interconnected forms for the four pillars: Product &amp;
-          Strategy, Business &amp; Leadership, Data &amp; AI, Technology &amp; Innovation.
-        </p>
+        <div className="wrap proof-rail" aria-label="Selected professional evidence">
+          <Link to="/work/lupus-cortex"><strong>Urban intelligence</strong><span>BAUET Tech Fair · 2nd runner-up</span></Link>
+          <Link to="/work/agrifusion-bd"><strong>Agricultural intelligence</strong><span>NASA HLS + SMAP · Bangladesh</span></Link>
+          <Link to="/about#experience"><strong>Leadership &amp; operations</strong><span>Hult Prize at BAUET</span></Link>
+        </div>
       </section>
 
       {/* 2 — Professional introduction */}
@@ -73,6 +73,7 @@ export default function Home() {
         <section className="section section-light" aria-labelledby="home-about-heading">
           <div className="wrap home-about-grid">
             <img
+              loading="lazy"
               className="home-photo"
               src={profile.photoUrl}
               alt="Portrait of Rakat Bin Ashraf"
@@ -86,11 +87,7 @@ export default function Home() {
                 lede={profile.bio}
                 id="home-about-heading"
               />
-              <p>
-                Based in {profile.location}. Final-semester CSE student at BAUET, working across
-                product management, business development, data analytics and AI — with two
-                flagship projects in urban intelligence and agricultural intelligence.
-              </p>
+              <p>My approach connects research, practical execution and the needs of the people a product serves.</p>
               <Link className="btn btn-ghost" to="/about">
                 More about Rakat <span className="btn-arrow" aria-hidden="true">→</span>
               </Link>
@@ -131,6 +128,7 @@ export default function Home() {
             <ul className="project-grid">
               {projects.map((project) => (
                 <li key={project.id} className="project-card">
+                  <ProjectVisual project={project.id} />
                   <p className="project-status">
                     <span className="status-chip">{project.status}</span>
                   </p>
@@ -138,7 +136,7 @@ export default function Home() {
                     <Link to={`/work/${project.slug}`}>{project.name}</Link>
                   </h3>
                   <p className="project-tagline">{project.tagline}</p>
-                  <p className="project-overview">{project.overview}</p>
+                  <p className="project-overview">{project.problem}</p>
                   <ul className="tech-list" aria-label="Technologies">
                     {project.technologies.slice(0, 4).map((tech) => (
                       <li key={tech}>{tech}</li>
@@ -190,7 +188,7 @@ export default function Home() {
             <SectionHead
               eyebrow="Skills & Tools"
               title="A working toolkit, not a checklist"
-              lede="Four groups of skills, used across the flagship projects and the roles below. No proficiency percentages — the work is the evidence."
+              lede="Technical, analytical, business and design skills connected to real project and professional experience."
             />
             <h3 id="home-skills-heading" className="sr-only">
               Skills preview
@@ -267,6 +265,7 @@ export default function Home() {
                 <p>{profile.philosophy}</p>
               </article>
             </div>
+            <div className="professional-goals"><h3>Professional direction</h3><ol>{professionalGoals.map((goal) => <li key={goal.title}><strong>{goal.title}</strong><span>{goal.detail}</span></li>)}</ol></div>
           </div>
         </section>
       </Reveal>
@@ -307,7 +306,7 @@ export default function Home() {
             <SectionHead
               eyebrow="Insights"
               title="Writing, where it lives"
-              lede="Notes on product, data and AI are published on LinkedIn — the writing lives there, not in invented articles here."
+              lede="Explore my perspectives on product, data, AI and technology through my professional profiles."
             />
             <h3 id="home-insights-heading" className="sr-only">
               Insights teaser
@@ -323,7 +322,7 @@ export default function Home() {
               </a>
             </p>
             <p>
-              <Link to="/insights">About the Insights page</Link>
+              <Link to="/insights">Explore topics and follow my writing</Link>
             </p>
           </div>
         </section>
@@ -336,7 +335,7 @@ export default function Home() {
             <SectionHead
               eyebrow="Contact"
               title="Let's build something useful"
-              lede="Available for work from 4:00 PM, after classes. The fastest way to reach me is email — or connect on LinkedIn."
+              lede="Open to discussing product, technology and research opportunities. Connect by email or LinkedIn."
             />
             <h3 id="home-contact-heading" className="sr-only">
               Contact
