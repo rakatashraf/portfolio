@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://rakatashraf.github.io/portfolio/sitemap.xml
