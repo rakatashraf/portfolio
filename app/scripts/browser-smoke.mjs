@@ -33,7 +33,7 @@ try {
     assert.equal(await page.getByRole('navigation',{name:'Primary'}).count(),0)
     assert.equal(await page.getByRole('button',{name:'Publish changes'}).count(),0)
     assert.equal(await page.locator('meta[name="robots"][content="noindex,nofollow"]').count(),1)
-    assert.ok(await page.getByText('The secure content backend has not been connected.',{exact:false}).isVisible())
+    assert.ok(await page.getByRole('button',{name:'Sign in',exact:true}).isVisible())
     for(const file of ['lupus-urban-model.png','agrifusion-coverage.png']) assert.equal((await page.request.get(base+'assets/projects/'+file)).status(),200)
     await page.goto(base+'services/')
     await page.getByRole('tab',{name:/Data & AI/}).click()
