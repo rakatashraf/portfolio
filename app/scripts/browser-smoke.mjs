@@ -71,7 +71,10 @@ try {
   assert.ok(sylva,'Sylva iframe must load')
   await sylva.waitForFunction(()=>window.__ready===true,{},{timeout:60000})
   assert.ok(await sylva.locator('canvas#scene').count(),'Original Sylva canvas must exist')
-  await motion.screenshot({path:'../qa-evidence/sylva-motion-desktop.png'})
+  // A software GPU can stall screenshots while continuously rendering.
+  // Freeze only the test frame after confirming that the real renderer is ready.
+  await sylva.evaluate(()=>{window.requestAnimationFrame=()=>0})
+  await motion.screenshot({path:'../qa-evidence/sylva-motion-desktop.png',timeout:90000})
   await motion.getByRole('button',{name:'Pause living scene'}).click()
   assert.equal(await motion.locator('iframe[title="Living woodland 3D scene"]').count(),0)
   await motion.locator('.paper-stage').scrollIntoViewIfNeeded()
@@ -82,7 +85,7 @@ try {
   await motion.mouse.down()
   await motion.mouse.move(bounds.x+bounds.width*.72,bounds.y+bounds.height*.62,{steps:8})
   await motion.mouse.up()
-  await motion.screenshot({path:'../qa-evidence/recognition-paper-desktop.png'})
+  await motion.screenshot({path:'../qa-evidence/recognition-paper-desktop.png',timeout:60000})
   assert.deepEqual(motionErrors,[])
   await motion.close()
   report.push({motionReferenceScenes:true})
