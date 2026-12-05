@@ -1,8 +1,15 @@
 import { useRef, useState, type KeyboardEvent } from 'react'
 import { Link } from 'react-router-dom'
-import { pillars, profile, type PillarId } from '../content'
+import { pillars, type PillarId } from '../content'
 import './ServicesTabs.css'
 import './buttons.css'
+
+const engagement: Record<PillarId, { problem: string; outputs: string[]; steps: string[] }> = {
+  product: { problem: 'An idea needs a clear problem, direction and testable scope.', outputs: ['Discovery summary', 'Prioritized roadmap', 'MVP requirements'], steps: ['Understand', 'Prioritize', 'Validate'] },
+  business: { problem: 'A growing initiative needs coordinated stakeholders and a practical execution plan.', outputs: ['Market opportunity brief', 'Partnership plan', 'Operations roadmap'], steps: ['Assess', 'Align', 'Execute'] },
+  data: { problem: 'Complex data needs to become evidence that supports a decision.', outputs: ['Exploratory analysis', 'Model evaluation plan', 'Decision-focused visualization'], steps: ['Explore', 'Model', 'Interpret'] },
+  technology: { problem: 'A concept needs a technically feasible prototype or an integration plan.', outputs: ['Feasibility brief', 'Prototype', 'API integration plan'], steps: ['Design', 'Build', 'Evaluate'] },
+}
 
 type ServicesTabsProps = {
   /** Compact preview (home page): shorter panels, no inquiry button. */
@@ -66,7 +73,8 @@ export default function ServicesTabs({
     }
   }
 
-  const inquiryHref = `mailto:${profile.email}?subject=${encodeURIComponent(`Inquiry: ${selected.title} — Rakat Bin Ashraf portfolio`)}`
+  const inquiryHref = '/contact?inquiry=' + encodeURIComponent(selected.title)
+  const offering = engagement[selected.id]
 
   return (
     <div className={`services-tabs${compact ? ' is-compact' : ''}`}>
@@ -99,6 +107,7 @@ export default function ServicesTabs({
         })}
       </div>
 
+      {pillars.filter((p) => p.id !== selected.id).map((p) => <div key={p.id} role="tabpanel" id={`pillar-panel-${p.id}`} aria-labelledby={`pillar-tab-${p.id}`} hidden />)}
       <div
         role="tabpanel"
         id={`pillar-panel-${selected.id}`}
@@ -107,7 +116,10 @@ export default function ServicesTabs({
       >
         <p className="eyebrow">Pillar {selected.index} of 04</p>
         {compact ? <h3>{selected.title}</h3> : <h2>{selected.title}</h2>}
-        <p className="services-panel-desc">{selected.description}</p>
+        <div className="capability-intro">
+          <div><p className="services-panel-desc">{selected.description}</p><p><strong>Where I can help:</strong> {offering.problem}</p></div>
+          <ol className="capability-flow" aria-label="Typical approach" key={selected.id}>{offering.steps.map((step, i) => <li key={step}><span>0{i + 1}</span>{step}</li>)}</ol>
+        </div>
 
         {compact ? <h4>Capabilities</h4> : <h3>Capabilities</h3>}
         <ul className="services-capabilities">
@@ -121,13 +133,11 @@ export default function ServicesTabs({
             <p className="services-evidence">
               <span className="services-evidence-label">Grounded in</span> {selected.evidence}
             </p>
-            <p className="services-note">
-              These are capabilities demonstrated in real work — not a list of paid services or client
-              engagements.
-            </p>
-            <a className="btn" href={inquiryHref}>
-              Enquire about {selected.title} <span className="btn-arrow" aria-hidden="true">→</span>
-            </a>
+            <p className="services-evidence-label">Potential collaboration deliverables</p>
+            <ul className="services-capabilities">{offering.outputs.map((output) => <li key={output}>{output}</li>)}</ul>
+            <Link className="btn" to={inquiryHref}>
+              Discuss {selected.title} <span className="btn-arrow" aria-hidden="true">→</span>
+            </Link>
           </>
         )}
 

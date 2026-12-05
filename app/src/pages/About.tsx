@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import Reveal from '../components/Reveal'
 import SectionHead from '../components/SectionHead'
 import {
@@ -8,11 +9,14 @@ import {
   education,
   experiences,
   profile,
+  projects,
+  professionalGoals,
   researchInterests,
   researchItems,
   skillGroups,
 } from '../content'
 import './About.css'
+import { credentialDocuments } from '../editorial'
 import '../components/buttons.css'
 
 export default function About() {
@@ -35,6 +39,12 @@ export default function About() {
   const activeGroup =
     skillGroups.find((g) => g.category === selectedCategory) ?? skillGroups[0]
 
+  const normalized = (value: string) => value.toLowerCase().replace(/[^a-z0-9]/g, '')
+  const skillKey = normalized(selectedSkill ?? '')
+  const matches = (value: string) => Boolean(skillKey) && normalized(value).includes(skillKey)
+  const skillProjects = projects.filter((p) => p.technologies.some(matches) || p.features.some(matches) || matches(p.methodology))
+  const skillRoles = experiences.filter((role) => role.skills.some(matches) || role.responsibilities.some(matches))
+
   return (
     <>
       <section className="section page-head" aria-labelledby="about-heading">
@@ -50,6 +60,7 @@ export default function About() {
         <section className="section section-light" aria-labelledby="about-bio-heading">
           <div className="wrap about-bio-grid">
             <img
+              loading="lazy"
               className="about-photo"
               src={profile.photoUrl}
               alt="Portrait of Rakat Bin Ashraf"
@@ -210,10 +221,15 @@ export default function About() {
             </ul>
             {selectedSkill && (
               <p className="skill-detail" role="status">
-                <strong>{selectedSkill}</strong> — part of {activeGroup.category}. Skills are
-                listed without proficiency levels, except where a level is stated in the skill
-                itself.
+                <strong>{selectedSkill}</strong> · {activeGroup.category}
               </p>
+            )}
+            {selectedSkill && (
+              <div className="skill-evidence" aria-label="Related work">
+                {skillProjects.length > 0 && <ul>{skillProjects.map((project) => <li key={project.id}><Link to={'/work/' + project.slug}>{project.name}</Link> — {project.tagline}</li>)}</ul>}
+                {skillRoles.length > 0 && <ul>{skillRoles.map((role) => <li key={role.id}><strong>{role.organization}</strong> · {role.title}</li>)}</ul>}
+                {!skillProjects.length && !skillRoles.length && <p>Listed in my toolkit; a specific project example is not available yet.</p>}
+              </div>
             )}
           </div>
         </section>
@@ -272,6 +288,7 @@ export default function About() {
                 <p>{profile.philosophy}</p>
               </article>
             </div>
+            <div className="professional-goals"><h3>Professional direction</h3><ol>{professionalGoals.map((goal) => <li key={goal.title}><strong>{goal.title}</strong><span>{goal.detail}</span></li>)}</ol></div>
           </div>
         </section>
       </Reveal>
@@ -308,6 +325,7 @@ export default function About() {
                     {cert.issuer} · {cert.platform}
                     {cert.date ? ` · ${cert.date}` : ''}
                   </p>
+                  {credentialDocuments[cert.title] && <p><a href={credentialDocuments[cert.title]} target="_blank" rel="noreferrer">View certificate document ↗</a></p>}
                   {cert.verifyUrl ? (
                     <a href={cert.verifyUrl} target="_blank" rel="noreferrer">
                       Verify on Coursera <span aria-hidden="true">↗</span>

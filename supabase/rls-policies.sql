@@ -65,7 +65,8 @@ create policy admin_all on public.dialogues      for all using (public.is_admin(
 create policy admin_all on public.media          for all using (public.is_admin()) with check (public.is_admin());
 -- Contact messages: admin reads/deletes; anon can only INSERT, never SELECT.
 create policy admin_all on public.contact_messages for all using (public.is_admin()) with check (public.is_admin());
-create policy anon_insert_only on public.contact_messages for insert with check (true);
+-- Public contact inserts must go through the validated, rate-limited Edge Function.
+-- Do not recreate a direct anonymous INSERT policy.
 
 -- Storage bucket "media" (create in Dashboard → Storage → New bucket, name: media, PUBLIC).
 -- Then, in Storage → Policies, add:

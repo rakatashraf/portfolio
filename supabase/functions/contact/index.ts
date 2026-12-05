@@ -15,7 +15,7 @@
 import { serve } from "https://deno.land/std@0.224.0/http/server.ts";
 
 const CORS = {
-  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Origin": "https://rakatashraf.github.io",
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
   "Access-Control-Allow-Methods": "POST, OPTIONS",
 };
@@ -31,13 +31,17 @@ serve(async (req: Request) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
   if (req.method !== "POST") return json(405, { error: "Method not allowed" });
 
-  let data: { name?: unknown; email?: unknown; message?: unknown };
+  let data: { name?: unknown; email?: unknown; message?: unknown; website?: unknown };
   try {
-    data = await req.json();
+    const body = await req.text();
+    if (body.length > 12000) return json(413, { error: "Request too large" });
+    data = JSON.parse(body);
+    if (!data || typeof data !== "object") return json(400, { error: "Invalid payload" });
   } catch {
     return json(400, { error: "Invalid JSON" });
   }
 
+  if (typeof data.website === "string" && data.website.trim()) return json(400, { error: "Invalid submission" });
   const name = typeof data.name === "string" ? data.name.trim() : "";
   const email = typeof data.email === "string" ? data.email.trim() : "";
   const message = typeof data.message === "string" ? data.message.trim() : "";
@@ -57,20 +61,22 @@ serve(async (req: Request) => {
     return json(500, { error: "Contact service is not configured yet" });
   }
 
-  const res = await fetch(`${url}/rest/v1/contact_messages`, {
+  const res = await fetch(`${url}/rest/v1/rpc/submit_portfolio_contact`, {
     method: "POST",
     headers: {
       "apikey": serviceKey,
       "Authorization": `Bearer ${serviceKey}`,
       "Content-Type": "application/json",
-      "Prefer": "return=minimal",
+      "Prefer": "return=representation",
     },
-    body: JSON.stringify({ name, email, message }),
+    body: JSON.stringify({ p_name: name, p_email: email, p_message: message }),
   });
 
   if (!res.ok) {
     console.error("contact: insert failed", res.status, await res.text());
     return json(500, { error: "Could not save your message — please email instead" });
   }
+  const accepted = await res.json().catch(() => false);
+  if (accepted !== true) return json(429, { error: "Too many messages. Please try later or email directly." });
   return json(200, { ok: true });
 });

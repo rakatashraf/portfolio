@@ -1,10 +1,13 @@
 import { useState, type FormEvent } from 'react'
 import Reveal from '../components/Reveal'
+import { useSearchParams } from 'react-router-dom'
+import { contactEndpoint } from '../editorial'
+import { backendConfig } from '../backend'
 import { pillars, profile } from '../content'
 import './Contact.css'
 import '../components/buttons.css'
 
-const INQUIRY_TYPES = [...pillars.map((p) => p.title), 'Something else'] as const
+const INQUIRY_TYPES = [...pillars.map((p) => p.title), 'Recruitment / career opportunity', 'Research collaboration', 'Something else'] as const
 
 type FormErrors = {
   name?: string
@@ -16,11 +19,15 @@ export default function Contact() {
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
   const [organization, setOrganization] = useState('')
-  const [inquiryType, setInquiryType] = useState<string>(INQUIRY_TYPES[0])
+  const [params] = useSearchParams()
+  const requested = params.get('inquiry')
+  const [inquiryType, setInquiryType] = useState<string>(INQUIRY_TYPES.find((type) => type === requested) ?? INQUIRY_TYPES[0])
   const [message, setMessage] = useState('')
   const [errors, setErrors] = useState<FormErrors>({})
   const [status, setStatus] = useState('')
   const [copied, setCopied] = useState(false)
+  const [sending, setSending] = useState(false)
+  const [honeypot, setHoneypot] = useState('')
 
   const copyEmail = async () => {
     try {
@@ -33,7 +40,7 @@ export default function Contact() {
     }
   }
 
-  const onSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const onSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     const nextErrors: FormErrors = {}
     if (!name.trim()) nextErrors.name = 'Please enter your name.'
@@ -43,6 +50,9 @@ export default function Contact() {
       nextErrors.email = 'That email address does not look complete — please check it.'
     }
     if (!message.trim()) nextErrors.message = 'Please write a short message.'
+    if (name.trim().length > 100) nextErrors.name = 'Use 100 characters or fewer.'
+    if (email.trim().length > 200) nextErrors.email = 'Use 200 characters or fewer.'
+    if (message.trim().length > 1500) nextErrors.message = 'Use 1,500 characters or fewer.'
     setErrors(nextErrors)
     if (Object.keys(nextErrors).length > 0) {
       setStatus('Please fix the highlighted fields, then try again.')
@@ -59,6 +69,20 @@ export default function Contact() {
       message.trim(),
     ]
     const mailto = `mailto:${profile.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyLines.filter(Boolean).join('\n'))}`
+    if (contactEndpoint) {
+      setSending(true)
+      setStatus('Submitting your message…')
+      try {
+        const response = await fetch(contactEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: backendConfig.anonKey }, body: JSON.stringify({ name: name.trim(), email: email.trim(), message: [`Inquiry type: ${inquiryType}`, organization.trim() ? `Organization: ${organization.trim()}` : '', message.trim()].filter(Boolean).join('\n'), website: honeypot }), signal: AbortSignal.timeout(12000) })
+        const result = await response.json()
+        if (!response.ok || result.ok !== true) throw new Error('Delivery unavailable')
+        setStatus('Message received. Thank you for reaching out.')
+        setMessage('')
+      } catch {
+        setStatus('The message could not be confirmed. Your text is retained. Please retry or open an email draft below.')
+      } finally { setSending(false) }
+      return
+    }
     window.location.href = mailto
     setStatus(
       'Your email app should now open with a draft ready to send. Nothing is sent until you press send in your email app.',
@@ -72,9 +96,7 @@ export default function Contact() {
           <p className="eyebrow">Contact</p>
           <h1 id="contact-heading">Get in touch</h1>
           <p className="lede">
-            Available for work from 4:00 PM, after classes (8:00 AM – 3:00 PM). Email is the
-            fastest way to reach Rakat — there is no contact database behind this form, so your
-            message opens as a draft in your own email app instead.
+            Have a project, role or research collaboration in mind? Share what you are working on and the outcome you want to achieve.
           </p>
         </div>
       </section>
@@ -134,10 +156,10 @@ export default function Contact() {
           <div className="wrap contact-form-wrap">
             <h2 id="contact-form-heading">Write a message</h2>
             <p>
-              Fill in the form and press “Open email draft”. Your email app opens with the
-              message ready — <strong>nothing is sent until you press send in your email app</strong>.
+              {contactEndpoint ? 'Send a message directly, or use the email option above.' : <>Fill in the form and open an email draft. <strong>Nothing is sent until you press send in your email app.</strong></>}
             </p>
             <form className="contact-form" onSubmit={onSubmit} noValidate>
+              <div hidden aria-hidden="true"><label htmlFor="contact-website">Leave empty</label><input id="contact-website" tabIndex={-1} autoComplete="off" value={honeypot} onChange={(e) => setHoneypot(e.target.value)} /></div>
               <div className="form-field">
                 <label htmlFor="contact-name">Your name *</label>
                 <input
@@ -181,6 +203,7 @@ export default function Contact() {
                   name="organization"
                   type="text"
                   autoComplete="organization"
+                  maxLength={120}
                   value={organization}
                   onChange={(e) => setOrganization(e.target.value)}
                 />
@@ -206,6 +229,7 @@ export default function Contact() {
                   id="contact-message"
                   name="message"
                   rows={6}
+                  maxLength={1500}
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   aria-invalid={Boolean(errors.message)}
@@ -218,9 +242,10 @@ export default function Contact() {
                 )}
               </div>
               <p>
-                <button type="submit" className="btn">
-                  Open email draft <span className="btn-arrow" aria-hidden="true">→</span>
-                </button>
+                <button type="submit" className="btn" disabled={sending}>
+                  {sending ? 'Sending…' : contactEndpoint ? 'Send message' : 'Open email draft'} <span className="btn-arrow" aria-hidden="true">→</span>
+                </button>{' '}
+                {contactEndpoint && <a className="btn btn-ghost" href={`mailto:${profile.email}?subject=${encodeURIComponent(inquiryType)}&body=${encodeURIComponent(message)}`}>Open email draft instead</a>}
               </p>
               {status && (
                 <p className="form-status" role="status">

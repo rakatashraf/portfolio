@@ -12,9 +12,7 @@ export default function Services() {
           <p className="eyebrow">Services &amp; Capabilities</p>
           <h1 id="services-heading">Four pillars of capability</h1>
           <p className="lede">
-            Product thinking, business leadership, data and AI, and the technology to make ideas
-            testable — demonstrated in real work. These are capabilities, not a list of paid
-            services or client engagements: no clients, engagements or prices are claimed here.
+            Explore the problems I can help address, the approaches I use and potential collaboration deliverables — across product, business, data and technology.
           </p>
         </div>
       </section>
@@ -32,8 +30,7 @@ export default function Services() {
           <div className="wrap">
             <h2 id="services-contact-heading">Start a conversation</h2>
             <p className="lede">
-              If one of these pillars matches a problem you are working on, write to Rakat —
-              every enquiry opens as an email draft in your own email app.
+              If one of these capabilities matches a problem you are working on, let's discuss the scope, goals and next steps.
             </p>
             <p>
               <Link className="btn" to="/contact">

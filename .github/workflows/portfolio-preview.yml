@@ -1,0 +1,58 @@
+name: Build and test portfolio improvement
+on:
+  push:
+    branches: [improve/professional-3d-experience]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: portfolio-improvement-preview
+  cancel-in-progress: true
+jobs:
+  build:
+    if: github.ref == 'refs/heads/improve/professional-3d-experience'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - run: npm ci
+        working-directory: app
+      - run: npm run build
+        working-directory: app
+      - name: Check static output
+        run: |
+          for f in index.html 404.html work/lupus-cortex/index.html assets/Rakat_Bin_Ashraf.pdf assets/rakat-photo.png fonts/Manrope-400.woff2 assets/projects/lupus-urban-model.png assets/projects/agrifusion-coverage.png studio/index.html; do
+            test -s "app/dist/$f" || { echo "Missing $f"; exit 1; }
+          done
+      - name: Browser regression
+        working-directory: app
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium
+          node ../docs/qa-server.mjs 8905 "$PWD/dist" > /tmp/portfolio-qa.log 2>&1 &
+          for i in {1..30}; do curl -fsS http://127.0.0.1:8905/portfolio/ >/dev/null && break; sleep 1; done
+          node scripts/browser-smoke.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: portfolio-qa
+          path: qa-evidence/
+          if-no-files-found: ignore
+      - uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-preview
+          path: app/dist/
+      - name: Sync verified build to improvement branch
+        run: |
+          cp -a app/dist/. .
+          git add index.html 404.html assets fonts favicon.svg robots.txt sitemap.xml about work services insights contact studio
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Build and validate professional portfolio"
+          git push origin HEAD:improve/professional-3d-experience
