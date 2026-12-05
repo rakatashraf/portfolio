@@ -9,7 +9,7 @@ const evidence: Record<ProjectId, {title:string;url:string;note:string;image?:st
   hallmate: [],
 }
 export function ProjectEvidence({project}:{project:ProjectId}) {
-  const items=evidence[project]
+  const items=evidence[project]??[]
   if(!items.length)return null
   return <section aria-labelledby="cs-evidence-heading"><h2 id="cs-evidence-heading">Project evidence</h2><div className="evidence-grid">{items.map(item=><figure className="evidence-card" key={item.url}>{item.image&&<a href={item.image} target="_blank" rel="noreferrer"><img loading="lazy" src={item.image} alt={item.alt}/></a>}<figcaption><h3><a href={item.url} target="_blank" rel="noreferrer">{item.title} ↗</a></h3><p>{item.note}</p></figcaption></figure>)}</div></section>
 }

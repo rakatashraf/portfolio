@@ -1,6 +1,9 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import Nexus from '../components/Nexus'
+import ReferenceJourney from '../components/ReferenceJourney'
+import LivingWorld from '../components/LivingWorld'
+import RecognitionPaper from '../components/RecognitionPaper'
 import ProjectVisual from '../components/ProjectVisual'
 import Reveal from '../components/Reveal'
 import SectionHead from '../components/SectionHead'
@@ -21,9 +24,7 @@ import './Home.css'
 import '../components/buttons.css'
 
 /** Experience preview: the two current roles plus the most recent dated role. */
-const experiencePreview = ['exp-hult', 'exp-brainbee', 'exp-manydial']
-  .map((id) => experiences.find((e) => e.id === id))
-  .filter((e): e is (typeof experiences)[number] => Boolean(e))
+const getExperiencePreview = () => experiences.filter(e=>e.current).concat(experiences.filter(e=>!e.current).slice().reverse()).slice(0,3)
 
 export default function Home() {
   // The hero Nexus and the Services tabs share one selection: clicking a
@@ -36,50 +37,29 @@ export default function Home() {
 
   return (
     <>
-      {/* 1 — Hero */}
-      <section className="hero" aria-labelledby="hero-heading">
+      <ReferenceJourney onSelect={setPillar} />
+      <section className="hero-nexus-retained" aria-label="Explore the four professional pillars">
         <div className="wrap-wide hero-grid">
-          <div className="hero-copy">
-            <p className="eyebrow">{profile.role}</p>
-            <h1 id="hero-heading">{profile.name}</h1>
-            <p className="hero-headline">{profile.headline}</p>
-            <p className="hero-intro">{profile.intro}</p>
-            <p className="hero-actions">
-              <Link className="btn" to="/work">
-                Explore Work <span className="btn-arrow" aria-hidden="true">→</span>
-              </Link>
-              <Link className="btn btn-ghost" to="/contact">
-                Let&rsquo;s Collaborate <span className="btn-arrow" aria-hidden="true">→</span>
-              </Link>
-            </p>
-            <p className="hero-availability">
-              <span aria-hidden="true">●</span> {profile.location} · {profile.availability}
-            </p>
-          </div>
-          <div className="hero-nexus">
-            <Nexus activePillar={pillar} onSelectPillar={handleNexusSelect} />
-            <a className="nexus-explore" href="#home-services">Explore {pillars.find((p) => p.id === pillar)?.title} <span aria-hidden="true">↓</span></a>
-          </div>
+          <div><p className="eyebrow">The Intelligence Nexus</p><h2 style={{fontSize:'clamp(2rem,4vw,4rem)'}}>Four disciplines.<br/>One direction.</h2><p className="lede">Explore the connections between my professional capabilities.</p><a className="btn btn-ghost" href="#home-services">Explore {pillars.find(p=>p.id===pillar)?.title} ↓</a></div>
+          <Nexus activePillar={pillar} onSelectPillar={handleNexusSelect}/>
         </div>
         <div className="wrap proof-rail" aria-label="Selected professional evidence">
-          <Link to="/work/lupus-cortex"><strong>Urban intelligence</strong><span>BAUET Tech Fair · 2nd runner-up</span></Link>
-          <Link to="/work/agrifusion-bd"><strong>Agricultural intelligence</strong><span>NASA HLS + SMAP · Bangladesh</span></Link>
-          <Link to="/about#experience"><strong>Leadership &amp; operations</strong><span>Hult Prize at BAUET</span></Link>
+          {projects.slice(0,2).map(project=><Link key={project.id} to={'/work/'+project.slug}><strong>{project.name}</strong><span>{project.tagline}</span></Link>)}
+          <Link to="/about#experience"><strong>Leadership &amp; operations</strong><span>Professional experience</span></Link>
         </div>
       </section>
-
       {/* 2 — Professional introduction */}
       <Reveal>
         <section className="section section-light" aria-labelledby="home-about-heading">
           <div className="wrap home-about-grid">
-            <img
+            {profile.photoUrl&&<img
               loading="lazy"
               className="home-photo"
               src={profile.photoUrl}
               alt="Portrait of Rakat Bin Ashraf"
               width={480}
               height={600}
-            />
+            />}
             <div>
               <SectionHead
                 eyebrow="Introduction"
@@ -120,7 +100,7 @@ export default function Home() {
             <SectionHead
               eyebrow="Selected Work"
               title="Flagship projects"
-              lede="Three projects, taken from a real problem through research, modelling and a working product."
+              lede="Selected work across research, product thinking and technology."
             />
             <h3 id="home-work-heading" className="sr-only">
               Selected work
@@ -165,7 +145,7 @@ export default function Home() {
               Experience preview
             </h3>
             <ol className="timeline-excerpt">
-              {experiencePreview.map((role) => (
+              {getExperiencePreview().map((role) => (
                 <li key={role.id}>
                   <p className="timeline-dates">{role.dates}</p>
                   <h3>{role.title}</h3>
@@ -210,6 +190,7 @@ export default function Home() {
         </section>
       </Reveal>
 
+      <LivingWorld />
       {/* 7 — Research preview */}
       <Reveal>
         <section className="section" aria-labelledby="home-research-heading">
@@ -282,6 +263,7 @@ export default function Home() {
             <h3 id="home-achievements-heading" className="sr-only">
               Achievements preview
             </h3>
+            <RecognitionPaper />
             <ol className="achievements-list">
               {achievements.map((achievement) => (
                 <li key={achievement.title}>

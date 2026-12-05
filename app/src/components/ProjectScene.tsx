@@ -1,6 +1,6 @@
 import { Component, useState, type ReactNode } from 'react'
 import { Canvas } from '@react-three/fiber'
-import type { ProjectId } from '../content'
+import type { KnownProjectId as ProjectId } from '../content'
 
 class SceneBoundary extends Component<{ children: ReactNode; fallback: ReactNode }, { failed: boolean }> {
   state = { failed: false }

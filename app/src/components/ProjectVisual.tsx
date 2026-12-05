@@ -120,14 +120,16 @@ function RepositoryCover({src,alt,fallback}:{src:string;alt:string;fallback:Reac
 
 export default function ProjectVisual({ project, interactive = false }: ProjectVisualProps) {
   const meta = projects.find((p) => p.id === project)
-  const label = project === 'hallmate' ? 'Interface concept' : interactive ? 'Illustrative concept — not research data' : project === 'lupus-cortex' ? 'Project repository image' : 'Historical project report'
+  const known = project === 'lupus-cortex' || project === 'agrifusion-bd' || project === 'hallmate' ? project : null
+  const label = interactive && known ? 'Illustrative concept — not research data' : meta?.coverUrl ? 'Project image' : project === 'hallmate' ? 'Interface concept' : project === 'lupus-cortex' ? 'Project repository image' : project === 'agrifusion-bd' ? 'Historical project report' : 'Project overview'
 
   return (
     <figure className={`project-visual project-visual--${project}`}>
-      {interactive ? <Suspense fallback={<p className="project-visual-loading">Loading project illustration…</p>}><ProjectScene project={project} /></Suspense> : <>
+      {interactive && known ? <Suspense fallback={<p className="project-visual-loading">Loading project illustration…</p>}><ProjectScene project={known} /></Suspense> : meta?.coverUrl ? <RepositoryCover src={meta.coverUrl} alt={meta.name+' project image'} fallback={<div className="project-visual-loading">{meta.name}</div>}/> : <>
         {project === 'lupus-cortex' && <RepositoryCover src="/portfolio/assets/projects/lupus-urban-model.png" alt="Original urban model image from the Lupus Cortex repository" fallback={<LupusVisual />} />}
         {project === 'agrifusion-bd' && <RepositoryCover src="/portfolio/assets/projects/agrifusion-coverage.png" alt="Original satellite observation coverage heatmap from the AgriFusion BD report" fallback={<AgriFusionVisual />} />}
         {project === 'hallmate' && <HallmateVisual />}
+        {!known&&<div className="project-visual-loading" style={{padding:'48px 24px'}}><h3>{meta?.name}</h3><p>{meta?.tagline}</p></div>}
       </>}
       <figcaption className="project-visual-caption">
         <span className="project-visual-tag">{label}</span>

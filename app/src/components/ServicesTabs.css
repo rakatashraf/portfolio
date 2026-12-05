@@ -176,3 +176,13 @@
 .capability-flow li{display:grid;gap:10px;padding:14px 8px;border-top:1px solid var(--accent);background:linear-gradient(160deg,var(--accent-soft),transparent);font-weight:600;font-size:.83rem}
 .capability-flow span{font-family:var(--font-mono);color:var(--accent);font-size:.75rem}
 @media(max-width:720px){.capability-intro{grid-template-columns:1fr}.capability-flow li{overflow-wrap:anywhere}}
+
+/* Vanta Rift interaction pattern: visual stage, editorial detail and tab-driven state. */
+.services-tabs .services-tablist{gap:0;border-bottom:1px solid var(--line);margin-bottom:0}
+.services-tabs .services-tab{border-radius:0;border:0;border-bottom:2px solid transparent;background:transparent;padding:18px 14px}
+.services-tabs .services-tab.is-selected{border-bottom-color:#b9e18a;background:linear-gradient(0deg,#b9e18a18,transparent)}
+.services-tabs .services-tab-index{color:#b9e18a}.services-panel{border-radius:0;border-top:0;background:linear-gradient(140deg,#18221f,#10171b 70%)}
+.vanta-feature{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(16px,3vw,48px);align-items:center;margin:24px 0 32px;animation:vanta-in .45s ease-out both}
+.vanta-feature-visual{position:relative;min-width:0}.vanta-feature-visual .project-visual{margin:0;border-radius:4px}.vanta-feature-visual .project-visual--hallmate{min-height:240px}.vanta-feature-caption{position:absolute;top:8px;left:8px;padding:6px 10px;background:#0e171be8;color:#dbe9d4;font-family:var(--font-mono);font-size:.72rem}.vanta-feature-info h3{font-size:clamp(1.45rem,3vw,2.6rem);line-height:1.12}
+@keyframes vanta-in{from{opacity:.15;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(max-width:800px){.vanta-feature{grid-template-columns:1fr}.services-tabs .services-tablist{grid-template-columns:repeat(2,1fr)}}

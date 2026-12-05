@@ -11,8 +11,7 @@ export default function Work() {
         <p className="eyebrow">Work</p>
         <h1 id="work-heading">Selected projects</h1>
         <p className="lede">
-          Three projects, each taken from a real problem through research, modelling and a working
-          product — with a full case study for each.
+          Explore selected projects, their problems, methods and outcomes in detailed case studies.
         </p>
         <Reveal>
           <ul className="project-grid">
