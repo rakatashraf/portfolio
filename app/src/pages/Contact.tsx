@@ -1,8 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import Reveal from '../components/Reveal'
 import { useSearchParams } from 'react-router-dom'
-import { contactEndpoint } from '../editorial'
-import { backendConfig } from '../backend'
 import { pillars, profile } from '../content'
 import './Contact.css'
 import '../components/buttons.css'
@@ -27,8 +25,6 @@ export default function Contact() {
   const [errors, setErrors] = useState<FormErrors>({})
   const [status, setStatus] = useState('')
   const [copied, setCopied] = useState(false)
-  const [sending, setSending] = useState(false)
-  const [honeypot, setHoneypot] = useState('')
 
   const copyEmail = async () => {
     try {
@@ -70,20 +66,6 @@ export default function Contact() {
       message.trim(),
     ]
     const mailto = `mailto:${profile.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyLines.filter(Boolean).join('\n'))}`
-    if (contactEndpoint) {
-      setSending(true)
-      setStatus('Submitting your message…')
-      try {
-        const response = await fetch(contactEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: backendConfig.anonKey }, body: JSON.stringify({ name: name.trim(), email: email.trim(), message: [`Inquiry type: ${inquiryType}`, organization.trim() ? `Organization: ${organization.trim()}` : '', message.trim()].filter(Boolean).join('\n'), website: honeypot }), signal: AbortSignal.timeout(12000) })
-        const result = await response.json()
-        if (!response.ok || result.ok !== true) throw new Error('Delivery unavailable')
-        setStatus('Message received. Thank you for reaching out.')
-        setMessage('')
-      } catch {
-        setStatus('The message could not be confirmed. Your text is retained. Please retry or open an email draft below.')
-      } finally { setSending(false) }
-      return
-    }
     window.location.href = mailto
     setStatus(
       'Your email app should now open with a draft ready to send. Nothing is sent until you press send in your email app.',
@@ -157,10 +139,9 @@ export default function Contact() {
           <div className="wrap contact-form-wrap">
             <h2 id="contact-form-heading">Write a message</h2>
             <p>
-              {contactEndpoint ? 'Send a message directly, or use the email option above.' : <>Fill in the form and open an email draft. <strong>Nothing is sent until you press send in your email app.</strong></>}
+              Fill in the form and open an email draft. <strong>Nothing is sent until you press send in your email app.</strong>
             </p>
             <form className="contact-form" onSubmit={onSubmit} noValidate>
-              <div hidden aria-hidden="true"><label htmlFor="contact-website">Leave empty</label><input id="contact-website" tabIndex={-1} autoComplete="off" value={honeypot} onChange={(e) => setHoneypot(e.target.value)} /></div>
               <div className="form-field">
                 <label htmlFor="contact-name">Your name *</label>
                 <input
@@ -243,10 +224,9 @@ export default function Contact() {
                 )}
               </div>
               <p>
-                <button type="submit" className="btn" disabled={sending}>
-                  {sending ? 'Sending…' : contactEndpoint ? 'Send message' : 'Open email draft'} <span className="btn-arrow" aria-hidden="true">→</span>
-                </button>{' '}
-                {contactEndpoint && <a className="btn btn-ghost" href={`mailto:${profile.email}?subject=${encodeURIComponent(inquiryType)}&body=${encodeURIComponent(message)}`}>Open email draft instead</a>}
+                <button type="submit" className="btn">
+                  Open email draft <span className="btn-arrow" aria-hidden="true">→</span>
+                </button>
               </p>
               {status && (
                 <p className="form-status" role="status">

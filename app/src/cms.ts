@@ -1,6 +1,5 @@
 import { profile, projects, experiences, pillars, skillGroups, researchInterests, researchItems, coursework, achievements, certifications, education, professionalGoals } from './content'
 import { publishedInsights, credentialDocuments } from './editorial'
-import { api, backendConfigured, backendConfig } from './backend'
 export type Value=string|string[]|boolean|null
 export type Row=Record<string,Value>
 export type Field={key:string; label:string; type:'text'|'long'|'list'|'url'|'urls'|'email'|'slug'|'bool'|'date'|'fixed'; required?:boolean; media?:boolean}
@@ -77,7 +76,7 @@ export function validateCollection(section:Section,input:unknown):Collection {
  if(JSON.stringify(items).length>180000)throw Error('Collection is too large. Shorten the content.')
  return {section,items}
 }
-function apply(c:Collection){
+export function apply(c:Collection){
  const items=c.items
  switch(c.section){
   case 'profile':Object.assign(profile,items[0]);break
@@ -95,6 +94,5 @@ function apply(c:Collection){
   case 'articles':publishedInsights.splice(0,publishedInsights.length,...items.map(r=>({slug:String(r.slug),title:String(r.title),summary:String(r.summary),date:String(r.date),paragraphs:r.paragraphs as string[],source:String(r.source||'')})).sort((a,b)=>b.date.localeCompare(a.date)));for(const key of Object.keys(articleCovers))delete articleCovers[key];for(const x of items)if(x.coverUrl)articleCovers[String(x.slug)]=String(x.coverUrl);break
  }
 }
-export async function loadCollections(){if(!backendConfigured)return;try{const rows=await api<Collection[]>('/rest/v1/portfolio_collections?select=section,items');for(const row of rows)try{apply(validateCollection(row.section,row.items))}catch{/* invalid collection cannot break public site */}}catch{/* static fallback */}}
-export function mediaUrl(name:string){return backendConfig.url.replace(/\/$/,'')+'/storage/v1/object/public/portfolio-media/'+encodeURIComponent(name)}
+export async function loadCollections(){try{const response=await fetch('/portfolio/portfolio-data.json',{cache:'no-cache'});if(!response.ok)return;const rows=await response.json();if(!Array.isArray(rows))return;for(const row of rows)try{apply(validateCollection(row.section,row.items))}catch{/* invalid section cannot break public site */}}catch{/* bundled fallback */}}
 export function rowTitle(row:Row,i:number){return String(row.name||row.title||row.category||row.text||row.degree||'Record '+(i+1))}

@@ -1,4 +1,5 @@
-import { Component, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { Component, Suspense, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import SourcedModel from './SourcedModel'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import * as THREE from 'three'
 import { Link } from 'react-router-dom'
@@ -9,7 +10,7 @@ import './ReferenceExperience.css'
 
 // Camera spline adapted from ThreeUI's MIT Kage camera rig.
 // Source: MengTo/threeui public/landing-pages/kage.html, section 8.
-// Original portfolio architecture and geometry replace the temple.
+// Locally hosted Kenney CC0 buildings, furniture and vegetation replace the temple.
 const CAM = [
  {p:[0,3.8,13.6],t:[0,1.1,-1],fov:39},
  {p:[-5.6,2.35,9.6],t:[-1.7,1,-2],fov:48},
@@ -42,17 +43,13 @@ function Scene({progress,reduced}:{progress:number;reduced:boolean}){
  return <>
  <color attach="background" args={['#070b0e']}/><fog attach="fog" args={['#070b0e',13,37]}/>
  <ambientLight intensity={.7}/><directionalLight position={[-4,7,6]} intensity={2.7} color="#dcebe0"/><pointLight position={[3,3,-5]} color="#b6df8a" intensity={30} distance={15}/>
- <mesh rotation={[-Math.PI/2,0,0]} position={[0,-.75,-8]}><planeGeometry args={[36,40]}/><meshStandardMaterial color="#121a1d" roughness={.78}/></mesh>
- {Array.from({length:12},(_,i)=><group key={i} position={[0,0,-i*1.65+2]}>
- {[-1,1].map(side=><mesh key={side} position={[side*(3.5+(i%3)*.25),1.35,0]}><boxGeometry args={[.28,4.3,.48]}/><meshStandardMaterial color="#303b3b" metalness={.45} roughness={.5}/></mesh>)}
- <mesh position={[0,3.42,0]}><boxGeometry args={[7.6,.22,.42]}/><meshStandardMaterial color="#303b3b" metalness={.4} roughness={.5}/></mesh>
- </group>)}
- {Array.from({length:5},(_,i)=><group key={i} position={[i%2===0?-1.7:1.7,-.4,-i*2.4-1]}>
- <mesh><boxGeometry args={[2.2,.55,1.8]}/><meshStandardMaterial color="#24302e" roughness={.5}/></mesh>
- <mesh position={[0,.5,0]} rotation={[0,i*.42,0]}>{i%3===0?<icosahedronGeometry args={[.62,1]}/>:i%3===1?<torusGeometry args={[.56,.13,18,48]}/>:<boxGeometry args={[.82,.82,.82]}/>}<meshPhysicalMaterial color="#9bb3ab" metalness={.7} roughness={.24} clearcoat={.6}/></mesh>
- <mesh position={[0,.31,.89]}><boxGeometry args={[1.75,.025,.025]}/><meshBasicMaterial color="#b6df8a"/></mesh>
- </group>)}
- {Array.from({length:18},(_,i)=><mesh key={i} position={[0,-.46,3-i*.9]}><boxGeometry args={[.035,.015,.45]}/><meshBasicMaterial color="#8caa86"/></mesh>)}
+ <Suspense fallback={null}>
+ {Array.from({length:7},(_,i)=><group key={i} position={[0,-.7,-i*2.35]}><SourcedModel name={i%2?'tower':'office'} size={3.5} position={[-3.6,0,0]}/><SourcedModel name={i%2?'office':'tower'} size={3.7} position={[3.6,0,0]}/></group>)}
+ <SourcedModel name="desk" size={2.5} position={[0,-.7,-1.5]}/>
+ <SourcedModel name="laptop" size={1.3} position={[0,.85,-1.5]}/>
+ <SourcedModel name="tree" size={2.2} position={[0,-.7,-5.4]}/>
+ <SourcedModel name="monitor" size={1.8} position={[0,-.7,-8.3]}/>
+ </Suspense>
  </>
 }
 function supported(){try{return Boolean(document.createElement('canvas').getContext('webgl2'))}catch{return false}}
