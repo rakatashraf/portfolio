@@ -9,6 +9,8 @@ try {
   for (const viewport of [{width:1440,height:900},{width:390,height:844}]) {
     const page = await browser.newPage({viewport,reducedMotion:'reduce'})
     const errors = []
+    const databaseRequests=[]
+    page.on('request',r=>{if(/supabase\.co/.test(r.url()))databaseRequests.push(r.url())})
     page.on('pageerror', error=>errors.push(error.message))
     page.on('response', response=>{if(response.url().startsWith(base)&&response.status()>=400) errors.push(response.status()+' '+response.url())})
     for (const route of ['', 'about/', 'work/', 'work/lupus-cortex/', 'work/agrifusion-bd/', 'work/hallmate/', 'services/', 'insights/', 'contact/']) {
@@ -33,7 +35,9 @@ try {
     assert.equal(await page.getByRole('navigation',{name:'Primary'}).count(),0)
     assert.equal(await page.getByRole('button',{name:'Publish changes'}).count(),0)
     assert.equal(await page.locator('meta[name="robots"][content="noindex,nofollow"]').count(),1)
-    assert.ok(await page.getByRole('button',{name:'Sign in',exact:true}).isVisible())
+    assert.ok(await page.getByRole('button',{name:'Sign in with GitHub token',exact:true}).isVisible())
+    assert.equal((await page.request.get(base+'portfolio-data.json')).status(),200)
+    for(const name of ['tower','office','books','laptop','monitor','tree','crop','soil','desk']){const res=await page.request.get(base+'assets/models/'+name+'.glb');assert.equal(res.status(),200);assert.equal((await res.body()).subarray(0,4).toString(),'glTF')}
     for(const file of ['lupus-urban-model.png','agrifusion-coverage.png']) assert.equal((await page.request.get(base+'assets/projects/'+file)).status(),200)
     await page.goto(base+'services/')
     await page.getByRole('tab',{name:/Data & AI/}).click()
@@ -54,6 +58,7 @@ try {
     assert.ok(await page.locator('.vanta-feature').isVisible())
     assert.equal((await page.request.get(base+'threeui/sylva-scene.html')).status(),200)
     assert.deepEqual(errors,[])
+    assert.deepEqual(databaseRequests,[])
     await page.close()
   }
   // Exercise the actual animated reference scenes, not just their reduced-motion fallbacks.

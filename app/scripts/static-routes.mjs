@@ -1,5 +1,7 @@
 // Serve real HTTP 200 entry pages and route-specific metadata on GitHub Pages.
-import { readFile, writeFile, mkdir } from 'node:fs/promises'
+import { readFile, writeFile, mkdir, copyFile, cp } from 'node:fs/promises'
+await copyFile('../portfolio-data.json','dist/portfolio-data.json')
+await cp('../assets/uploads','dist/assets/uploads',{recursive:true})
 const base = 'https://rakatashraf.github.io/portfolio/'
 const root = await readFile('dist/index.html', 'utf8')
 const routes = [

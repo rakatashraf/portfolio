@@ -1,7 +1,7 @@
 name: Build and test portfolio improvement
 on:
   push:
-    branches: [redesign/threeui-reference-experience]
+    branches: [redesign/static-portfolio-sourced-assets]
   workflow_dispatch:
 permissions:
   contents: write
@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   build:
-    if: github.ref == 'refs/heads/redesign/threeui-reference-experience'
+    if: github.ref == 'refs/heads/redesign/static-portfolio-sourced-assets'
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
@@ -26,7 +26,7 @@ jobs:
         working-directory: app
       - name: Check static output
         run: |
-          for f in index.html 404.html work/lupus-cortex/index.html assets/Rakat_Bin_Ashraf.pdf assets/rakat-photo.png fonts/Manrope-400.woff2 assets/projects/lupus-urban-model.png assets/projects/agrifusion-coverage.png studio/index.html threeui/sylva-scene.html threeui/three.min.js threeui/LICENSE.txt; do
+          for f in index.html 404.html work/lupus-cortex/index.html assets/Rakat_Bin_Ashraf.pdf assets/rakat-photo.png fonts/Manrope-400.woff2 assets/projects/lupus-urban-model.png assets/projects/agrifusion-coverage.png studio/index.html portfolio-data.json assets/models/tower.glb threeui/sylva-scene.html threeui/three.min.js threeui/LICENSE.txt; do
             test -s "app/dist/$f" || { echo "Missing $f"; exit 1; }
           done
       - name: Browser regression
@@ -50,9 +50,9 @@ jobs:
       - name: Sync verified build to improvement branch
         run: |
           cp -a app/dist/. .
-          git add index.html 404.html assets fonts favicon.svg robots.txt sitemap.xml about work services insights contact studio threeui
+          git add index.html 404.html assets fonts favicon.svg robots.txt sitemap.xml about work services insights contact studio threeui portfolio-data.json
           if git diff --cached --quiet; then exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Build and validate professional portfolio"
-          git push origin HEAD:redesign/threeui-reference-experience
+          git push origin HEAD:redesign/static-portfolio-sourced-assets
