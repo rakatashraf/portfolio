@@ -55,3 +55,9 @@ QA evidence, harmless documentation).
 - three.js / R3F / Drei / GSAP / React: MIT (via npm).
 - spa-github-pages redirect scripts: MIT.
 - All site content: Rakat Bin Ashraf's verified record.
+
+## Professional V2 additions
+- app/public/assets/character/guide.png: original character recovered from archive/my-world-2d, assets/character/front.png (unchanged; owner-supplied artwork).
+- Existing project repository images remain evidence, not falsely described as application screenshots. Hallmate uses a text-only overview until an original screenshot is supplied.
+- Self-hosted Kenney GLBs retained; loaded only after optional case-study demo action. Existing ThreeUI source retained but not mounted in the editorial homepage. See app/public/assets/models/SOURCES.md and threeui/LICENSE.txt.
+- Existing CV is processed for public-contact privacy during the preview build; the original remains in repository history. See QA artifacts for a rendered public CV.

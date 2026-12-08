@@ -24,9 +24,13 @@ jobs:
         working-directory: app
       - run: node scripts/seed-content.mjs
         working-directory: app
-      - run: npm run lint
+      - run: npm run lint -- src scripts
         working-directory: app
-        continue-on-error: true
+      - name: CV public privacy audit
+        run: |
+          python3 -m venv /tmp/portfolio-pdf
+          /tmp/portfolio-pdf/bin/pip install --quiet pymupdf
+          /tmp/portfolio-pdf/bin/python app/scripts/redact-public-cv.py
       - run: npm run build
         working-directory: app
       - name: Check static output
@@ -37,11 +41,15 @@ jobs:
       - name: Browser regression
         working-directory: app
         run: |
-          npm install --no-save --package-lock=false playwright axe-core
+          npm install --no-save --package-lock=false playwright axe-core lighthouse
           npx playwright install --with-deps chromium
           node ../docs/qa-server.mjs 8905 "$PWD/dist" > /tmp/portfolio-qa.log 2>&1 &
           for i in {1..30}; do curl -fsS http://127.0.0.1:8905/portfolio/ >/dev/null && break; sleep 1; done
           node scripts/browser-smoke.mjs
+          CHROME_PATH=$(node --input-type=module -e "import {chromium} from 'playwright'; console.log(chromium.executablePath())")
+          export CHROME_PATH
+          npx lighthouse http://127.0.0.1:8905/portfolio/ --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path=../qa-evidence/lighthouse-home.json --quiet || echo "Lighthouse unavailable; no score claimed"
+          if test -s ../qa-evidence/lighthouse-home.json; then node --input-type=module -e "import fs from 'node:fs';const r=JSON.parse(fs.readFileSync('../qa-evidence/lighthouse-home.json'));console.log('Lighthouse measured',JSON.stringify(Object.fromEntries(Object.entries(r.categories).map(([k,v])=>[k,Math.round(v.score*100)]))))"; fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -55,7 +63,7 @@ jobs:
       - name: Sync verified build to improvement branch
         run: |
           cp -a app/dist/. .
-          git add index.html 404.html assets fonts favicon.svg robots.txt sitemap.xml about work services insights contact studio threeui portfolio-data.json
+          git add index.html 404.html assets fonts favicon.svg robots.txt sitemap.xml about work services insights contact studio threeui portfolio-data.json app/public/assets/Rakat_Bin_Ashraf.pdf
           if git diff --cached --quiet; then exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
