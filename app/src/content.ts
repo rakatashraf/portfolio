@@ -233,25 +233,83 @@ export const projects: {
     limitations: 'The demonstration does not guarantee agricultural yield, profit or soil-health improvement; no performance metric is claimed.',
   },
   {
-    id: 'hallmate',
-    slug: 'hallmate',
-    name: 'Hallmate',
-    tagline: 'Integrated hall management system (Android app)',
-    overview: 'Integrated Hall Management System as an Android app for hall residents and administrators.',
-    problem: 'Hall administration — residents, rooms and day-to-day management — in one integrated system.',
-    audience: 'Hall residents and administrators',
-    role: 'Creator / lead developer',
-    methodology: 'Android app (Java).',
-    features: ['Integrated hall management', 'Android app'],
-    technologies: ['Android', 'Java'],
-    results: 'Built and in development. No live URL.',
-    liveUrl: null,
-    repoUrl: 'https://github.com/rakatashraf/HallMate',
-    status: 'In development',
-    objectives: 'Bring hall residents and administrators into one Android management system.',
-    architecture: 'Android application developed in Java; further architecture details are not documented in the verified public record.',
-    limitations: 'In development; no public live demo or verified deployment outcomes.',
+
+  "slug": "hallmate",
+  "name": "Hallmate",
+  "tagline": "Integrated hall management system (Android app)",
+  "overview": "Native Android hall-management application with separate resident and administrator experiences. The Java and Android resource branches contain the implemented dashboard, meal management, billing, complaints and notification flows.",
+  "problem": "Coordinate hall meal schedules, resident information, meal charges, complaints and announcements in one application.",
+  "audience": "Hall residents and administrators",
+  "role": "Creator / lead developer",
+  "methodology": "Native Android Java and XML layouts, with Firebase Authentication, Cloud Firestore and Firebase Messaging integrations.",
+  "objectives": "Bring hall residents and administrators into one Android management system.",
+  "discovery": "",
+  "architecture": "Android Java/XML interface → resident and administrator activity flows → Firebase Authentication and Firestore → hall records and notifications.",
+  "process": "Developed native screens and role-specific workflows, including data access and notification handling.",
+  "limitations": "The repository stores Java and resources in separate branches and does not include a complete configured app module on main. No public live demo or production Firebase verification is available.",
+  "features": [
+    "Resident and administrator dashboards",
+    "Meal on/off scheduling and weekly meal menus",
+    "Daily meal costs and monthly bills",
+    "Complaints and announcements",
+    "Resident list and administration"
+  ],
+  "technologies": [
+    "Android",
+    "Java",
+    "XML",
+    "Firebase Authentication",
+    "Cloud Firestore",
+    "Firebase Cloud Messaging"
+  ],
+  "results": "Application developed; the source includes the implemented resident and administrator workflows. No public deployment or independently verified usage metrics are claimed.",
+  "liveUrl": null,
+  "repoUrl": "https://github.com/rakatashraf/HallMate",
+  "status": "Developed",
+  "coverUrl": "",
+  "galleryUrls": [],
+  "id": "hallmate"
+
   },
+  {
+  "slug": "luxeparlour",
+  "name": "LuxeParlour",
+  "tagline": "Native Android parlour booking and management platform",
+  "overview": "A role-based parlour booking and management system combining an Android Java/XML client, Spring Boot REST services and Firebase integrations for customer, business owner and administrative workflows.",
+  "problem": "Coordinate service discovery, appointment availability, staff scheduling, bookings and business operations across customers and parlour owners.",
+  "audience": "Customers, parlour owners and administrators",
+  "role": "Major project contributor (owner-confirmed); collaborative repository",
+  "methodology": "Native Android client with MVVM and a Spring Boot API, with booking, role management and Firebase integration.",
+  "objectives": "Bring appointment discovery, booking and business management into a coherent digital workflow.",
+  "discovery": "Repository proposal and implementation describe customers, parlour owners and administrators as the principal roles.",
+  "architecture": "Android Java/XML + MVVM → Spring Boot REST API → booking and role workflows → Firebase integrations and administration interface.",
+  "process": "Collaborative implementation of role-based interfaces and backend booking workflows; repository documentation describes build and verification steps.",
+  "limitations": "Developed development preview, not a launched commercial product. Production deployment, release signing, merchant credentials and live integration validation remain environment-specific. Individual contributions are described by the portfolio owner; no precise commit-share claim is made.",
+  "features": [
+    "Customer discovery and appointment booking",
+    "Owner scheduling, booking management and service management",
+    "Administrator interface",
+    "Role-based authentication",
+    "Reviews, offers and complaints",
+    "Payment and notification integrations"
+  ],
+  "technologies": [
+    "Android",
+    "Java",
+    "XML",
+    "MVVM",
+    "Spring Boot",
+    "REST APIs",
+    "Firebase"
+  ],
+  "results": "Implemented development platform with repository-documented build and verification processes; no commercial launch, customer metrics or sales figures claimed.",
+  "liveUrl": null,
+  "repoUrl": "https://github.com/shaikhmobashshira/LuxeParlour",
+  "status": "Developed preview",
+  "coverUrl": "",
+  "galleryUrls": [],
+  "id": "luxeparlour"
+},
 ]
 
 export const experiences: {
@@ -443,3 +501,5 @@ export const navLinks = [
 ]
 
 export const seo = { title: '', description: '', imageUrl: '' }
+
+export const contactSettings={endpoint:'',captchaSiteKey:'',googleClientId:''}

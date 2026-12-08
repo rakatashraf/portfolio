@@ -57,21 +57,15 @@ export default function ReferenceJourney({onSelect}:{onSelect:(id:PillarId)=>voi
  const reduced=useReducedMotion(),{ref,inView}=useInViewPause<HTMLDivElement>('0px')
  const [progress,setProgress]=useState(0),[webgl]=useState(supported)
  const active=Math.min(4,Math.max(0,Math.round(progress)))
- useEffect(()=>{
-  let raf=0;const update=()=>{raf=0;const el=ref.current;if(!el)return;const r=el.getBoundingClientRect();const travel=Math.max(1,r.height-innerHeight);setProgress(Math.max(0,Math.min(4,-r.top/travel*4)))}
-  const scroll=()=>{if(!reduced&&!raf)raf=requestAnimationFrame(update)}
-  window.addEventListener('scroll',scroll,{passive:true});window.addEventListener('resize',scroll);update()
-  return()=>{window.removeEventListener('scroll',scroll);window.removeEventListener('resize',scroll);if(raf)cancelAnimationFrame(raf)}
- },[ref,reduced])
- const move=(index:number)=>{if(reduced){setProgress(index);if(index>0)onSelect(ids[index-1]);return}const el=ref.current;if(!el)return;const y=el.getBoundingClientRect().top+window.scrollY;const h=Math.max(0,el.offsetHeight-innerHeight);window.scrollTo({top:y+h*index/4,behavior:reduced?'auto':'smooth'});if(index>0)onSelect(ids[index-1])}
+ const move=(index:number)=>{setProgress(index);if(index>0)onSelect(ids[index-1])}
  const fallback=<div className="journey-fallback" aria-hidden="true"><div/><div/><div/><div/></div>
  return <div className="reference-journey" ref={ref}>
- <section className="journey-sticky" aria-labelledby="hero-heading">
- <div className="journey-world" aria-hidden="true">{webgl&&inView?<Boundary fallback={fallback}><Canvas dpr={[1,1.5]} frameloop={reduced?'demand':'always'} camera={{position:[0,3.8,13.6],fov:39,near:.1,far:80}}><Scene progress={progress} reduced={reduced}/></Canvas></Boundary>:fallback}</div>
+ <section className="journey-sticky" aria-labelledby="tour-heading">
+ <div className="journey-world" aria-hidden="true">{webgl&&inView&&!reduced?<Boundary fallback={fallback}><Canvas dpr={[1,1.25]} frameloop="always" camera={{position:[0,3.8,13.6],fov:39,near:.1,far:80}}><Scene progress={progress} reduced={reduced}/></Canvas></Boundary>:fallback}</div>
  <div className="journey-shade"/>
  <div className="wrap-wide journey-content">
  <p className="journey-index">RA / 0{active+1} — {names()[active]}</p>
- <div className="journey-copy"><p className="eyebrow">{profile.role}</p><h1 id="hero-heading">{profile.name}</h1><p className="journey-headline">{active===0?profile.headline:pillars.find(p=>p.id===ids[active-1])?.title}</p><p className="journey-summary">{active===0?profile.intro:pillars.find(p=>p.id===ids[active-1])?.short}</p>
+ <div className="journey-copy"><p className="eyebrow">{profile.role}</p><h2 id="tour-heading">A connected perspective</h2><p className="journey-headline">{active===0?profile.headline:pillars.find(p=>p.id===ids[active-1])?.title}</p><p className="journey-summary">{active===0?profile.intro:pillars.find(p=>p.id===ids[active-1])?.short}</p>
  <div className="hero-actions"><Link className="btn vanta-action" to="/work">Explore work <span aria-hidden="true">↗</span></Link><Link className="btn btn-ghost" to="/contact">Let's collaborate</Link></div></div>
  <div className="journey-bottom"><a href="#home-services" className="journey-skip">Skip to capabilities ↓</a><div className="journey-chapters" role="group" aria-label="Portfolio chapters">{names().map((name,i)=><button key={name} type="button" aria-pressed={active===i} onClick={()=>move(i)}><span>0{i+1}</span>{name}</button>)}</div></div>
  </div>

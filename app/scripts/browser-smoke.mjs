@@ -5,7 +5,7 @@ const base='http://127.0.0.1:8905/portfolio/'
 const browser=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--no-sandbox']})
 const report=[]
 await mkdir('../qa-evidence',{recursive:true})
-const routes=['','about/','work/','work/lupus-cortex/','work/agrifusion-bd/','work/hallmate/','services/','insights/','contact/']
+const routes=['','about/','work/','work/lupus-cortex/','work/agrifusion-bd/','work/hallmate/','work/luxeparlour/','services/','insights/','contact/']
 try{
  for(const width of [320,375,430,768,1024,1366,1920]){
   const page=await browser.newPage({viewport:{width,height:900},reducedMotion:'reduce'})
@@ -96,7 +96,7 @@ try{
  await page.getByRole('button',{name:'Move up',exact:true}).click()
  await page.getByRole('button',{name:'Publish changes'}).click()
  await page.getByText('Committed to GitHub.',{exact:false}).waitFor()
- assert.equal(published.find(c=>c.section==='projects').items[2].slug,'qa-project')
+ assert.equal(published.find(c=>c.section==='projects').items.at(-2).slug,'qa-project')
  await page.getByRole('button',{name:'Delete record',exact:true}).click()
  await page.getByRole('button',{name:'Publish changes'}).click()
  await page.getByText('Committed to GitHub.',{exact:false}).waitFor()

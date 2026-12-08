@@ -1,7 +1,7 @@
 name: Build and test portfolio improvement
 on:
   push:
-    branches: [redesign/portfolio-professional-v2]
+    branches: [redesign/portfolio-projects-and-inbox]
   workflow_dispatch:
 permissions:
   contents: write
@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   build:
-    if: github.ref == 'refs/heads/redesign/portfolio-professional-v2'
+    if: github.ref == 'refs/heads/redesign/portfolio-projects-and-inbox'
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
@@ -35,7 +35,7 @@ jobs:
         working-directory: app
       - name: Check static output
         run: |
-          for f in index.html 404.html work/lupus-cortex/index.html assets/Rakat_Bin_Ashraf.pdf assets/rakat-photo.png fonts/Manrope-400.woff2 assets/projects/lupus-urban-model.png assets/projects/agrifusion-coverage.png studio/index.html portfolio-data.json assets/character/guide.png assets/models/tower.glb threeui/sylva-scene.html threeui/three.min.js threeui/LICENSE.txt; do
+          for f in index.html 404.html work/lupus-cortex/index.html work/luxeparlour/index.html assets/Rakat_Bin_Ashraf.pdf assets/rakat-photo.png fonts/Manrope-400.woff2 assets/projects/lupus-urban-model.png assets/projects/agrifusion-coverage.png studio/index.html portfolio-data.json assets/character/guide.png assets/models/tower.glb threeui/sylva-scene.html threeui/three.min.js threeui/LICENSE.txt; do
             test -s "app/dist/$f" || { echo "Missing $f"; exit 1; }
           done
       - name: Browser regression
@@ -68,4 +68,4 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Build and validate professional portfolio"
-          git push origin HEAD:redesign/portfolio-professional-v2
+          git push origin HEAD:redesign/portfolio-projects-and-inbox

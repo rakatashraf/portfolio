@@ -1,4 +1,4 @@
-import { profile, projects, experiences, pillars, skillGroups, researchInterests, researchItems, coursework, achievements, certifications, education, professionalGoals, seo } from './content'
+import { profile, projects, experiences, pillars, skillGroups, researchInterests, researchItems, coursework, achievements, certifications, education, professionalGoals, seo, contactSettings } from './content'
 import { publishedInsights, credentialDocuments } from './editorial'
 export type Value=string|string[]|boolean|null
 export type Row=Record<string,Value>
@@ -17,6 +17,7 @@ export const schemas={
  achievements:{label:'Achievements & awards',fields:[F('date','Date'),F('org','Organization','text',true),F('title','Award / recognition','text',true),F('detail','Description','long'),F('documentUrl','Evidence photo or PDF','url',false,true)]},
  certificates:{label:'Certifications',fields:[F('title','Certificate title','text',true),F('issuer','Issuer','text',true),F('platform','Platform'),F('date','Date'),F('verifyUrl','Verification URL','url'),F('documentUrl','Certificate photo or PDF','url',false,true)]},
  goals:{label:'Professional goals',fields:[F('title','Goal','text',true),F('detail','Description','long')]},
+ contact:{label:'Contact delivery & inbox',single:true,fields:[F('endpoint','Google Apps Script web app URL','url'),F('captchaSiteKey','Turnstile public site key'),F('googleClientId','Google OAuth web client ID')]},
  seo:{label:'SEO Settings',single:true,fields:[F('title','Homepage SEO title'),F('description','Homepage meta description','long'),F('imageUrl','Social preview image','url',false,true)]},
  articles:{label:'Articles & insights',fields:[F('slug','Article slug','slug',true),F('title','Title','text',true),F('summary','Summary','long',true),F('date','Publication date','date',true),F('paragraphs','Article body (one paragraph per line)','list',true),F('source','Original source URL','url'),F('coverUrl','Article image','url',false,true)]}
 } satisfies Record<string,{label:string;single?:boolean;fixed?:boolean;fields:Field[]}>
@@ -26,6 +27,7 @@ export const schema=(section:Section)=>schemas[section] as {label:string;single?
 export const articleCovers:Record<string,string>={}
 const raw=(section:Section):unknown[]=>{
  switch(section){
+  case 'contact':return [contactSettings]
   case 'seo':return [seo]
   case 'profile':return [profile]
   case 'projects':return projects
@@ -81,6 +83,7 @@ export function validateCollection(section:Section,input:unknown):Collection {
 export function apply(c:Collection){
  const items=c.items
  switch(c.section){
+  case 'contact':Object.assign(contactSettings,items[0]);break
   case 'seo':Object.assign(seo,items[0]);break
   case 'profile':Object.assign(profile,items[0]);break
   case 'education':Object.assign(education,items[0]);break

@@ -76,7 +76,7 @@ export default function ServicesTabs({
 
   const inquiryHref = '/contact?inquiry=' + encodeURIComponent(selected.title)
   const offering = engagement[selected.id]
-  const featured = projects.find(p=>p.id===(selected.id==='data'?'agrifusion-bd':selected.id==='technology'?'hallmate':'lupus-cortex')) ?? projects[0]
+  const featured = projects.find(p=>p.id===(selected.id==='data'?'agrifusion-bd':selected.id==='technology'?'luxeparlour':'lupus-cortex')) ?? projects[0]
 
   return (
     <div className={`services-tabs${compact ? ' is-compact' : ''}`}>

@@ -93,7 +93,7 @@ function AgriFusionVisual() {
   )
 }
 
-function HallmateVisual(){return <div className="project-text-cover"><p className="eyebrow">Android application</p><strong>Hallmate</strong><p>Java · Integrated hall management</p><p className="muted">Application screenshot not available in the verified public record.</p></div>}
+function HallmateVisual(){return <div className="project-text-cover"><p className="eyebrow">Android application</p><strong>Hallmate</strong><p>Java · Integrated hall management</p><p className="muted">Native resident and administrator screens implemented.</p></div>}
 
 function RepositoryCover({src,alt,fallback}:{src:string;alt:string;fallback:ReactNode}) { const [failed,setFailed]=useState(false);return failed?<>{fallback}<small>Conceptual fallback illustration</small></>:<img loading="lazy" className="project-evidence-cover" src={src} alt={alt} onError={()=>setFailed(true)}/> }
 
