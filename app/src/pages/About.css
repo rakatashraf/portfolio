@@ -21,7 +21,7 @@
   width: 100%;
   height: auto;
   border-radius: var(--radius-lg);
-  border: 1px solid #d8d2c2;
+  border: 1px solid #D8DEE4;
 }
 .about-bio-grid h2 {
   font-size: clamp(var(--text-2xl), 3.5vw, var(--text-3xl));

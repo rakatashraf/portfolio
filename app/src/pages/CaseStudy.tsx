@@ -100,7 +100,7 @@ export default function CaseStudy() {
         </Reveal>
 
         {['lupus-cortex','agrifusion-bd','hallmate'].includes(project.id)&&<section className="technical-demo dark-surface"><h2>Optional 3D illustration</h2><p>Explore sourced models for conceptual context, not actual product measurements.</p><button className="btn btn-ghost" aria-expanded={show3d} onClick={()=>setShow3d(v=>!v)}>{show3d?'Close 3D illustration':'Load 3D illustration'}</button>{show3d&&<ProjectVisual key={project.id} project={project.id} interactive/>}</section>}
-        {!!project.galleryUrls?.length && <section aria-labelledby="project-gallery"><h2 id="project-gallery">Project gallery</h2><div className="evidence-grid">{project.galleryUrls.map((url,i)=><figure className="evidence-card" key={url}><a href={url} target="_blank" rel="noreferrer"><img src={url} loading="lazy" alt={project.name+' project image '+(i+1)}/></a></figure>)}</div></section>}
+        {!!project.galleryUrls?.length && <section aria-labelledby="project-gallery"><h2 id="project-gallery">Project gallery</h2><div className="evidence-grid">{project.galleryUrls.map((url,i)=><figure className="evidence-card" key={url}><a href={url} target="_blank" rel="noreferrer"><img src={url} loading="lazy" alt={project.galleryCaptions?.[i]||project.name+' project image '+(i+1)}/></a>{project.galleryCaptions?.[i]&&<figcaption>{project.galleryCaptions[i]}</figcaption>}</figure>)}</div></section>}
         <ProjectEvidence project={project.id} />
         <Reveal>
           <section aria-labelledby="cs-results-heading">

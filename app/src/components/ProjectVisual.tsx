@@ -93,18 +93,18 @@ function AgriFusionVisual() {
   )
 }
 
-function HallmateVisual(){return <div className="project-text-cover"><p className="eyebrow">Android application</p><strong>Hallmate</strong><p>Java · Integrated hall management</p><p className="muted">Application screenshot not available in the verified public record.</p></div>}
+function HallmateVisual(){return <div className="project-text-cover"><p className="eyebrow">Android application</p><strong>Hallmate</strong><p>Java · Integrated hall management</p><p className="muted">Native resident and administrator screens implemented.</p></div>}
 
 function RepositoryCover({src,alt,fallback}:{src:string;alt:string;fallback:ReactNode}) { const [failed,setFailed]=useState(false);return failed?<>{fallback}<small>Conceptual fallback illustration</small></>:<img loading="lazy" className="project-evidence-cover" src={src} alt={alt} onError={()=>setFailed(true)}/> }
 
 export default function ProjectVisual({ project, interactive = false }: ProjectVisualProps) {
   const meta = projects.find((p) => p.id === project)
   const known = project === 'lupus-cortex' || project === 'agrifusion-bd' || project === 'hallmate' ? project : null
-  const label = interactive && known ? 'Illustrative concept — not research data' : meta?.coverUrl ? 'Project evidence / image' : project === 'hallmate' ? 'Project overview' : project === 'lupus-cortex' ? 'Project repository image' : project === 'agrifusion-bd' ? 'Historical project report' : 'Project overview'
+  const label = interactive && known ? 'Illustrative concept — not research data' : meta?.coverUrl ? meta.coverCaption||'Project evidence / image' : project === 'hallmate' ? 'Project overview' : project === 'lupus-cortex' ? 'Project repository image' : project === 'agrifusion-bd' ? 'Historical project report' : 'Project overview'
 
   return (
     <figure className={`project-visual project-visual--${project}`}>
-      {interactive && known ? <Suspense fallback={<p className="project-visual-loading">Loading project illustration…</p>}><ProjectScene project={known} /></Suspense> : meta?.coverUrl ? <RepositoryCover src={meta.coverUrl} alt={meta.name+' project image'} fallback={<div className="project-visual-loading">{meta.name}</div>}/> : <>
+      {interactive && known ? <Suspense fallback={<p className="project-visual-loading">Loading project illustration…</p>}><ProjectScene project={known} /></Suspense> : meta?.coverUrl ? <RepositoryCover src={meta.coverUrl} alt={meta.coverAlt||meta.name+' project image'} fallback={<div className="project-visual-loading">{meta.name}</div>}/> : <>
         {project === 'lupus-cortex' && <RepositoryCover src="/portfolio/assets/projects/lupus-urban-model.png" alt="Original urban model image from the Lupus Cortex repository" fallback={<LupusVisual />} />}
         {project === 'agrifusion-bd' && <RepositoryCover src="/portfolio/assets/projects/agrifusion-coverage.png" alt="Original satellite observation coverage heatmap from the AgriFusion BD report" fallback={<AgriFusionVisual />} />}
         {project === 'hallmate' && <HallmateVisual />}

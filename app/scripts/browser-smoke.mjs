@@ -5,7 +5,7 @@ const base='http://127.0.0.1:8905/portfolio/'
 const browser=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--no-sandbox']})
 const report=[]
 await mkdir('../qa-evidence',{recursive:true})
-const routes=['','about/','work/','work/lupus-cortex/','work/agrifusion-bd/','work/hallmate/','services/','insights/','contact/']
+const routes=['','about/','work/','work/lupus-cortex/','work/agrifusion-bd/','work/hallmate/','work/luxeparlour/','services/','insights/','contact/']
 try{
  for(const width of [320,375,430,768,1024,1366,1920]){
   const page=await browser.newPage({viewport:{width,height:900},reducedMotion:'reduce'})
@@ -18,13 +18,25 @@ try{
    await page.locator('main h1').waitFor()
    const overflow=await page.evaluate(()=>({width:document.documentElement.scrollWidth,viewport:innerWidth,offenders:[...document.querySelectorAll('main *,header *,footer *')].map(el=>({el,rect:el.getBoundingClientRect()})).filter(x=>x.rect.width>0&&x.rect.right>innerWidth+2).slice(0,8).map(x=>({tag:x.el.tagName,className:typeof x.el.className==='string'?x.el.className:'svg',right:Math.round(x.rect.right)}))}));assert.ok(overflow.width<=width+1,'Overflow '+route+' '+width+' '+JSON.stringify(overflow))
    assert.equal(await page.locator('main h1').count(),1)
-   if((width===375||width===1366)&&['','work/lupus-cortex/','about/'].includes(route))await page.screenshot({path:'../qa-evidence/'+(route.replaceAll('/','-')||'home')+'-'+width+'.png'})
+   if(['work/agrifusion-bd/','work/hallmate/','work/luxeparlour/'].includes(route)){
+    const expected={'work/agrifusion-bd/':'agrifusion-fields.webp','work/hallmate/':'hallmate-cover.webp','work/luxeparlour/':'luxe-cover.webp'}[route]
+    const cover=page.locator('.project-evidence-cover').first()
+    await cover.waitFor()
+    assert.ok((await cover.getAttribute('src')).endsWith(expected),'Correct original project cover '+route)
+    await cover.evaluate(img=>img.decode())
+    assert.ok(await cover.evaluate(img=>img.naturalWidth>300),'Cover decoded '+route)
+    const images=page.locator('[aria-labelledby="project-gallery"] img')
+    assert.ok(await images.count()>=2,'Original project gallery '+route)
+    if(width===1366)for(const img of await images.all()){await img.scrollIntoViewIfNeeded();await img.evaluate(el=>el.decode());assert.ok(await img.evaluate(el=>el.naturalWidth>300))}
+    await page.evaluate(()=>window.scrollTo(0,0))
+   }
+   if((width===375||width===1366)&&['','work/lupus-cortex/','work/agrifusion-bd/','work/hallmate/','work/luxeparlour/','work/','about/'].includes(route))await page.screenshot({path:'../qa-evidence/'+(route.replaceAll('/','-')||'home')+'-'+width+'.png'})
    report.push({route,width,passed:true})
   }
   await page.goto(base)
   await page.getByRole('button',{name:'Explore with me',exact:false}).click()
   assert.ok(await page.locator('#guide-links').isVisible())
-  assert.equal(await page.locator('.editorial-hero canvas').count(),0)
+  assert.equal(await page.locator('.editorial-hero canvas.constellation-field').count(),1)
   await page.goto(base+'work/')
   await page.getByRole('searchbox',{name:'Search projects'}).fill('Hallmate')
   assert.equal(await page.locator('.project-card').count(),1)
@@ -96,7 +108,7 @@ try{
  await page.getByRole('button',{name:'Move up',exact:true}).click()
  await page.getByRole('button',{name:'Publish changes'}).click()
  await page.getByText('Committed to GitHub.',{exact:false}).waitFor()
- assert.equal(published.find(c=>c.section==='projects').items[2].slug,'qa-project')
+ assert.equal(published.find(c=>c.section==='projects').items.at(-2).slug,'qa-project')
  await page.getByRole('button',{name:'Delete record',exact:true}).click()
  await page.getByRole('button',{name:'Publish changes'}).click()
  await page.getByText('Committed to GitHub.',{exact:false}).waitFor()

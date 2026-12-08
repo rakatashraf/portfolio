@@ -8,7 +8,7 @@ const data=JSON.parse(await readFile('../portfolio-data.json','utf8'))
 const collection=(name)=>data.find(x=>x.section===name)?.items??[]
 const routes = [
   ['about','About & Experience','Professional experience, education, research and skills.'],
-  ['work','Selected Work','Explore Lupus Cortex, AgriFusion BD and Hallmate.'],
+  ['work','Selected Work','Explore Lupus Cortex, AgriFusion BD, Hallmate and LuxeParlour.'],
   ...collection('projects').map(p=>['work/'+p.slug,p.name,p.tagline]),
   ...collection('articles').map(a=>['insights/'+a.slug,a.title,a.summary]),
   ['services','Services & Capabilities','Product, business, data and technology collaboration areas.'],

@@ -6,7 +6,14 @@ const evidence: Record<ProjectId, {title:string;url:string;note:string;image?:st
     {title:'NASA data report',url:'https://github.com/rakatashraf/AgriFusionBD/blob/main/AI/_report/NASA_Data_Report.pdf',note:'Original project documentation.'},
     {title:'NASA features and AgriFusion report',url:'https://github.com/rakatashraf/AgriFusionBD/blob/main/AI/_report/NASA_Features_and_AgriFusion_Report.pdf',note:'Original feature and data documentation.'},
   ],
-  hallmate: [],
+  hallmate: [
+    {title:'Resident dashboard — native source',url:'https://github.com/rakatashraf/HallMate/blob/java/java/com/example/hallmate/userside/UserDashboard.java',note:'Implemented resident meal, billing, complaints and notification workflows.'},
+    {title:'Android UI resources',url:'https://github.com/rakatashraf/HallMate/tree/res/res/layout',note:'Original XML screen layouts and design assets.'}
+  ],
+  luxeparlour: [
+    {title:'Project documentation and verification',url:'https://github.com/shaikhmobashshira/LuxeParlour/blob/main/README.md',note:'Native Android, Spring Boot and Firebase implementation; development preview, not commercial launch.'},
+    {title:'Android implementation',url:'https://github.com/shaikhmobashshira/LuxeParlour/tree/main/android/app/src/main',note:'Original application source and resources.'}
+  ],
 }
 export function ProjectEvidence({project}:{project:ProjectId}) {
   const items=evidence[project]??[]

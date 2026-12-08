@@ -21,7 +21,7 @@
     border-color var(--dur-hover);
 }
 .btn:hover {
-  background: #7fd8d3;
+  background: #214652;
   text-decoration: none;
   transform: translateY(-1px);
 }
@@ -73,4 +73,10 @@
 .vanta-action:after{content:'';position:absolute;inset:-20% -55%;background:linear-gradient(110deg,transparent 40%,#fff4 49%,transparent 58%);transform:translateX(-60%);transition:transform .6s ease;pointer-events:none;z-index:-1}
 .vanta-action:hover:after{transform:translateX(60%)}.vanta-action:hover{transform:translateY(-2px)}
 
-.btn{border-radius:6px;background:var(--accent);color:var(--accent-ink);font-weight:700}.btn:hover{background:var(--accent-deep);color:var(--accent-ink)}.btn-ghost{background:transparent;border:1px solid var(--accent);color:var(--accent)}.btn-ghost:hover{background:var(--accent-soft);color:var(--accent)}.dark-surface .btn-ghost:hover{background:#303D34;color:#F1F4EF}.dark-surface .btn:hover{background:#A8D5AE;color:#101613}
+.btn{border-radius:6px;background:var(--accent);color:var(--accent-ink);font-weight:700}.btn:hover{background:var(--accent-deep);color:var(--accent-ink)}.btn-ghost{background:transparent;border:1px solid var(--accent);color:var(--accent)}.btn-ghost:hover{background:var(--accent-soft);color:var(--accent)}.dark-surface .btn-ghost:hover{background:#364654;color:#F3F6F8}.dark-surface .btn:hover{background:#B6D0D9;color:#15212D}
+
+/* Glass AI-inspired tactile rim, with accessible solid-color base on light surfaces. */
+.case-links .btn:not(.btn-ghost),.contact-form .btn,.nav-list .btn{border-radius:999px;background:linear-gradient(150deg,#376373,#214652);color:#fff;box-shadow:inset 0 1px 0 #ffffff40,0 0 0 3px #2C596812;transition:transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .2s}.case-links .btn:not(.btn-ghost):hover,.contact-form .btn:hover,.nav-list .btn:hover{background:#214652;box-shadow:inset 0 1px 0 #ffffff40,0 0 0 4px #2C596824}.case-links .btn:not(.btn-ghost):active,.contact-form .btn:active,.nav-list .btn:active{transform:scale(.98)}@media(prefers-reduced-motion:reduce){.case-links .btn,.contact-form .btn,.nav-list .btn{transition:none!important;transform:none!important}}
+
+/* Unified, subtle glass-inspired interaction; no saturated gradients. */
+.case-links .btn:not(.btn-ghost),.contact-form .btn,.nav-list .btn{border-radius:8px;background:var(--accent);box-shadow:inset 0 1px 0 #ffffff24,0 0 0 3px #2C59680D}.case-links .btn:not(.btn-ghost):hover,.contact-form .btn:hover,.nav-list .btn:hover{background:var(--accent-deep);box-shadow:inset 0 1px 0 #ffffff24,0 0 0 3px #2C59681A}.vanta-action:after{opacity:.35}
