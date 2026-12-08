@@ -141,7 +141,7 @@ try{
  }
  await writeFile('../qa-evidence/accessibility.json',JSON.stringify(a11y,null,2))
  console.log('Accessibility findings',JSON.stringify(a11y.map(x=>({route:x.route,violations:x.violations.map(v=>[v.id,v.impact,v.nodes.length])}))))
- assert.ok(!a11y.some(x=>x.violations.some(v=>v.impact==='critical')),'Critical accessibility violation')
+ assert.ok(!a11y.some(x=>x.violations.some(v=>v.impact==='critical'||v.impact==='serious')),'Serious or critical accessibility violation')
  await ax.close()
  report.push({accessibilityScan:true})
 }finally{await writeFile('../qa-evidence/report.json',JSON.stringify(report,null,2));await browser.close()}

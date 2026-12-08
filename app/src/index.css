@@ -260,3 +260,6 @@ body{overflow-wrap:anywhere}h1{font-size:clamp(2.2rem,5vw,4rem)}h2{font-size:cla
 .work-filters{display:flex;gap:16px;flex-wrap:wrap;align-items:end;margin:24px 0}.work-filters label{display:grid;gap:5px;font-size:.85rem}.work-filters input,.work-filters select{font:inherit;padding:10px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--text);min-height:44px;max-width:100%}.work-filters p{margin:0}.architecture-flow{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0}.architecture-flow li{flex:1 1 140px;padding:12px;border:1px solid var(--line);background:var(--surface-2);font-size:.9rem}.technical-demo{padding:24px;border-radius:8px;margin:32px 0}.technical-demo .project-visual{margin-top:16px}
 
 .work-filters label{min-width:0;max-width:100%}.work-filters input,.work-filters select{width:100%;min-width:0}.btn{max-width:100%;white-space:normal;line-height:1.3}.tech-list li{min-width:0;max-width:100%}.wrap,.wrap-wide{min-width:0}@media(max-width:360px){.wrap,.wrap-wide{width:calc(100% - 28px)}.studio-overview{grid-template-columns:1fr}.studio-sidebar{grid-template-columns:1fr}}
+
+/* AA contrast on secondary green surfaces; preserve the requested base muted token. */
+.section-light .credential-list span,.project-text-cover .muted,.site-footer .footer-loc{color:#56655B}
