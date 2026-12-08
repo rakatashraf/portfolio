@@ -183,3 +183,5 @@
     margin-top: 6px;
   }
 }
+
+.site-nav,.site-nav.is-scrolled{background:#F7F8F6F5;border-bottom:1px solid var(--line);color:var(--text);backdrop-filter:none}.brand-name{color:var(--text)}.brand-tag{display:none}.brand-mark{background:var(--accent);color:white;border:0;border-radius:5px}.nav-list a{color:var(--text-2)}.nav-list a.is-active{color:var(--accent)}.nav-list a.btn{color:var(--accent-ink)}.nav-toggle-bars span{background:var(--text)}@media(max-width:980px){.nav-list{background:var(--bg);border:1px solid var(--line)}.nav-inner{min-width:0}.brand-name{font-size:.9rem}}

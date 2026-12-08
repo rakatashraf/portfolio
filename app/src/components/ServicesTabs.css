@@ -186,3 +186,5 @@
 .vanta-feature-visual{position:relative;min-width:0}.vanta-feature-visual .project-visual{margin:0;border-radius:4px}.vanta-feature-visual .project-visual--hallmate{min-height:240px}.vanta-feature-caption{position:absolute;top:8px;left:8px;padding:6px 10px;background:#0e171be8;color:#dbe9d4;font-family:var(--font-mono);font-size:.72rem}.vanta-feature-info h3{font-size:clamp(1.45rem,3vw,2.6rem);line-height:1.12}
 @keyframes vanta-in{from{opacity:.15;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media(max-width:800px){.vanta-feature{grid-template-columns:1fr}.services-tabs .services-tablist{grid-template-columns:repeat(2,1fr)}}
+
+.services-panel{background:var(--surface);border:1px solid var(--line);border-radius:8px}.services-tabs .services-tab.is-selected{background:var(--surface);border-bottom-color:var(--accent)}.services-tabs .services-tab-index{color:var(--accent)}.vanta-feature{animation:none}.vanta-feature-caption{background:#101613;color:#F1F4EF}.services-panel .project-visual{margin:0}.services-panel h3{color:var(--text)}
