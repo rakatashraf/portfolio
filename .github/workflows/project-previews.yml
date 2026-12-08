@@ -2,7 +2,7 @@ name: Capture genuine project previews
 on:
   push:
     branches: [redesign/portfolio-projects-and-inbox]
-    paths: ['.github/workflows/project-previews.yml','app/scripts/capture-projects.mjs']
+    paths: ['.github/workflows/project-previews.yml','app/scripts/capture-projects.mjs','app/scripts/capture-native.sh']
   workflow_dispatch:
 permissions:
   contents: read
@@ -88,6 +88,16 @@ jobs:
       - name: Build HallMate original layout preview
         continue-on-error: true
         run: gradle -p /tmp/hall-preview --no-daemon assembleDebug
+      - name: Add isolated startup hooks for original LuxeParlour login/register UI
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('/tmp/luxe/android/app/src/main/java/com/parlour/management/MainActivity.java')
+          s=p.read_text()
+          old='  showSplash();\n }'
+          assert s.count(old)==1
+          p.write_text(s.replace(old, '  String preview=getIntent().getStringExtra("portfolio_preview"); if(preview!=null){splashDone=true;ui.splashView.setVisibility(View.GONE);if(preview.equals("register"))customerLogin(true);else unifiedLogin();}else showSplash();\n }'))
+          PY
       - name: Build original LuxeParlour Android app
         continue-on-error: true
         run: |
@@ -108,29 +118,7 @@ jobs:
           profile: pixel_6
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
-          script: |
-            adb shell settings put global airplane_mode_on 1
-            adb shell svc wifi disable
-            adb shell svc data disable
-            adb shell wm size 1080x2340
-            adb shell wm density 420
-            if [ -f /tmp/hall-preview/app/build/outputs/apk/debug/app-debug.apk ]; then
-              adb install /tmp/hall-preview/app/build/outputs/apk/debug/app-debug.apk
-              adb shell am start -n com.example.hallmate.preview/com.example.hallmate.PreviewActivity
-              sleep 2
-              adb exec-out screencap -p > project-previews/hallmate-resident.png
-              adb shell am force-stop com.example.hallmate.preview
-              adb shell am start -n com.example.hallmate.preview/com.example.hallmate.PreviewActivity --ez admin true
-              sleep 2
-              adb exec-out screencap -p > project-previews/hallmate-admin.png
-            fi
-            if [ -f /tmp/luxe/android/app/build/outputs/apk/debug/app-debug.apk ]; then
-              adb install /tmp/luxe/android/app/build/outputs/apk/debug/app-debug.apk
-              adb shell am start -W -n com.parlour.management/.MainActivity
-              adb exec-out screencap -p > project-previews/luxe-splash.png
-              sleep 1
-              adb exec-out screencap -p > project-previews/luxe-splash-2.png
-            fi
+          script: bash app/scripts/capture-native.sh
       - uses: actions/upload-artifact@v4
         if: always()
         with:
