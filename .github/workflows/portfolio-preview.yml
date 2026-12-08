@@ -31,6 +31,12 @@ jobs:
             /tmp/preview-images/bin/pip install --quiet pillow
             /tmp/preview-images/bin/python app/scripts/import-project-previews.py --agri /tmp/agri-reviewed
           fi
+          if [ ! -s app/public/assets/projects/hallmate-cover.webp ] || [ ! -s app/public/assets/projects/luxe-cover.webp ]; then
+            gh run download 48162519433 -n native-project-previews -D /tmp/native-reviewed
+            python3 -m venv /tmp/native-images
+            /tmp/native-images/bin/pip install --quiet pillow
+            /tmp/native-images/bin/python app/scripts/import-project-previews.py --native /tmp/native-reviewed
+          fi
       - run: npm ci
         working-directory: app
       - run: node scripts/seed-content.mjs
@@ -46,7 +52,7 @@ jobs:
         working-directory: app
       - name: Check static output
         run: |
-          for f in index.html 404.html work/lupus-cortex/index.html work/luxeparlour/index.html assets/Rakat_Bin_Ashraf.pdf assets/rakat-photo.png fonts/Manrope-400.woff2 assets/projects/lupus-urban-model.png assets/projects/agrifusion-coverage.png assets/projects/agrifusion-fields.webp studio/index.html portfolio-data.json assets/character/guide.png assets/models/tower.glb threeui/sylva-scene.html threeui/three.min.js threeui/LICENSE.txt; do
+          for f in index.html 404.html work/lupus-cortex/index.html work/luxeparlour/index.html assets/Rakat_Bin_Ashraf.pdf assets/rakat-photo.png fonts/Manrope-400.woff2 assets/projects/lupus-urban-model.png assets/projects/agrifusion-coverage.png assets/projects/agrifusion-fields.webp assets/projects/hallmate-cover.webp assets/projects/luxe-cover.webp assets/projects/hallmate-resident.webp assets/projects/hallmate-admin.webp assets/projects/luxe-login.webp assets/projects/luxe-register.webp studio/index.html portfolio-data.json assets/character/guide.png assets/models/tower.glb threeui/sylva-scene.html threeui/three.min.js threeui/LICENSE.txt; do
             test -s "app/dist/$f" || { echo "Missing $f"; exit 1; }
           done
       - name: Browser regression

@@ -1,0 +1,6 @@
+# Genuine project interface evidence
+
+- AgriFusion BD: source commit ec4b0674b53042f32ea85b1911e25cc1a8803c39; original static frontend built in CI and captured after loading screen. Field workspace cover, homepage and research demo gallery; demo-mode disclaimers retained. Artifact 16214247191 from run 48158750164.
+- HallMate: original Android XML from resource branch commit 2ee628b8ce5a633894597b47c3af9d97d6c5be5d, rendered with an isolated native layout harness (not a connected production app). Resident and administrator screens. No personal records.
+- LuxeParlour: source commit 08523cbd1aca644b364ee66c80b4b9dd37b24097; original Android application compiled with a preview-only startup hook to access actual login and registration screens without contacting a live backend. No credentials or personal records. Both native projects were captured on AOSP Android 30. Artifact 16220250676, run 48162519433. Expected native screen text and packages verified from Android UI hierarchy, then all four images visually reviewed. The earlier run with a system launcher dialog was rejected.
+- Covers: side-by-side presentation of original screenshots on a neutral navy background, no invented UI, optimized WebP. Individual images retained as gallery evidence. Native images demonstrate UI implementation, not live backend operation. See project case study captions.

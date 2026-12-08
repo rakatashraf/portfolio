@@ -18,7 +18,19 @@ try{
    await page.locator('main h1').waitFor()
    const overflow=await page.evaluate(()=>({width:document.documentElement.scrollWidth,viewport:innerWidth,offenders:[...document.querySelectorAll('main *,header *,footer *')].map(el=>({el,rect:el.getBoundingClientRect()})).filter(x=>x.rect.width>0&&x.rect.right>innerWidth+2).slice(0,8).map(x=>({tag:x.el.tagName,className:typeof x.el.className==='string'?x.el.className:'svg',right:Math.round(x.rect.right)}))}));assert.ok(overflow.width<=width+1,'Overflow '+route+' '+width+' '+JSON.stringify(overflow))
    assert.equal(await page.locator('main h1').count(),1)
-   if((width===375||width===1366)&&['','work/lupus-cortex/','about/'].includes(route))await page.screenshot({path:'../qa-evidence/'+(route.replaceAll('/','-')||'home')+'-'+width+'.png'})
+   if(['work/agrifusion-bd/','work/hallmate/','work/luxeparlour/'].includes(route)){
+    const expected={'work/agrifusion-bd/':'agrifusion-fields.webp','work/hallmate/':'hallmate-cover.webp','work/luxeparlour/':'luxe-cover.webp'}[route]
+    const cover=page.locator('.project-evidence-cover').first()
+    await cover.waitFor()
+    assert.ok((await cover.getAttribute('src')).endsWith(expected),'Correct original project cover '+route)
+    await cover.evaluate(img=>img.decode())
+    assert.ok(await cover.evaluate(img=>img.naturalWidth>300),'Cover decoded '+route)
+    const images=page.locator('[aria-labelledby="project-gallery"] img')
+    assert.ok(await images.count()>=2,'Original project gallery '+route)
+    if(width===1366)for(const img of await images.all()){await img.scrollIntoViewIfNeeded();await img.evaluate(el=>el.decode());assert.ok(await img.evaluate(el=>el.naturalWidth>300))}
+    await page.evaluate(()=>window.scrollTo(0,0))
+   }
+   if((width===375||width===1366)&&['','work/lupus-cortex/','work/agrifusion-bd/','work/hallmate/','work/luxeparlour/','work/','about/'].includes(route))await page.screenshot({path:'../qa-evidence/'+(route.replaceAll('/','-')||'home')+'-'+width+'.png'})
    report.push({route,width,passed:true})
   }
   await page.goto(base)

@@ -142,8 +142,17 @@
         "liveUrl": "",
         "repoUrl": "https://github.com/rakatashraf/HallMate",
         "status": "Developed",
-        "coverUrl": "",
-        "galleryUrls": []
+        "coverUrl": "/portfolio/assets/projects/hallmate-cover.webp",
+        "galleryUrls": [
+          "/portfolio/assets/projects/hallmate-resident.webp",
+          "/portfolio/assets/projects/hallmate-admin.webp"
+        ],
+        "coverAlt": "HallMate original resident and administration dashboards rendered in an isolated Android layout preview",
+        "coverCaption": "Original Android layouts · isolated preview",
+        "galleryCaptions": [
+          "Resident dashboard with meal scheduling, daily costs, billing, menus, announcements and complaints. Original XML layout rendered in Android without a live backend.",
+          "Administration dashboard with resident management, meal costs, menu editing, complaints and announcements. Isolated layout preview; no resident records or production data."
+        ]
       },
       {
         "slug": "luxeparlour",
@@ -180,8 +189,17 @@
         "liveUrl": "",
         "repoUrl": "https://github.com/shaikhmobashshira/LuxeParlour",
         "status": "Developed preview",
-        "coverUrl": "",
-        "galleryUrls": []
+        "coverUrl": "/portfolio/assets/projects/luxe-cover.webp",
+        "galleryUrls": [
+          "/portfolio/assets/projects/luxe-login.webp",
+          "/portfolio/assets/projects/luxe-register.webp"
+        ],
+        "coverAlt": "LuxeParlour native Android sign-in and customer registration screens captured in an emulator",
+        "coverCaption": "Native application · offline preview",
+        "galleryCaptions": [
+          "LuxeParlour's actual role-aware sign-in interface, built from the original Java Android application. Offline preview; no authentication attempted.",
+          "Original customer registration screen from the compiled application. Offline preview; no real customer data or account creation."
+        ]
       }
     ]
   },
