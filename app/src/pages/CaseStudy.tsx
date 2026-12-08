@@ -1,7 +1,6 @@
 import { Link, useParams } from 'react-router-dom'
 import Reveal from '../components/Reveal'
 import ProjectVisual from '../components/ProjectVisual'
-import { useState } from 'react'
 import { projects } from '../content'
 import { ProjectEvidence } from '../components/ProjectEvidence'
 import NotFound from './NotFound'
@@ -9,7 +8,6 @@ import './CaseStudy.css'
 import '../components/buttons.css'
 
 export default function CaseStudy() {
-  const [show3d,setShow3d]=useState(false)
   const { slug } = useParams<{ slug: string }>()
   const index = projects.findIndex((p) => p.slug === slug)
   const project = index >= 0 ? projects[index] : undefined
@@ -99,7 +97,6 @@ export default function CaseStudy() {
           </section>
         </Reveal>
 
-        {['lupus-cortex','agrifusion-bd','hallmate'].includes(project.id)&&<section className="technical-demo dark-surface"><h2>Optional 3D illustration</h2><p>Explore sourced models for conceptual context, not actual product measurements.</p><button className="btn btn-ghost" aria-expanded={show3d} onClick={()=>setShow3d(v=>!v)}>{show3d?'Close 3D illustration':'Load 3D illustration'}</button>{show3d&&<ProjectVisual key={project.id} project={project.id} interactive/>}</section>}
         {!!project.galleryUrls?.length && <section aria-labelledby="project-gallery"><h2 id="project-gallery">Project gallery</h2><div className="evidence-grid">{project.galleryUrls.map((url,i)=><figure className="evidence-card" key={url}><a href={url} target="_blank" rel="noreferrer"><img src={url} loading="lazy" alt={project.galleryCaptions?.[i]||project.name+' project image '+(i+1)}/></a>{project.galleryCaptions?.[i]&&<figcaption>{project.galleryCaptions[i]}</figcaption>}</figure>)}</div></section>}
         <ProjectEvidence project={project.id} />
         <Reveal>

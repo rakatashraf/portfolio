@@ -18,6 +18,7 @@ try{
    await page.locator('main h1').waitFor()
    const overflow=await page.evaluate(()=>({width:document.documentElement.scrollWidth,viewport:innerWidth,offenders:[...document.querySelectorAll('main *,header *,footer *')].map(el=>({el,rect:el.getBoundingClientRect()})).filter(x=>x.rect.width>0&&x.rect.right>innerWidth+2).slice(0,8).map(x=>({tag:x.el.tagName,className:typeof x.el.className==='string'?x.el.className:'svg',right:Math.round(x.rect.right)}))}));assert.ok(overflow.width<=width+1,'Overflow '+route+' '+width+' '+JSON.stringify(overflow))
    assert.equal(await page.locator('main h1').count(),1)
+   if(route.startsWith('work/')&&route!=='work/'){assert.equal(await page.getByRole('heading',{name:'Optional 3D illustration',exact:true}).count(),0);assert.equal(await page.locator('.technical-demo,.project-scene').count(),0)}
    if(['work/agrifusion-bd/','work/hallmate/','work/luxeparlour/'].includes(route)){
     const expected={'work/agrifusion-bd/':'agrifusion-fields.webp','work/hallmate/':'hallmate-cover.webp','work/luxeparlour/':'luxe-cover.webp'}[route]
     const cover=page.locator('.project-evidence-cover').first()
@@ -41,6 +42,13 @@ try{
   await page.getByRole('searchbox',{name:'Search projects'}).fill('Hallmate')
   assert.equal(await page.locator('.project-card').count(),1)
   await page.goto(base+'services/')
+  const capabilitySources=[]
+  for(const [index,key] of ['product','business','data','technology'].entries()){
+   await page.getByRole('tab').nth(index).click()
+   const img=page.locator('.capability-image');await img.scrollIntoViewIfNeeded();await img.evaluate(el=>el.decode());assert.ok(await img.evaluate(el=>el.naturalWidth>=600));const src=await img.getAttribute('src');assert.ok(src.endsWith('/capabilities/'+key+'.webp'));assert.ok(await img.getAttribute('alt'));capabilitySources.push(src);assert.equal(await page.locator('.services-panel .project-visual').count(),0)
+   if(width===1366)await page.locator('.vanta-feature').screenshot({path:'../qa-evidence/capability-'+key+'.png'})
+  }
+  assert.equal(new Set(capabilitySources).size,4)
   await page.getByRole('tab',{name:/Data Analytics & AI/}).click()
   assert.equal(await page.getByRole('tab',{name:/Data Analytics & AI/}).getAttribute('aria-selected'),'true')
   await page.getByRole('tab',{name:/Data Analytics & AI/}).press('ArrowRight')
@@ -125,22 +133,7 @@ try{
  assert.equal(await page.evaluate(()=>localStorage.length),0)
  report.push({mockGithubOwnerAuth:true,mockNonOwnerRejected:true,mockPublishReload:true,mockMediaUpload:true,mockCreateReorderDelete:true})
  await context.close()
- // Optional real sourced model and forced fallback.
- const p=await browser.newPage({viewport:{width:1366,height:900},reducedMotion:'no-preference'})
- await p.goto(base+'work/lupus-cortex/')
- await p.getByRole('button',{name:'Load 3D illustration'}).click()
- await p.locator('.project-scene canvas').waitFor({timeout:30000})
- await p.getByRole('button',{name:'Rotate model right'}).click()
- await p.getByRole('group',{name:'Illustration layers'}).getByRole('button').nth(1).click()
- await p.screenshot({path:'../qa-evidence/optional-3d.png',timeout:60000})
- await p.close()
- const fallback=await browser.newPage({reducedMotion:'reduce'})
- await fallback.addInitScript(()=>{const original=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(type,...args){if(type==='webgl'||type==='webgl2')return null;return original.call(this,type,...args)}})
- await fallback.goto(base+'work/lupus-cortex/')
- await fallback.getByRole('button',{name:'Load 3D illustration'}).click()
- await fallback.locator('.project-scene-fallback').waitFor()
- await fallback.close()
- report.push({optional3d:true,webglFallback:true})
+ report.push({optionalProjectIllustrationsRemoved:true,distinctCapabilityImages:true})
  // Record axe results; no unsupported certification or performance claim.
  const ax=await browser.newPage({viewport:{width:1366,height:900},reducedMotion:'reduce'})
  const axePath=new URL('../node_modules/axe-core/axe.min.js',import.meta.url).pathname

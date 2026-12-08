@@ -61,3 +61,11 @@ QA evidence, harmless documentation).
 - Existing project repository images remain evidence, not falsely described as application screenshots. Hallmate uses a text-only overview until an original screenshot is supplied.
 - Self-hosted Kenney GLBs retained; loaded only after optional case-study demo action. Existing ThreeUI source retained but not mounted in the editorial homepage. See app/public/assets/models/SOURCES.md and threeui/LICENSE.txt.
 - Existing CV is processed for public-contact privacy during the preview build; the original remains in repository history. See QA artifacts for a rendered public CV.
+
+## Capability imagery
+Four licensed Pexels stock photographs, distinct from authentic work/project evidence. Each is illustrative, not a depiction of the owner or actual client work. Downloaded locally and optimized to 1200 × 800 WebP. License: https://www.pexels.com/license/ .
+- assets/capabilities/product.webp — https://www.pexels.com/photo/person-writing-on-white-paper-3471423/ — A designer sketching a mobile interface prototype on paper.
+- assets/capabilities/business.webp — https://www.pexels.com/photo/business-partners-having-a-meeting-at-the-office-7433848/ — Business professionals reviewing documents together in a meeting.
+- assets/capabilities/data.webp — https://www.pexels.com/photo/crop-analyst-typing-on-laptop-while-working-with-graphs-4405367/ — Analyst working on a laptop displaying data charts.
+- assets/capabilities/technology.webp — https://www.pexels.com/photo/programming-code-on-laptop-screen-6424590/ — Laptop screen displaying software code in a technical workspace.
+Optional 3D illustration removed from all project case studies; original project covers and galleries remain unchanged. Home's existing optional cinematic tour and Sylva interaction remain intact.
