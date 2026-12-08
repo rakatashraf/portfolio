@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react'
 import Reveal from '../components/Reveal'
 import { useSearchParams } from 'react-router-dom'
 import { pillars, profile } from '../content'
+import { contactReady, sendInquiry, TurnstileChallenge } from '../contactTransport'
 import './Contact.css'
 import '../components/buttons.css'
 
@@ -25,6 +26,8 @@ export default function Contact() {
   const [errors, setErrors] = useState<FormErrors>({})
   const [status, setStatus] = useState('')
   const [copied, setCopied] = useState(false)
+  const [sending,setSending]=useState(false),[captcha,setCaptcha]=useState(''),[challenge,setChallenge]=useState(0)
+  const direct=contactReady()
 
   const copyEmail = async () => {
     try {
@@ -56,7 +59,14 @@ export default function Contact() {
       return
     }
 
-    const subject = `Portfolio inquiry: ${inquiryType} — ${name.trim()}`
+    if(sending)return
+    if(direct){
+      if(!captcha){setStatus('Complete the anti-spam check before sending.');return}
+      setSending(true);setStatus('Sending your message…')
+      try{await sendInquiry({name:name.trim(),email:email.trim(),organization:organization.trim(),inquiryType,message:message.trim(),captcha});setName('');setEmail('');setOrganization('');setMessage('');setStatus('Your message was accepted for email delivery. Thank you.')}catch(e){setStatus((e instanceof Error?e.message:'Delivery could not be confirmed.')+' You can use the direct email link above instead.')}finally{setSending(false);setCaptcha('');setChallenge(v=>v+1)}
+      return
+    }
+    const subject = `[Portfolio inquiry] ${inquiryType} — ${name.trim()}`
     const bodyLines = [
       `Name: ${name.trim()}`,
       `Email: ${email.trim()}`,
@@ -139,7 +149,7 @@ export default function Contact() {
           <div className="wrap contact-form-wrap">
             <h2 id="contact-form-heading">Write a message</h2>
             <p>
-              Fill in the form and open an email draft. <strong>Nothing is sent until you press send in your email app.</strong>
+              {direct?'Send a message directly. Your name, email and message will be delivered to my email inbox.':'Fill in the form and open an email draft. Nothing is sent until you press send in your email app.'}
             </p>
             <form className="contact-form" onSubmit={onSubmit} noValidate>
               <div className="form-field">
@@ -223,9 +233,10 @@ export default function Contact() {
                   </p>
                 )}
               </div>
+              {direct&&<TurnstileChallenge key={challenge} onToken={setCaptcha}/>}
               <p>
-                <button type="submit" className="btn">
-                  Open email draft <span className="btn-arrow" aria-hidden="true">→</span>
+                <button type="submit" className="btn" disabled={sending}>
+                  {sending?'Sending…':direct?'Send message':'Open email draft'} <span className="btn-arrow" aria-hidden="true">→</span>
                 </button>
               </p>
               {status && (

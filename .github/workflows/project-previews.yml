@@ -82,7 +82,9 @@ jobs:
           EOF
           git clone --no-checkout https://github.com/shaikhmobashshira/LuxeParlour.git /tmp/luxe
           git -C /tmp/luxe checkout 08523cbd1aca644b364ee66c80b4b9dd37b24097
-          sdkmanager 'platforms;android-35' 'build-tools;34.0.0'
+          SDKMANAGER="$(find "$ANDROID_HOME/cmdline-tools" -type f -name sdkmanager | sort -V | tail -1)"
+          test -x "$SDKMANAGER"
+          "$SDKMANAGER" 'platforms;android-35' 'build-tools;34.0.0'
       - name: Build HallMate original layout preview
         continue-on-error: true
         run: gradle -p /tmp/hall-preview --no-daemon assembleDebug

@@ -24,7 +24,7 @@ try{
   await page.goto(base)
   await page.getByRole('button',{name:'Explore with me',exact:false}).click()
   assert.ok(await page.locator('#guide-links').isVisible())
-  assert.equal(await page.locator('.editorial-hero canvas').count(),0)
+  assert.equal(await page.locator('.editorial-hero canvas.constellation-field').count(),1)
   await page.goto(base+'work/')
   await page.getByRole('searchbox',{name:'Search projects'}).fill('Hallmate')
   assert.equal(await page.locator('.project-card').count(),1)
