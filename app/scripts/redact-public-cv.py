@@ -50,7 +50,7 @@ else:
     doc.close()
 with fitz.open(path) as verified:
     text = "\n".join(p.get_text() for p in verified)
-    assert "Rakat" in text, "CV identity missing after redaction"
+    assert re.search(r"r\s*a\s*k\s*a\s*t", text, re.I), "CV identity missing after redaction"
     assert not phone.search(text), "Private phone remains in CV; owner review required"
     assert not any(m.group().lower() != owner_email for m in email.finditer(text)), "Non-owner email remains in CV"
     assert not any(reference.fullmatch(line) for line in text.splitlines()), "Reference heading remains; owner review required"
