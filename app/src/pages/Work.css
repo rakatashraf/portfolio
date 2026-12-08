@@ -95,3 +95,5 @@
     grid-template-columns: 1fr;
   }
 }
+
+.project-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.project-card{min-width:0;max-width:100%}.project-card>*{min-width:0;max-width:100%}@media(max-width:960px){.project-grid{grid-template-columns:minmax(0,1fr)}}@media(max-width:480px){.project-card{padding:16px}.project-card .project-visual--hallmate{height:auto}.project-card .project-visual-phone{transform:none;width:100%}.project-card .project-visual--hallmate .project-visual-caption{position:static}}

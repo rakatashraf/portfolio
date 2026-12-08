@@ -4,17 +4,18 @@ await copyFile('../portfolio-data.json','dist/portfolio-data.json')
 await cp('../assets/uploads','dist/assets/uploads',{recursive:true})
 const base = 'https://rakatashraf.github.io/portfolio/'
 const root = await readFile('dist/index.html', 'utf8')
+const data=JSON.parse(await readFile('../portfolio-data.json','utf8'))
+const collection=(name)=>data.find(x=>x.section===name)?.items??[]
 const routes = [
   ['about','About & Experience','Professional experience, education, research and skills.'],
   ['work','Selected Work','Explore Lupus Cortex, AgriFusion BD and Hallmate.'],
-  ['work/lupus-cortex','Lupus Cortex','AI-powered urban intelligence and smart-city wellbeing platform.'],
-  ['work/agrifusion-bd','AgriFusion BD','Agricultural intelligence platform for Bangladesh.'],
-  ['work/hallmate','Hallmate','Integrated hall management system for Android.'],
+  ...collection('projects').map(p=>['work/'+p.slug,p.name,p.tagline]),
+  ...collection('articles').map(a=>['insights/'+a.slug,a.title,a.summary]),
   ['services','Services & Capabilities','Product, business, data and technology collaboration areas.'],
   ['insights','Insights','Research interests and professional perspectives.'],
   ['contact','Contact','Discuss a project, role or research collaboration.'],
 ]
-const escape = (s) => s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const escape = (s) => String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 for (const [route,label,desc] of [...routes,['studio','Portfolio Studio','Private administration sign-in.']]) {
   const title = escape(label + ' — Rakat Bin Ashraf')
   const url = base + route + '/'

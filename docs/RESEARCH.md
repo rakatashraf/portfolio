@@ -137,8 +137,8 @@ Certifications (`cj: certifications`):
 - Email: **rakatbinashraf@gmail.com** (`cj: profile.email`) — primary contact, with honest email fallback.
 - LinkedIn: https://www.linkedin.com/in/rakatashraf1 · GitHub: https://github.com/rakatashraf (`cj: profile`).
 - **Supabase was NEVER created — no live backend, no form submission.** Contact must be an email fallback (e.g. mailto + copy-address); never show a fake "message sent" success.
-- Phone `+880 18560-66755` is in `cj: profile.phone` and on the Bible CV. Recommendation: do NOT display it on the public site (email + LinkedIn only); Rakat to decide (F14).
-- CV download: one-page Bible-format CV (md5 `7ee7adcf`) — the downloadable résumé. References (Kazi Hasib, Md. Momenul Haque, Samran Rahman Lushan) live in `cj: references` but are **CV references, NOT site content** — never publish referees' emails/phones on the site (F13).
+- Private referee and phone information is excluded from the public portfolio.
+- Private referee and phone information is excluded from the public portfolio.
 
 ---
 
@@ -158,8 +158,8 @@ Certifications (`cj: certifications`):
 | F10 | Hult progression dates missing | `cj: experiences.exp-hult` | Timeline needs dates; only the 2026–27 term is dated. | Show term + progression undated, or get step dates from Rakat. |
 | F11 | Inception: no dates at all | `cj: experiences.exp-inception` | Timeline entry undated; "Partnership Development" skill must not imply a partnership exists. | Show dateless (or get dates); describe the concrete artifact (talent plan, Nov 2026) only. |
 | F12 | Game copy in content.json | `cj: dialogues`, `cj: announcements`, `cj: site.character` | "Welcome to MY WORLD", "this room", character turnaround description — all retired-game copy. | **Drop entirely.** Do not carry any of it into the new site. |
-| F13 | Referee contact details | `cj: references` (Kazi / Momenul / Samran) | Personal emails + phone numbers; CV-only. | **Never publish on the site.** Names/roles may appear on the downloadable CV only. |
-| F14 | Phone on public site? | `cj: profile.phone` +880 18560-66755 | Publicly listing a personal phone is a privacy call, not a content fact. | Recommend email + LinkedIn only; Rakat decides. |
+| F13 | Referee contact details | Private information excluded from public pages and CV. | Never publish. |
+| F14 | Personal phone | Private contact details excluded. | Use professional email and LinkedIn. |
 | F15 | "30 indicators" vs live "11 indices" | `cj: projects.proj-lupus.methodology` vs LIVE `lupuscortexdata.tech` | 30 indicators (dataset/model scope, 2015–2025) vs 11 live indices (9 domain + HWI) — different scopes, easily misread as a contradiction. | Reconcile with Rakat: describe 30 indicators as the modelling dataset and 11 indices as the live platform's served set; never present both bare. |
 | F16 | AgriFusion "RF next-NDVI on holdout" | `cj: projects.proj-agrifusion.methodology` | Correct but thin — no metric may be added (rule 3). | Describe method + scope + the live site's own no-guarantee disclaimer; no performance numbers. |
 | F17 | Insights/testimonials empty | `cj: publications`, `cj: testimonials` = `[]` | No verified public writing or recommendations supplied. | Build the system; omit empty listings (§1.§10). |

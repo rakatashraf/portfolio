@@ -172,3 +172,5 @@
     margin-left: 0;
   }
 }
+
+.case-facts{grid-template-columns:repeat(2,minmax(0,1fr))}.case-facts div,.case-nav-link{min-width:0}.status-wip{color:#795318;background:#F8EBD5}.technical-demo p{color:var(--text-2)}@media(max-width:640px){.case-facts{grid-template-columns:minmax(0,1fr)}.technical-demo{padding:16px}}

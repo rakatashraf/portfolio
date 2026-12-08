@@ -10,7 +10,7 @@ export default function Services() {
       <section className="section page-head" aria-labelledby="services-heading">
         <div className="wrap">
           <p className="eyebrow">Services &amp; Capabilities</p>
-          <h1 id="services-heading">Four pillars of capability</h1>
+          <h1 id="services-heading">Four professional capabilities</h1>
           <p className="lede">
             Explore the problems I can help address, the approaches I use and potential collaboration deliverables — across product, business, data and technology.
           </p>

@@ -96,3 +96,5 @@
     grid-template-columns: 1fr;
   }
 }
+
+.field-error{color:var(--danger)}.contact-cards{grid-template-columns:repeat(3,minmax(0,1fr))}.contact-cards li{min-width:0}.form-field input,.form-field select,.form-field textarea{min-width:0;max-width:100%}@media(max-width:860px){.contact-cards{grid-template-columns:minmax(0,1fr)}}

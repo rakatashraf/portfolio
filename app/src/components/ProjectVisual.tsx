@@ -93,35 +93,14 @@ function AgriFusionVisual() {
   )
 }
 
-function HallmateVisual() {
-  return (
-    <div
-      className="project-visual-phone"
-      role="img"
-      aria-label="Generic phone-frame mockup of a hall-management interface — an interface concept, not a screenshot of a finished product."
-    >
-      <div className="project-visual-phone-notch" aria-hidden="true" />
-      <p className="project-visual-phone-title">Hallmate</p>
-      <p className="project-visual-phone-sub">Hall management</p>
-      <ul className="project-visual-phone-list">
-        {['Rooms', 'Residents', 'Meals', 'Notices'].map((item) => (
-          <li key={item} className="project-visual-phone-row">
-            <span>{item}</span>
-            <span className="project-visual-phone-bar" aria-hidden="true" />
-          </li>
-        ))}
-      </ul>
-      <div className="project-visual-phone-cta" aria-hidden="true" />
-    </div>
-  )
-}
+function HallmateVisual(){return <div className="project-text-cover"><p className="eyebrow">Android application</p><strong>Hallmate</strong><p>Java · Integrated hall management</p><p className="muted">Application screenshot not available in the verified public record.</p></div>}
 
 function RepositoryCover({src,alt,fallback}:{src:string;alt:string;fallback:ReactNode}) { const [failed,setFailed]=useState(false);return failed?<>{fallback}<small>Conceptual fallback illustration</small></>:<img loading="lazy" className="project-evidence-cover" src={src} alt={alt} onError={()=>setFailed(true)}/> }
 
 export default function ProjectVisual({ project, interactive = false }: ProjectVisualProps) {
   const meta = projects.find((p) => p.id === project)
   const known = project === 'lupus-cortex' || project === 'agrifusion-bd' || project === 'hallmate' ? project : null
-  const label = interactive && known ? 'Illustrative concept — not research data' : meta?.coverUrl ? 'Project image' : project === 'hallmate' ? 'Interface concept' : project === 'lupus-cortex' ? 'Project repository image' : project === 'agrifusion-bd' ? 'Historical project report' : 'Project overview'
+  const label = interactive && known ? 'Illustrative concept — not research data' : meta?.coverUrl ? 'Project evidence / image' : project === 'hallmate' ? 'Project overview' : project === 'lupus-cortex' ? 'Project repository image' : project === 'agrifusion-bd' ? 'Historical project report' : 'Project overview'
 
   return (
     <figure className={`project-visual project-visual--${project}`}>

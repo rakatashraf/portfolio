@@ -1,7 +1,7 @@
 import { Link, useParams } from 'react-router-dom'
 import Reveal from '../components/Reveal'
 import ProjectVisual from '../components/ProjectVisual'
-import LivingWorld from '../components/LivingWorld'
+import { useState } from 'react'
 import { projects } from '../content'
 import { ProjectEvidence } from '../components/ProjectEvidence'
 import NotFound from './NotFound'
@@ -9,6 +9,7 @@ import './CaseStudy.css'
 import '../components/buttons.css'
 
 export default function CaseStudy() {
+  const [show3d,setShow3d]=useState(false)
   const { slug } = useParams<{ slug: string }>()
   const index = projects.findIndex((p) => p.slug === slug)
   const project = index >= 0 ? projects[index] : undefined
@@ -37,7 +38,7 @@ export default function CaseStudy() {
           {inProgress && <span className="status-chip status-wip">Work in progress</span>}
         </p>
 
-        <ProjectVisual key={project.id} project={project.id} interactive />
+        <ProjectVisual key={project.id} project={project.id} />
         <nav className="case-jump" aria-label="In this case study">
           {[['overview','Overview'],['problem','Problem & role'],['method','Approach'],['features','Features'],['results','Results'],['links','Demo & source']].map(([id,label]) => <a key={id} href={'#cs-' + id + '-heading'}>{label}</a>)}
         </nav>
@@ -69,6 +70,10 @@ export default function CaseStudy() {
           <section aria-labelledby="cs-method-heading">
             <h2 id="cs-method-heading">Methodology</h2>
             <p>{project.methodology}</p>
+            {project.objectives&&<><h3>Objectives</h3><p>{project.objectives}</p></>}
+            {project.discovery&&<><h3>Research & discovery</h3><p>{project.discovery}</p></>}
+            {project.architecture&&<><h3>Architecture & technical approach</h3><p>{project.architecture}</p>{project.architecture.includes('→')&&<ol className="architecture-flow" aria-label="Conceptual data flow">{project.architecture.split('→').map((step,i)=><li key={i}>{step.trim()}</li>)}</ol>}</>}
+            {project.process&&<><h3>Development process</h3><p>{project.process}</p></>}
           </section>
         </Reveal>
 
@@ -94,13 +99,13 @@ export default function CaseStudy() {
           </section>
         </Reveal>
 
-        {project.id==='agrifusion-bd' && <LivingWorld />}
+        {['lupus-cortex','agrifusion-bd','hallmate'].includes(project.id)&&<section className="technical-demo dark-surface"><h2>Optional 3D illustration</h2><p>Explore sourced models for conceptual context, not actual product measurements.</p><button className="btn btn-ghost" aria-expanded={show3d} onClick={()=>setShow3d(v=>!v)}>{show3d?'Close 3D illustration':'Load 3D illustration'}</button>{show3d&&<ProjectVisual key={project.id} project={project.id} interactive/>}</section>}
         {!!project.galleryUrls?.length && <section aria-labelledby="project-gallery"><h2 id="project-gallery">Project gallery</h2><div className="evidence-grid">{project.galleryUrls.map((url,i)=><figure className="evidence-card" key={url}><a href={url} target="_blank" rel="noreferrer"><img src={url} loading="lazy" alt={project.name+' project image '+(i+1)}/></a></figure>)}</div></section>}
         <ProjectEvidence project={project.id} />
         <Reveal>
           <section aria-labelledby="cs-results-heading">
             <h2 id="cs-results-heading">Results</h2>
-            <p>{project.results}</p>
+            <p>{project.results}</p>{project.limitations&&<><h3>Challenges & limitations</h3><p>{project.limitations}</p></>}
           </section>
         </Reveal>
 

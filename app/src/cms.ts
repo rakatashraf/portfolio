@@ -1,4 +1,4 @@
-import { profile, projects, experiences, pillars, skillGroups, researchInterests, researchItems, coursework, achievements, certifications, education, professionalGoals } from './content'
+import { profile, projects, experiences, pillars, skillGroups, researchInterests, researchItems, coursework, achievements, certifications, education, professionalGoals, seo } from './content'
 import { publishedInsights, credentialDocuments } from './editorial'
 export type Value=string|string[]|boolean|null
 export type Row=Record<string,Value>
@@ -6,8 +6,8 @@ export type Field={key:string; label:string; type:'text'|'long'|'list'|'url'|'ur
 const F=(key:string,label:string,type:Field['type']='text',required=false,media=false):Field=>({key,label,type,required,media})
 export const schemas={
  profile:{label:'Profile & personal brand',single:true,fields:[F('name','Full name','text',true),F('role','Professional role','text',true),F('location','Location'),F('availability','Availability'),F('email','Public email','email',true),F('linkedin','LinkedIn','url'),F('github','GitHub','url'),F('facebook','Facebook','url'),F('photoUrl','Profile photo','url',false,true),F('cvUrl','Résumé PDF','url',false,true),F('headline','Headline','long',true),F('intro','Introduction','long',true),F('bio','Biography','long'),F('philosophy','Working philosophy','long'),F('vision','Vision','long'),F('mission','Mission','long')]},
- projects:{label:'Projects & case studies',fields:[F('slug','Page URL / slug','slug',true),F('name','Project name','text',true),F('tagline','Short description','long',true),F('overview','Overview','long'),F('problem','Problem','long'),F('audience','Audience'),F('role','Your contribution'),F('methodology','Methodology','long'),F('features','Features','list'),F('technologies','Technologies','list'),F('results','Results','long'),F('liveUrl','Live demo','url'),F('repoUrl','Repository','url'),F('status','Project status'),F('coverUrl','Cover photo','url',false,true),F('galleryUrls','Gallery image URLs','urls',false,true)]},
- experiences:{label:'Experience & leadership',fields:[F('id','Record ID','slug',true),F('organization','Organization','text',true),F('title','Role','text',true),F('dates','Dates'),F('current','Current role','bool'),F('summary','Summary','long'),F('responsibilities','Responsibilities','list'),F('achievements','Achievements','list'),F('skills','Skills','list'),F('photoUrl','Experience photo or logo','url',false,true)]},
+ projects:{label:'Projects & case studies',fields:[F('slug','Page URL / slug','slug',true),F('name','Project name','text',true),F('tagline','Short description','long',true),F('overview','Overview','long'),F('problem','Problem','long'),F('audience','Audience'),F('role','Your contribution'),F('methodology','Methodology','long'),F('objectives','Objectives','long'),F('discovery','Research and discovery','long'),F('architecture','Architecture','long'),F('process','Development process','long'),F('limitations','Challenges and limitations','long'),F('features','Features','list'),F('technologies','Technologies','list'),F('results','Results','long'),F('liveUrl','Live demo','url'),F('repoUrl','Repository','url'),F('status','Project status'),F('coverUrl','Cover photo','url',false,true),F('galleryUrls','Gallery image URLs','urls',false,true)]},
+ experiences:{label:'Experience & leadership',fields:[F('id','Record ID','slug',true),F('organization','Organization','text',true),F('title','Role','text',true),F('dates','Dates'),F('category','Experience category'),F('current','Current role','bool'),F('summary','Summary','long'),F('responsibilities','Responsibilities','list'),F('achievements','Achievements','list'),F('skills','Skills','list'),F('photoUrl','Experience photo or logo','url',false,true)]},
  pillars:{label:'Professional capabilities',fixed:true,fields:[F('id','Pillar ID','fixed',true),F('index','Display index','fixed',true),F('title','Title','text',true),F('short','Short description','long',true),F('description','Approach','long'),F('capabilities','Capabilities','list'),F('evidence','Supporting experience','long')]},
  skills:{label:'Skills & tools',fields:[F('category','Skill group','text',true),F('items','Skills (one per line)','list')]},
  research:{label:'Research records',fields:[F('kind','Status / type'),F('title','Research title','text',true),F('detail','Description','long')]},
@@ -17,6 +17,7 @@ export const schemas={
  achievements:{label:'Achievements & awards',fields:[F('date','Date'),F('org','Organization','text',true),F('title','Award / recognition','text',true),F('detail','Description','long'),F('documentUrl','Evidence photo or PDF','url',false,true)]},
  certificates:{label:'Certifications',fields:[F('title','Certificate title','text',true),F('issuer','Issuer','text',true),F('platform','Platform'),F('date','Date'),F('verifyUrl','Verification URL','url'),F('documentUrl','Certificate photo or PDF','url',false,true)]},
  goals:{label:'Professional goals',fields:[F('title','Goal','text',true),F('detail','Description','long')]},
+ seo:{label:'SEO Settings',single:true,fields:[F('title','Homepage SEO title'),F('description','Homepage meta description','long'),F('imageUrl','Social preview image','url',false,true)]},
  articles:{label:'Articles & insights',fields:[F('slug','Article slug','slug',true),F('title','Title','text',true),F('summary','Summary','long',true),F('date','Publication date','date',true),F('paragraphs','Article body (one paragraph per line)','list',true),F('source','Original source URL','url'),F('coverUrl','Article image','url',false,true)]}
 } satisfies Record<string,{label:string;single?:boolean;fixed?:boolean;fields:Field[]}>
 export type Section=keyof typeof schemas
@@ -25,6 +26,7 @@ export const schema=(section:Section)=>schemas[section] as {label:string;single?
 export const articleCovers:Record<string,string>={}
 const raw=(section:Section):unknown[]=>{
  switch(section){
+  case 'seo':return [seo]
   case 'profile':return [profile]
   case 'projects':return projects
   case 'experiences':return experiences
@@ -79,6 +81,7 @@ export function validateCollection(section:Section,input:unknown):Collection {
 export function apply(c:Collection){
  const items=c.items
  switch(c.section){
+  case 'seo':Object.assign(seo,items[0]);break
   case 'profile':Object.assign(profile,items[0]);break
   case 'education':Object.assign(education,items[0]);break
   case 'projects':projects.splice(0,projects.length,...items.map(x=>({...x,id:x.slug,liveUrl:x.liveUrl||null,repoUrl:x.repoUrl||null})) as unknown as typeof projects);break
@@ -94,5 +97,7 @@ export function apply(c:Collection){
   case 'articles':publishedInsights.splice(0,publishedInsights.length,...items.map(r=>({slug:String(r.slug),title:String(r.title),summary:String(r.summary),date:String(r.date),paragraphs:r.paragraphs as string[],source:String(r.source||'')})).sort((a,b)=>b.date.localeCompare(a.date)));for(const key of Object.keys(articleCovers))delete articleCovers[key];for(const x of items)if(x.coverUrl)articleCovers[String(x.slug)]=String(x.coverUrl);break
  }
 }
-export async function loadCollections(){try{const response=await fetch('/portfolio/portfolio-data.json',{cache:'no-cache'});if(!response.ok)return;const rows=await response.json();if(!Array.isArray(rows))return;for(const row of rows)try{apply(validateCollection(row.section,row.items))}catch{/* invalid section cannot break public site */}}catch{/* bundled fallback */}}
+export async function loadCollections(){try{const response=await fetch('/portfolio/portfolio-data.json',{cache:'no-cache',signal:AbortSignal.timeout(3000)});if(!response.ok)return;const rows=await response.json();if(!Array.isArray(rows))return;for(const row of rows)try{apply(validateCollection(row.section,row.items))}catch{/* invalid section cannot break public site */}}catch{/* bundled fallback */}}
 export function rowTitle(row:Row,i:number){return String(row.name||row.title||row.category||row.text||row.degree||'Record '+(i+1))}
+
+export function snapshot():Collection[]{return sections.map(section=>validateCollection(section,currentRows(section)))}

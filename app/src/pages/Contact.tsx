@@ -33,7 +33,7 @@ export default function Contact() {
       setStatus('Email address copied to your clipboard.')
     } catch {
       setCopied(false)
-      setStatus('Copy did not work in this browser — the address is rakatbinashraf@gmail.com.')
+      setStatus('Copy did not work in this browser — the address is '+profile.email+'.')
     }
   }
 

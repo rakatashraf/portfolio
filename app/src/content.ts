@@ -23,7 +23,7 @@
 
 export const profile = {
   name: 'Rakat Bin Ashraf',
-  role: 'Product · Data · AI',
+  role: 'Technology | Product | Business Development | AI & Data',
   location: 'Rajshahi, Bangladesh',
   availability: 'Open to professional opportunities and collaboration',
   email: 'rakatbinashraf@gmail.com',
@@ -32,10 +32,10 @@ export const profile = {
   facebook: 'https://www.facebook.com/rakat.ashraf.3',
   cvUrl: '/portfolio/assets/Rakat_Bin_Ashraf.pdf',
   photoUrl: '/portfolio/assets/rakat-photo.png',
-  headline: 'Building at the intersection of technology, intelligence and human impact.',
+  headline: 'Connecting technology, product thinking and business execution to build practical solutions.',
   intro:
-    "I'm Rakat Bin Ashraf. I bring together product thinking, business strategy, data and emerging technologies to turn complex challenges into meaningful solutions.",
-  bio: 'Final-semester Computer Science and Engineering student at Bangladesh Army University of Engineering & Technology (BAUET), interested in combining technology, business, management and innovation. Experience spans business development and e-commerce operations, startup leadership, student-organisation leadership, product design, and applied AI research projects in urban and agricultural intelligence. Thesis in progress: Intrusion Detection System in Smart Home.',
+    "Computer Science and Engineering student at BAUET with hands-on experience in business development, product design, startup operations, organizational leadership and applied AI projects.",
+  bio: 'Computer Science and Engineering student at Bangladesh Army University of Engineering & Technology (BAUET), interested in combining technology, business, management and innovation. Experience spans business development and e-commerce operations, startup leadership, student-organisation leadership, product design, and applied AI research projects in urban and agricultural intelligence. Thesis in progress: Intrusion Detection System in Smart Home.',
   philosophy: 'Understand deeply. Think strategically. Build purposefully. Improve continuously.',
   vision:
     'A future where technology, responsible intelligence and strategic innovation create meaningful opportunities and improve people’s lives.',
@@ -83,7 +83,7 @@ export const pillars: {
   {
     id: 'business',
     index: '02',
-    title: 'Business & Leadership',
+    title: 'Business Development & Leadership',
     short: 'Operations, partnerships and teams that deliver.',
     description:
       'Startup operations, business development and student-organisation leadership — including running an organisation as Managing Director and leading a national competition committee to back-to-back runner-up finishes.',
@@ -102,7 +102,7 @@ export const pillars: {
   {
     id: 'data',
     index: '03',
-    title: 'Data & AI',
+    title: 'Data Analytics & AI',
     short: 'Evidence-first analysis and applied machine learning.',
     description:
       'Data analysis and predictive modelling on real NASA Earth observation data — with an evidence-first discipline: model-backed results only, and no performance figure claimed without verification.',
@@ -160,6 +160,11 @@ export const projects: {
   status: string
   coverUrl?: string
   galleryUrls?: string[]
+  objectives?: string
+  discovery?: string
+  architecture?: string
+  process?: string
+  limitations?: string
 }[] = [
   {
     id: 'lupus-cortex',
@@ -187,6 +192,12 @@ export const projects: {
     liveUrl: 'https://lupuscortexdata.tech',
     repoUrl: 'https://github.com/rakatashraf/lupus-cortex-project',
     status: 'Live',
+    coverUrl: '/portfolio/assets/projects/lupus-urban-model.png',
+    objectives: 'Make Earth observation information useful for urban planning and research.',
+    discovery: 'Uses NASA Earth observation indicators to investigate urban environmental conditions.',
+    architecture: 'Earth observation data → cleaning and feature engineering → predictive modelling and evaluation → research reporting, RAG interaction and 3D City Builder.',
+    process: 'Data preparation, model development, evaluation and integration into the platform.',
+    limitations: 'No independently verified model accuracy or planning impact is claimed.',
   },
   {
     id: 'agrifusion-bd',
@@ -214,6 +225,12 @@ export const projects: {
     liveUrl: 'https://rakatashraf.github.io/AgriFusionBD/',
     repoUrl: 'https://github.com/rakatashraf/AgriFusionBD',
     status: 'Live demo',
+    coverUrl: '/portfolio/assets/projects/agrifusion-coverage.png',
+    objectives: 'Combine vegetation and soil-moisture observations to support agricultural decisions in Bangladesh.',
+    discovery: 'Uses historical HLS and SMAP observations for Rajshahi, with NDVI and soil moisture as inputs.',
+    architecture: 'NASA HLS / SMAP → data preparation → vegetation and soil-moisture features → Random Forest next-NDVI prediction → farmer-focused interface.',
+    process: 'Historical satellite data integration, feature preparation, predictive modelling and holdout evaluation.',
+    limitations: 'The demonstration does not guarantee agricultural yield, profit or soil-health improvement; no performance metric is claimed.',
   },
   {
     id: 'hallmate',
@@ -231,6 +248,9 @@ export const projects: {
     liveUrl: null,
     repoUrl: 'https://github.com/rakatashraf/HallMate',
     status: 'In development',
+    objectives: 'Bring hall residents and administrators into one Android management system.',
+    architecture: 'Android application developed in Java; further architecture details are not documented in the verified public record.',
+    limitations: 'In development; no public live demo or verified deployment outcomes.',
   },
 ]
 
@@ -245,9 +265,11 @@ export const experiences: {
   achievements: string[]
   skills: string[]
   photoUrl?: string
+  category?: string
 }[] = [
   {
     id: 'exp-futuregen',
+    category: 'Employment',
     organization: 'Futuregen Bangladesh',
     title: 'Assistant Director of Graphics',
     dates: 'Dec 2021 – Dec 2022',
@@ -258,6 +280,7 @@ export const experiences: {
   },
   {
     id: 'exp-dhulikona',
+    category: 'Organizational leadership',
     organization: 'Dhulikona Bangladesh',
     title: 'Managing Director',
     dates: 'Mar 2024 – Jan 2025',
@@ -268,6 +291,7 @@ export const experiences: {
   },
   {
     id: 'exp-nuralis',
+    category: 'Internship',
     organization: 'Nuralis AI',
     title: 'Product Designer Intern',
     dates: 'Nov 2024 – Jan 2025',
@@ -278,6 +302,7 @@ export const experiences: {
   },
   {
     id: 'exp-manydial',
+    category: 'Internship',
     organization: 'ManyDial',
     title: 'Business Development Manager Intern',
     dates: 'Mar 2026 – Jul 2026',
@@ -287,11 +312,12 @@ export const experiences: {
       'Worked in Odoo CRM on sales and customer workflows',
       'Business development and client outreach for e-commerce merchants',
     ],
-    achievements: ['Closed sales on his own during the internship'],
+    achievements: ['Closed sales independently during the internship'],
     skills: ['Business Development', 'Odoo CRM', 'API Integration', 'Sales'],
   },
   {
     id: 'exp-brainbee',
+    category: 'Advisory',
     organization: 'Bangladesh Brain Bee',
     title: 'Advisor',
     dates: 'May 2026 – Present',
@@ -303,6 +329,7 @@ export const experiences: {
   },
   {
     id: 'exp-hult',
+    category: 'Organizational leadership',
     organization: 'Hult Prize at BAUET',
     title: 'Chief of Operations, BAUET Organizing Committee',
     dates: '2026–27 term',
@@ -319,6 +346,7 @@ export const experiences: {
   },
   {
     id: 'exp-inception',
+    category: 'Organizational leadership',
     organization: 'Inception Games Ltd.',
     title: 'BAUET Campus Ambassador',
     dates: '2026',
@@ -332,7 +360,7 @@ export const experiences: {
 export const skillGroups: { category: string; items: string[] }[] = [
   {
     category: 'Programming & Development',
-    items: ['Python', 'C++', 'Golang', 'JavaScript', 'HTML', 'CSS', 'Backend Development', 'API Integration', 'Git & GitHub', 'FastAPI', 'REST API'],
+    items: ['Python', 'C++', 'Java', 'Golang', 'JavaScript', 'HTML', 'CSS', 'Backend Development', 'API Integration', 'Git & GitHub', 'FastAPI', 'REST API'],
   },
   {
     category: 'Data & AI',
@@ -390,9 +418,9 @@ export const achievements: { date:string; org:string; title:string; detail:strin
 ]
 
 export const certifications: { title:string; issuer:string; platform:string; date:string; verifyUrl:string|null; documentUrl?:string }[] = [
-  { title: 'Introduction to Software Product Management', issuer: 'University of Alberta', platform: 'Coursera', date: '26 Feb 2025', verifyUrl: 'https://coursera.org/verify/G6KFWOFPCBV8' },
-  { title: 'Mastering Data Analysis in Excel', issuer: 'Duke University', platform: 'Coursera', date: '23 Mar 2025', verifyUrl: 'https://coursera.org/verify/WV5WM1X11AGZ' },
-  { title: 'Agile with Atlassian Jira', issuer: 'Atlassian', platform: 'Coursera', date: '3 Apr 2025', verifyUrl: 'https://coursera.org/verify/RVZ60649PHZY' },
+  { title: 'Introduction to Software Product Management', issuer: 'University of Alberta', platform: 'Coursera · Non-credit certificate', date: '26 Feb 2025', verifyUrl: 'https://coursera.org/verify/G6KFWOFPCBV8' },
+  { title: 'Mastering Data Analysis in Excel', issuer: 'Duke University', platform: 'Coursera · Non-credit certificate', date: '23 Mar 2025', verifyUrl: 'https://coursera.org/verify/WV5WM1X11AGZ' },
+  { title: 'Agile with Atlassian Jira', issuer: 'Atlassian', platform: 'Coursera · Non-credit certificate', date: '3 Apr 2025', verifyUrl: 'https://coursera.org/verify/RVZ60649PHZY' },
   { title: 'Gemini Certified Student', issuer: 'Google', platform: 'Google', date: '', verifyUrl: null },
   { title: 'Gemini Certified Educator', issuer: 'Google', platform: 'Google', date: '', verifyUrl: null },
   { title: 'Gemini Certified Faculty', issuer: 'Google', platform: 'Google', date: '', verifyUrl: null },
@@ -402,14 +430,16 @@ export const education = {
   degree: 'Bachelor of Science in Computer Science and Engineering',
   institution: 'Bangladesh Army University of Engineering & Technology (BAUET)',
   dates: 'Jun 2023 – Jun 2027',
-  note: 'Final semester. Thesis in progress: Intrusion Detection System in Smart Home.',
+  note: 'Thesis in progress: Intrusion Detection System in Smart Home.',
 }
 
 export const navLinks = [
   { to: '/', label: 'Home' },
   { to: '/about', label: 'About' },
   { to: '/work', label: 'Work' },
-  { to: '/services', label: 'Services' },
+  { to: '/services', label: 'Capabilities' },
   { to: '/insights', label: 'Insights' },
   { to: '/contact', label: 'Contact' },
 ]
+
+export const seo = { title: '', description: '', imageUrl: '' }

@@ -72,3 +72,5 @@
 .vanta-action{position:relative;isolation:isolate;overflow:hidden;border-radius:3px;transition:transform .25s ease,background .25s ease}
 .vanta-action:after{content:'';position:absolute;inset:-20% -55%;background:linear-gradient(110deg,transparent 40%,#fff4 49%,transparent 58%);transform:translateX(-60%);transition:transform .6s ease;pointer-events:none;z-index:-1}
 .vanta-action:hover:after{transform:translateX(60%)}.vanta-action:hover{transform:translateY(-2px)}
+
+.btn{border-radius:6px;background:var(--accent);color:var(--accent-ink);font-weight:700}.btn:hover{background:var(--accent-deep);color:var(--accent-ink)}.btn-ghost{background:transparent;border:1px solid var(--accent);color:var(--accent)}.btn-ghost:hover{background:var(--accent-soft);color:var(--accent)}.dark-surface .btn-ghost:hover{background:#303D34;color:#F1F4EF}.dark-surface .btn:hover{background:#A8D5AE;color:#101613}
