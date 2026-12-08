@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import Reveal from '../components/Reveal'
 import ProjectVisual from '../components/ProjectVisual'
@@ -5,6 +6,7 @@ import { projects } from '../content'
 import './Work.css'
 
 export default function Work() {
+  const [query,setQuery]=useState('');const [filter,setFilter]=useState('All');const statuses=['All',...new Set(projects.map(p=>p.status))];const shown=projects.filter(p=>(filter==='All'||p.status===filter)&&[p.name,p.tagline,...p.technologies].join(' ').toLowerCase().includes(query.toLowerCase()))
   return (
     <section className="section page-head" aria-labelledby="work-heading">
       <div className="wrap">
@@ -13,9 +15,10 @@ export default function Work() {
         <p className="lede">
           Explore selected projects, their problems, methods and outcomes in detailed case studies.
         </p>
+        <div className="work-filters"><label>Search projects<input type="search" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Project or technology"/></label><label>Status<select value={filter} onChange={e=>setFilter(e.target.value)}>{statuses.map(s=><option key={s}>{s}</option>)}</select></label><p role="status">{shown.length} projects</p></div>
         <Reveal>
           <ul className="project-grid">
-            {projects.map((project) => (
+            {shown.map((project) => (
               <li key={project.id} className="project-card">
                 <ProjectVisual project={project.id} />
                 <p className="project-status">

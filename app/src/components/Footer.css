@@ -71,3 +71,5 @@
     gap: var(--space-6);
   }
 }
+
+.site-footer{background:var(--paper);color:var(--text);border-top:1px solid var(--line)}.site-footer a{color:var(--accent)}

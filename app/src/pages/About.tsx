@@ -2,7 +2,6 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import Reveal from '../components/Reveal'
 import SectionHead from '../components/SectionHead'
-import RecognitionPaper from '../components/RecognitionPaper'
 import {
   achievements,
   certifications,
@@ -118,7 +117,7 @@ export default function About() {
             <SectionHead
               eyebrow="Experience"
               title="Professional experience"
-              lede="Seven roles, earliest first — from graphics and startup leadership to product design, business development and student-organisation leadership."
+              lede="Roles across employment, internships, organizational leadership and advisory work."
             />
             <h3 id="about-experience-heading" className="sr-only">
               Experience timeline
@@ -129,7 +128,7 @@ export default function About() {
                 return (
                   <li key={role.id}>
                     <p className="timeline-dates">
-                      {role.dates}
+                      {role.dates} · {role.category||'Experience'}
                       {role.current ? ' · Current' : ''}
                     </p>
                     <h3>{role.title}</h3>
@@ -186,7 +185,7 @@ export default function About() {
             <SectionHead
               eyebrow="Skills & Tools"
               title="Skills explorer"
-              lede="Four categories. Select a category, then select a skill to see where it sits. No proficiency percentages are claimed — the work is the evidence."
+              lede="Select a skill to explore related projects and professional experience."
             />
             <h3 id="about-skills-heading" className="sr-only">
               Skills explorer
@@ -307,7 +306,7 @@ export default function About() {
             <h3 id="about-achievements-heading" className="sr-only">
               Achievements and certifications
             </h3>
-            <RecognitionPaper />
+            
             <h3 className="about-subhead">Achievements</h3>
             <ol className="achievements-list">
               {achievements.map((achievement) => (
