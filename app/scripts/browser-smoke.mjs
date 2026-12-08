@@ -16,7 +16,7 @@ try{
   for(const route of routes){
    assert.equal((await page.goto(base+route,{waitUntil:'domcontentloaded'})).status(),200,route)
    await page.locator('main h1').waitFor()
-   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Overflow '+route+' '+width)
+   const overflow=await page.evaluate(()=>({width:document.documentElement.scrollWidth,viewport:innerWidth,offenders:[...document.querySelectorAll('main *,header *,footer *')].map(el=>({el,rect:el.getBoundingClientRect()})).filter(x=>x.rect.width>0&&x.rect.right>innerWidth+2).slice(0,8).map(x=>({tag:x.el.tagName,className:typeof x.el.className==='string'?x.el.className:'svg',right:Math.round(x.rect.right)}))}));assert.ok(overflow.width<=width+1,'Overflow '+route+' '+width+' '+JSON.stringify(overflow))
    assert.equal(await page.locator('main h1').count(),1)
    if((width===375||width===1366)&&['','work/lupus-cortex/','about/'].includes(route))await page.screenshot({path:'../qa-evidence/'+(route.replaceAll('/','-')||'home')+'-'+width+'.png'})
    report.push({route,width,passed:true})
