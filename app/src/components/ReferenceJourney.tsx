@@ -42,7 +42,7 @@ function Scene({progress,reduced}:{progress:number;reduced:boolean}){
  })
  return <>
  <color attach="background" args={['#070b0e']}/><fog attach="fog" args={['#070b0e',13,37]}/>
- <ambientLight intensity={.7}/><directionalLight position={[-4,7,6]} intensity={2.7} color="#dcebe0"/><pointLight position={[3,3,-5]} color="#b6df8a" intensity={30} distance={15}/>
+ <ambientLight intensity={.7}/><directionalLight position={[-4,7,6]} intensity={2.7} color="#D9E2E9"/><pointLight position={[3,3,-5]} color="#B6D0D9" intensity={19} distance={15}/>
  <Suspense fallback={null}>
  {Array.from({length:7},(_,i)=><group key={i} position={[0,-.7,-i*2.35]}><SourcedModel name={i%2?'tower':'office'} size={3.5} position={[-3.6,0,0]}/><SourcedModel name={i%2?'office':'tower'} size={3.7} position={[3.6,0,0]}/></group>)}
  <SourcedModel name="desk" size={2.5} position={[0,-.7,-1.5]}/>

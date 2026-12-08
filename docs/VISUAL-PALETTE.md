@@ -1,0 +1,3 @@
+# Professional visual refinement
+
+Light editorial canvas #F8F9FA; white surfaces; slate ink #192633; muted secondary text #53616D; neutral borders #D8DEE4; restrained blue-teal accent #2C5968; cinematic surfaces #15212D with pale #B6D0D9 highlights. Prior green-forward styling is replaced in shared components and optional cinematic UI; real project screenshots and original botanical assets retain their original colors. Keep the CTA rim subtle, avoid ornamental gradients, limit dark areas to immersive hero/contact and optional technical experiences. Maintain existing recruiter-friendly hierarchy, content, fonts, and static CMS. Verify WCAG contrast through automated route scans and visual review.
