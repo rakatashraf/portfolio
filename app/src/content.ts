@@ -159,7 +159,10 @@ export const projects: {
   repoUrl: string | null
   status: string
   coverUrl?: string
+  coverAlt?: string
+  coverCaption?: string
   galleryUrls?: string[]
+  galleryCaptions?: string[]
   objectives?: string
   discovery?: string
   architecture?: string

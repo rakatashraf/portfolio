@@ -95,8 +95,19 @@
         "liveUrl": "https://rakatashraf.github.io/AgriFusionBD/",
         "repoUrl": "https://github.com/rakatashraf/AgriFusionBD",
         "status": "Live demo",
-        "coverUrl": "/portfolio/assets/projects/agrifusion-coverage.png",
-        "galleryUrls": []
+        "coverUrl": "/portfolio/assets/projects/agrifusion-fields.webp",
+        "galleryUrls": [
+          "/portfolio/assets/projects/agrifusion-home.webp",
+          "/portfolio/assets/projects/agrifusion-research.webp",
+          "/portfolio/assets/projects/agrifusion-coverage.png"
+        ],
+        "coverAlt": "AgriFusion BD field management workspace with satellite map and sample field records",
+        "coverCaption": "Rendered application · demo data",
+        "galleryCaptions": [
+          "Original AgriFusion BD homepage, built from the repository.",
+          "Rendered research workspace in demo mode; example observations are not verified live results.",
+          "Original project report: historical observation coverage."
+        ]
       },
       {
         "slug": "hallmate",
