@@ -104,7 +104,7 @@ jobs:
           cd /tmp/luxe/android
           if [ ! -f app/google-services.json ]; then cp app/google-services.example.json app/google-services.json; fi
           chmod +x gradlew
-          ./gradlew --no-daemon assembleDebug -PAPI_BASE_URL=http://10.0.2.2:8080
+          ./gradlew --no-daemon assembleDebug
       - name: Enable emulator acceleration
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
