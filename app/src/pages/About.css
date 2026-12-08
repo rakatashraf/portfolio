@@ -327,3 +327,5 @@
     grid-template-columns: 1fr;
   }
 }
+
+.timeline-toggle,.skills-category-btn,.skill-chip{min-height:44px}.role-detail{background:var(--surface)}.education-card{background:var(--surface)}

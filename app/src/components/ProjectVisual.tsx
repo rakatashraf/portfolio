@@ -121,7 +121,7 @@ function RepositoryCover({src,alt,fallback}:{src:string;alt:string;fallback:Reac
 export default function ProjectVisual({ project, interactive = false }: ProjectVisualProps) {
   const meta = projects.find((p) => p.id === project)
   const known = project === 'lupus-cortex' || project === 'agrifusion-bd' || project === 'hallmate' ? project : null
-  const label = interactive && known ? 'Illustrative concept — not research data' : meta?.coverUrl ? 'Project image' : project === 'hallmate' ? 'Interface concept' : project === 'lupus-cortex' ? 'Project repository image' : project === 'agrifusion-bd' ? 'Historical project report' : 'Project overview'
+  const label = interactive && known ? 'Illustrative concept — not research data' : meta?.coverUrl ? 'Project evidence / image' : project === 'hallmate' ? 'Interface concept' : project === 'lupus-cortex' ? 'Project repository image' : project === 'agrifusion-bd' ? 'Historical project report' : 'Project overview'
 
   return (
     <figure className={`project-visual project-visual--${project}`}>
