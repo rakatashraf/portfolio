@@ -706,7 +706,7 @@
     .ghost{ font-size:calc(184 * var(--u)); letter-spacing:calc(14 * var(--u)); bottom:calc(660 * var(--u)); left:calc(-10 * var(--u)); }
   }
 </style>
-<style>html,body{width:100%!important;height:100%!important;min-height:0!important;margin:0!important;overflow:hidden!important}body{position:relative!important;background:#4a4d44!important}.hero{height:100%!important;min-height:0!important}#scene{pointer-events:auto!important}</style></head>
+<style>html,body{width:100%!important;height:100%!important;min-height:0!important;margin:0!important;overflow:hidden!important;overscroll-behavior:none!important;scrollbar-width:none!important;background:#14241F!important}html::-webkit-scrollbar,body::-webkit-scrollbar,*::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}body{position:fixed!important;inset:0!important}.hero{height:100%!important;min-height:0!important;overflow:hidden!important;background:radial-gradient(ellipse at 72% 68%,#236458,#14241F 78%)!important}.hero::after{background:radial-gradient(ellipse at 65% 100%,#B9E6D633,transparent 70%)!important}#scene{pointer-events:none!important}</style></head>
 <body>
 
 <main class="hero" id="hero"><canvas id="scene" role="img" aria-label="Living woodland: conceptual nature and geospatial research visual"></canvas><div class="stage" id="stage" aria-hidden="true"></div></main>
@@ -1989,6 +1989,16 @@ window.__seek   = v => { clock = v; drawn = null; };
 
   /* pointer in NDC, read by the moss shaders through a plane raycast */
   var ndc = { x: 10, y: 10 };
+  // The parent owns page scrolling. Receive normalized cursor movement only.
+  window.addEventListener('message', function (event) {
+    if (event.source !== window.parent || REDUCED || !event.data) return;
+    var d = event.data;
+    if (d.type === 'portfolio-living-leave') { pointer.x = pointer.y = 0; ndc.x = 10; return; }
+    if (d.type !== 'portfolio-living-pointer' || !Number.isFinite(d.x) || !Number.isFinite(d.y)) return;
+    pointer.x = Math.max(-1, Math.min(1, d.x * 2 - 1));
+    pointer.y = Math.max(-1, Math.min(1, d.y * 2 - 1));
+    ndc.x = pointer.x; ndc.y = -pointer.y;
+  });
 
   if (!window.THREE) { ready(); return; }
 

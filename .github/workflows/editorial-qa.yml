@@ -3,7 +3,7 @@ on:
   pull_request:
     branches: [main]
   push:
-    branches: [main, redesign/editorial-intelligence, redesign/scroll-physics-glass, redesign/strict-nine-color-palette, fix/remove-motion-toggle, redesign/sitewide-color-harmony]
+    branches: [main, redesign/editorial-intelligence, redesign/scroll-physics-glass, redesign/strict-nine-color-palette, fix/remove-motion-toggle, redesign/sitewide-color-harmony, fix/seamless-living-world]
   workflow_dispatch:
 permissions:
   contents: read
