@@ -1,0 +1,48 @@
+name: Editorial portfolio QA
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main, redesign/editorial-intelligence]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: editorial-qa-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - name: Install pinned dependencies
+        working-directory: app
+        run: npm ci
+      - name: Lint and build from source
+        working-directory: app
+        run: |
+          npm run lint -- src scripts
+          npm run build
+          test -s dist/assets/editorial-intelligence.css
+          cmp dist/assets/editorial-intelligence.css ../assets/editorial-intelligence.css
+      - name: Browser regression against rebuilt site
+        working-directory: app
+        run: |
+          npm install --no-save --package-lock=false playwright axe-core lighthouse
+          npx playwright install --with-deps chromium
+          node ../docs/qa-server.mjs 8905 "$PWD/dist" > /tmp/portfolio-qa.log 2>&1 &
+          for i in {1..30}; do curl -fsS http://127.0.0.1:8905/portfolio/ >/dev/null && break; sleep 1; done
+          node scripts/browser-smoke.mjs
+          node scripts/contact-smoke.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: editorial-qa
+          path: qa-evidence/
+          if-no-files-found: ignore

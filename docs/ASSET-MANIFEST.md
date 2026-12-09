@@ -69,3 +69,6 @@ Four licensed Pexels stock photographs, distinct from authentic work/project evi
 - assets/capabilities/data.webp — https://www.pexels.com/photo/crop-analyst-typing-on-laptop-while-working-with-graphs-4405367/ — Analyst working on a laptop displaying data charts.
 - assets/capabilities/technology.webp — https://www.pexels.com/photo/programming-code-on-laptop-screen-6424590/ — Laptop screen displaying software code in a technical workspace.
 Optional 3D illustration removed from all project case studies; original project covers and galleries remain unchanged. Home's existing optional cinematic tour and Sylva interaction remain intact.
+
+## Editorial Intelligence update
+The original four Pexels capability photos, verified project screenshots, portrait, and sourced Kenney and ThreeUI assets remain unchanged. The new shared stylesheet is `app/public/assets/editorial-intelligence.css` (deployed at `assets/editorial-intelligence.css`). No new remote images or tracking requests. See `docs/EDITORIAL-INTELLIGENCE.md` for links, usage, design tokens and remaining QA.
