@@ -18,6 +18,24 @@ try{
    await page.locator('main h1').waitFor()
    const overflow=await page.evaluate(()=>({width:document.documentElement.scrollWidth,viewport:innerWidth,offenders:[...document.querySelectorAll('main *,header *,footer *')].map(el=>({el,rect:el.getBoundingClientRect()})).filter(x=>x.rect.width>0&&x.rect.right>innerWidth+2).slice(0,8).map(x=>({tag:x.el.tagName,className:typeof x.el.className==='string'?x.el.className:'svg',right:Math.round(x.rect.right)}))}));assert.ok(overflow.width<=width+1,'Overflow '+route+' '+width+' '+JSON.stringify(overflow))
    assert.equal(await page.locator('main h1').count(),1)
+
+  if(width===1366){
+   const colorAudit=await page.evaluate(()=>{
+    const rgb=(hex)=>'rgb('+[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)).join(', ')+')';
+    const palette=new Set(['#FAF9F6','#FFFFFF','#F0F1ED','#182722','#14241F','#236458','#B9E6D6','#53635D','#D7DCD6'].map(rgb));
+    const dark=new Set(['#182722','#14241F','#236458','#53635D'].map(rgb));
+    const light=new Set(['#FFFFFF','#FAF9F6','#F0F1ED','#B9E6D6','#D7DCD6'].map(rgb));
+    const selected=[...document.querySelectorAll('main h1,main h2,main h3,main p,main label,main dt,main dd,main figcaption,.site-footer a,.site-footer p')].filter(el=>el.getClientRects().length&&el.textContent.trim());
+    const fails=[];
+    for(const el of selected){
+     const color=getComputedStyle(el).color;
+     if(!palette.has(color)){fails.push({text:el.textContent.trim().slice(0,70),color,reason:'unapproved foreground'});continue}
+     let bg;for(let node=el;node;node=node.parentElement){const st=getComputedStyle(node);if(st.backgroundImage!=='none')break;if(palette.has(st.backgroundColor)){bg=st.backgroundColor;break}}
+     if(bg&&((light.has(bg)&&!dark.has(color))||(dark.has(bg)&&!light.has(color))))fails.push({text:el.textContent.trim().slice(0,70),color,bg,reason:'wrong foreground tone'})
+    }
+    return fails;
+   });assert.deepEqual(colorAudit,[],'Sitewide surface contrast '+route+' '+JSON.stringify(colorAudit));
+  }
    if(route.startsWith('work/')&&route!=='work/'){assert.equal(await page.getByRole('heading',{name:'Optional 3D illustration',exact:true}).count(),0);assert.equal(await page.locator('.technical-demo,.project-scene').count(),0)}
    if(['work/agrifusion-bd/','work/hallmate/','work/luxeparlour/'].includes(route)){
     const expected={'work/agrifusion-bd/':'agrifusion-fields.webp','work/hallmate/':'hallmate-cover.webp','work/luxeparlour/':'luxe-cover.webp'}[route]
