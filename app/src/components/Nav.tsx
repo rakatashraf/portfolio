@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Link, NavLink, useLocation } from 'react-router-dom'
+import { NavLink, useLocation } from 'react-router-dom'
 import { navLinks, profile } from '../content'
 import './Nav.css'
 
@@ -22,14 +22,6 @@ export default function Nav() {
   return (
     <header className={`site-nav${scrolled ? ' is-scrolled' : ''}`}>
       <div className="wrap-wide nav-inner">
-        <Link to="/" className="brand">
-          <span className="brand-mark" aria-hidden="true">
-            R
-          </span>
-          <span className="brand-name">{profile.name}</span>
-          <span className="brand-tag">{profile.role}</span>
-        </Link>
-
         <nav aria-label="Primary">
           <button
             className="nav-toggle"

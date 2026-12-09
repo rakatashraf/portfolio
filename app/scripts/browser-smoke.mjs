@@ -36,6 +36,9 @@ try{
   }
   await page.goto(base)
   await page.locator('#featured-title').waitFor()
+  assert.equal(await page.locator('.site-nav .brand, .site-nav .brand-name, .site-nav .brand-mark').count(),0,'Navigation contains no personal brand link')
+  const paletteCheck=await page.evaluate(()=>{const approved=new Set(['rgb(250, 249, 246)','rgb(255, 255, 255)','rgb(240, 241, 237)','rgb(24, 39, 34)','rgb(20, 36, 31)','rgb(35, 100, 88)','rgb(185, 230, 214)','rgb(83, 99, 93)','rgb(215, 220, 214)']);return [...document.querySelectorAll('[data-home-tone]')].every(el=>approved.has(getComputedStyle(el).backgroundColor))&&[...document.querySelectorAll('[data-home-tone=white] h2,[data-home-tone=white] h3,[data-home-tone=white] p')].every(el=>['rgb(24, 39, 34)','rgb(35, 100, 88)','rgb(83, 99, 93)'].includes(getComputedStyle(el).color))});assert.ok(paletteCheck,'Approved section colors and dark text on white')
+  if(width<=980){const menu=page.getByRole('button',{name:'Open menu'});await menu.click();assert.ok(await page.locator('#primary-menu').isVisible());await page.getByRole('button',{name:'Close menu'}).click()}
   assert.ok(await page.evaluate(()=>Boolean(document.getElementById('featured-projects').compareDocumentPosition(document.getElementById('snapshot-title')) & Node.DOCUMENT_POSITION_FOLLOWING)),'Work precedes overview in DOM')
   assert.equal(await page.evaluate(()=>getComputedStyle(document.documentElement).getPropertyValue('--bg').trim().toLowerCase()),'#faf9f6','Editorial palette applied')
   await page.getByRole('button',{name:'Explore with me',exact:false}).click()
