@@ -25,7 +25,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 #main .featured-project:nth-child(even) .featured-media{order:0}#main .featured-media .project-visual{border-radius:12px;margin:0;box-shadow:none}#main .featured-media .project-evidence-cover{background:var(--surface-2);object-fit:contain;max-height:400px}
 #main .featured-copy h3{font-size:clamp(1.6rem,3vw,2.45rem);margin-bottom:8px}#main .featured-copy>p:not(.mono-label){margin-bottom:12px}#main .feature-facts{margin:12px 0;gap:6px}#main .feature-facts dt{font-weight:600}#main .feature-facts dd{line-height:1.5}#main .feature-facts div{grid-template-columns:100px minmax(0,1fr)}#main .tech-list li,#main .chip-list li{border-radius:6px;background:var(--surface-2);color:var(--text-2);font-size:.8rem}
 #main .snapshot-grid article{padding:18px;border:1px solid var(--line);background:var(--surface);border-radius:12px}#main .snapshot-grid h3{font-size:1.15rem}#main .guide-inline{padding:12px 0;background:var(--bg)}#main .guide-avatar{width:40px;height:40px}#main .guide-inner{gap:12px}
-#main .services-tablist{gap:8px}#main .services-tab{border-radius:10px;min-width:0;overflow-wrap:anywhere}#main .services-tab.is-selected{border-color:var(--accent);background:var(--accent-soft);color:var(--text)}#main .services-panel{border-radius:16px;background:var(--surface);border-color:var(--line)}#main .capability-visual{margin:0;border-radius:12px;overflow:hidden;background:var(--surface-2)}#main .capability-image{filter:saturate(.78);object-fit:cover;width:100%;aspect-ratio:3/2}#main .capability-image-caption{color:var(--muted);background:var(--surface-2);padding:9px 12px}#main .immersive-controls p{max-width:48ch;font-size:.92rem}#main .reference-journey{background:#14241f}#main .living-world{min-height:clamp(440px,60vw,620px)}
+#main .services-tablist{gap:8px}#main .services-tab{border-radius:10px;min-width:0;overflow-wrap:anywhere}#main .services-tab.is-selected{border-color:var(--accent);background:var(--accent-soft);color:var(--text)}#main .services-panel{border-radius:16px;background:var(--surface);border-color:var(--line)}#main .capability-visual{margin:0;border-radius:12px;overflow:hidden;background:var(--surface-2)}#main .capability-image{filter:saturate(.78);object-fit:cover;width:100%;aspect-ratio:3/2}#main .capability-image-caption{color:var(--muted);background:var(--surface-2);padding:9px 12px}#main .living-world{min-height:clamp(440px,60vw,620px)}
 #main .editorial-timeline>li{padding-block:20px}#main .editorial-skill-grid article{padding:18px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
 #main .project-grid{gap:20px}#main .project-card,#main .contact-cards>*,#main .education-card{border-radius:14px;border-color:var(--line);background:var(--surface);box-shadow:none}#main .project-card:hover{border-color:var(--accent-line);box-shadow:0 10px 26px #1827220a}
 #main .project-card h2 a,#main .project-link{color:var(--accent)}#main .status-chip{border:1px solid var(--accent-line);background:var(--accent-soft);color:var(--accent-deep);font-weight:600;border-radius:6px}
@@ -51,14 +51,10 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 @media(prefers-reduced-motion:reduce){#main *,#main *:before,#main *:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}#main .glass-ai:hover,#main .glass-ai:active{transform:none}}
 
 /* Kage chapter stage: real scroll progression{height:240vh}
-#main .reference-journey[data-reduced=true]{height:auto}
-#main .journey-copy h2{color:#faf9f6;font-size:clamp(2.3rem,6vw,5rem);line-height:1.02;letter-spacing:-.055em;max-width:18ch}
-#main .reference-journey .journey-copy .btn-ghost{color:#faf9f6;border-color:#b9e6d6}
-#main .reference-journey .journey-chapters button[aria-pressed=true]{background:#b9e6d6;color:#14241f;border-color:#b9e6d6}
 
 
-@media(max-width:760px){#main .reference-journey[data-reduced=true]{height:auto}#main .reference-journey .journey-content{padding-top:90px}}
-@media(max-height:600px){#main .reference-journey .journey-sticky{position:relative;height:auto;min-height:540px}}
+
+
 
 /* Cinematic chapter surfaces: white is reserved for reading breaks. */
 #main [data-home-tone]{position:relative;isolation:isolate;--field-rgb:185,230,214;--field-alpha:.48;--field-line:.28;background:var(--chapter-bg)!important}
@@ -80,7 +76,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 #main [data-home-tone="deep"] .featured-copy p,#main [data-home-tone="deep"] .feature-facts dd{color:var(--text-2)}
 #main [data-home-tone="deep"] .featured-copy .mono-label{color:var(--accent)}
 #main :is([data-home-tone="deep"],[data-home-tone="pine"],[data-home-tone="teal"]) .tech-list li{background:var(--surface-2);border-color:var(--line);color:var(--text-2)}
-#main [data-home-tone="teal"] .services-panel,#main :is([data-home-tone="teal"],[data-home-tone="pine"]) .immersive-controls,#main [data-home-tone="deep"] .snapshot-grid article{background:rgba(24,39,34,.94);border-color:var(--line)}
+#main [data-home-tone="teal"] .services-panel,#main [data-home-tone="deep"] .snapshot-grid article{background:rgba(24,39,34,.94);border-color:var(--line)}
 #main [data-home-tone="teal"] .services-panel :is(h3,h4,p,li){color:var(--text-2)}
 #main [data-home-tone="teal"] .services-tablist button{color:var(--text-2);border-color:var(--line);background:rgba(24,39,34,.55)}
 #main [data-home-tone="teal"] .services-tablist button[aria-selected=true]{background:#b9e6d6;color:#14241f;border-color:#faf9f6}
@@ -101,8 +97,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 
 
 #main [data-home-tone="teal"],#main [data-home-tone="pine"]{overflow:visible}
-#main [data-home-tone="teal"]>.wrap,#main [data-home-tone="pine"]>.wrap{padding-bottom:8px}
-#main [data-home-tone="teal"] .journey-sticky,#main [data-home-tone="pine"] .living-world{z-index:2}
+#main [data-home-tone="teal"]>.wrap,#main [data-home-tone="pine"]>.wrap{padding-bottom:8px}#main [data-home-tone="pine"] .living-world{z-index:2}
 #main .guide-inline{background:#ffffff}
 #main [data-scroll-layer]{opacity:var(--scene-alpha,1);transform:translate3d(0,var(--scene-y,0px),0) scale(var(--scene-scale,1));filter:blur(var(--scene-blur,0px));transform-origin:center}
 #main [data-scroll-layer]:focus-within{opacity:1!important;transform:none!important;filter:none!important}
