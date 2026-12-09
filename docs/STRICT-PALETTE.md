@@ -5,4 +5,4 @@ User-provided palette: #FAF9F6, #FFFFFF, #F0F1ED, #182722, #14241F, #236458, #B9
 - Glass gradients, reflections, rims, shadows and particle effects use the nine approved colors with opacity. No separate blue palette.
 - Navbar name, initials and link removed from markup, not hidden with CSS. Home remains a navigation link. Mobile has centered Menu control and centered popover.
 - Existing photographs, portraits, project screenshots, external media and third-party 3D artwork remain authentic and are not recolored. Palette is applied to authored UI. Generated CSS chunks and the build pipeline enforce the same palette.
-- Existing scroll physics, nine adaptive fields, motion pause, reduced-motion support, CMS and data remain unchanged.
+- Existing scroll physics, nine adaptive fields, automatic off-screen and reduced-motion support, CMS and data remain unchanged.
