@@ -59,9 +59,13 @@ export const pillars: {
   description: string
   capabilities: string[]
   evidence: string
+  imageUrl?: string
+  imageAlt?: string
 }[] = [
   {
     id: 'product',
+    imageUrl: "/portfolio/assets/capabilities/product.webp",
+    imageAlt: "A designer sketching a mobile interface prototype on paper",
     index: '01',
     title: 'Product & Strategy',
     short: 'Product thinking, from problem to shipped product.',
@@ -82,6 +86,8 @@ export const pillars: {
   },
   {
     id: 'business',
+    imageUrl: "/portfolio/assets/capabilities/business.webp",
+    imageAlt: "Business professionals reviewing documents together in a meeting",
     index: '02',
     title: 'Business Development & Leadership',
     short: 'Operations, partnerships and teams that deliver.',
@@ -101,6 +107,8 @@ export const pillars: {
   },
   {
     id: 'data',
+    imageUrl: "/portfolio/assets/capabilities/data.webp",
+    imageAlt: "Analyst working on a laptop displaying data charts",
     index: '03',
     title: 'Data Analytics & AI',
     short: 'Evidence-first analysis and applied machine learning.',
@@ -120,6 +128,8 @@ export const pillars: {
   },
   {
     id: 'technology',
+    imageUrl: "/portfolio/assets/capabilities/technology.webp",
+    imageAlt: "Laptop screen displaying software code in a technical workspace",
     index: '04',
     title: 'Technology & Innovation',
     short: 'Prototypes and systems that make ideas testable.',

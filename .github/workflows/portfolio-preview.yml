@@ -1,17 +1,17 @@
 name: Build and test portfolio improvement
 on:
   push:
-    branches: [redesign/portfolio-projects-and-inbox]
+    branches: [redesign/portfolio-projects-and-inbox, redesign/capability-imagery]
   workflow_dispatch:
 permissions:
   contents: write
   actions: read
 concurrency:
-  group: portfolio-improvement-preview
+  group: portfolio-improvement-preview-${{ github.ref }}
   cancel-in-progress: true
 jobs:
   build:
-    if: github.ref == 'refs/heads/redesign/portfolio-projects-and-inbox'
+    if: github.ref == 'refs/heads/redesign/portfolio-projects-and-inbox' || github.ref == 'refs/heads/redesign/capability-imagery'
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
@@ -37,6 +37,11 @@ jobs:
             /tmp/native-images/bin/pip install --quiet pillow
             /tmp/native-images/bin/python app/scripts/import-project-previews.py --native /tmp/native-reviewed
           fi
+      - name: Import licensed capability photos
+        run: |
+          python3 -m venv /tmp/capability-photos
+          /tmp/capability-photos/bin/pip install --quiet pillow
+          /tmp/capability-photos/bin/python app/scripts/import-capability-photos.py
       - run: npm ci
         working-directory: app
       - run: node scripts/seed-content.mjs
@@ -52,7 +57,7 @@ jobs:
         working-directory: app
       - name: Check static output
         run: |
-          for f in index.html 404.html work/lupus-cortex/index.html work/luxeparlour/index.html assets/Rakat_Bin_Ashraf.pdf assets/rakat-photo.png fonts/Manrope-400.woff2 assets/projects/lupus-urban-model.png assets/projects/agrifusion-coverage.png assets/projects/agrifusion-fields.webp assets/projects/hallmate-cover.webp assets/projects/luxe-cover.webp assets/projects/hallmate-resident.webp assets/projects/hallmate-admin.webp assets/projects/luxe-login.webp assets/projects/luxe-register.webp studio/index.html portfolio-data.json assets/character/guide.png assets/models/tower.glb threeui/sylva-scene.html threeui/three.min.js threeui/LICENSE.txt; do
+          for f in index.html 404.html work/lupus-cortex/index.html work/luxeparlour/index.html assets/Rakat_Bin_Ashraf.pdf assets/rakat-photo.png fonts/Manrope-400.woff2 assets/projects/lupus-urban-model.png assets/projects/agrifusion-coverage.png assets/projects/agrifusion-fields.webp assets/projects/hallmate-cover.webp assets/projects/luxe-cover.webp assets/projects/hallmate-resident.webp assets/projects/hallmate-admin.webp assets/projects/luxe-login.webp assets/projects/luxe-register.webp assets/capabilities/product.webp assets/capabilities/business.webp assets/capabilities/data.webp assets/capabilities/technology.webp studio/index.html portfolio-data.json assets/character/guide.png assets/models/tower.glb threeui/sylva-scene.html threeui/three.min.js threeui/LICENSE.txt; do
             test -s "app/dist/$f" || { echo "Missing $f"; exit 1; }
           done
       - name: Browser regression
@@ -81,9 +86,9 @@ jobs:
       - name: Sync verified build to improvement branch
         run: |
           cp -a app/dist/. .
-          git add index.html 404.html assets fonts favicon.svg robots.txt sitemap.xml about work services insights contact studio threeui portfolio-data.json app/public/assets/Rakat_Bin_Ashraf.pdf app/public/assets/projects
+          git add index.html 404.html assets fonts favicon.svg robots.txt sitemap.xml about work services insights contact studio threeui portfolio-data.json app/public/assets/Rakat_Bin_Ashraf.pdf app/public/assets/projects app/public/assets/capabilities
           if git diff --cached --quiet; then exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Build and validate professional portfolio"
-          git push origin HEAD:redesign/portfolio-projects-and-inbox
+          git push origin "HEAD:$GITHUB_REF_NAME"

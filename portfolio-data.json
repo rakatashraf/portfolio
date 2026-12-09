@@ -383,7 +383,9 @@
           "MVP planning",
           "Product experience evaluation"
         ],
-        "evidence": "Product Designer Intern, Nuralis AI · Introduction to Software Product Management (Univ. of Alberta, Coursera)"
+        "evidence": "Product Designer Intern, Nuralis AI · Introduction to Software Product Management (Univ. of Alberta, Coursera)",
+        "imageUrl": "/portfolio/assets/capabilities/product.webp",
+        "imageAlt": "A designer sketching a mobile interface prototype on paper"
       },
       {
         "id": "business",
@@ -401,7 +403,9 @@
           "Growth initiatives",
           "Project coordination"
         ],
-        "evidence": "Managing Director, Dhulikona Bangladesh · Chief of Operations, Hult Prize at BAUET · Advisor, Bangladesh Brain Bee"
+        "evidence": "Managing Director, Dhulikona Bangladesh · Chief of Operations, Hult Prize at BAUET · Advisor, Bangladesh Brain Bee",
+        "imageUrl": "/portfolio/assets/capabilities/business.webp",
+        "imageAlt": "Business professionals reviewing documents together in a meeting"
       },
       {
         "id": "data",
@@ -419,7 +423,9 @@
           "Software prototyping",
           "Technology feasibility evaluation"
         ],
-        "evidence": "Lupus Cortex (NASA EO, 30 indicators, 2015–2025) · AgriFusion BD (HLS + SMAP, Rajshahi 100 km², 2020–2026)"
+        "evidence": "Lupus Cortex (NASA EO, 30 indicators, 2015–2025) · AgriFusion BD (HLS + SMAP, Rajshahi 100 km², 2020–2026)",
+        "imageUrl": "/portfolio/assets/capabilities/data.webp",
+        "imageAlt": "Analyst working on a laptop displaying data charts"
       },
       {
         "id": "technology",
@@ -437,7 +443,9 @@
           "Technical research",
           "Agile delivery (Jira)"
         ],
-        "evidence": "Agile with Atlassian Jira (Coursera) · Gemini Certified Student, Educator & Faculty · NASA Space Apps Challenge 2024, 2nd runner-up Khulna"
+        "evidence": "Agile with Atlassian Jira (Coursera) · Gemini Certified Student, Educator & Faculty · NASA Space Apps Challenge 2024, 2nd runner-up Khulna",
+        "imageUrl": "/portfolio/assets/capabilities/technology.webp",
+        "imageAlt": "Laptop screen displaying software code in a technical workspace"
       }
     ]
   },
