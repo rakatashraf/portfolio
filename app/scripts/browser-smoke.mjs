@@ -44,7 +44,7 @@ try{
   assert.equal(await page.locator('[data-home-tone]:not([data-home-tone=white]) > canvas[data-ambient]').count(),9)
   assert.equal(await page.locator('[data-home-tone=white] > canvas[data-ambient]').count(),0)
   assert.equal(await page.locator('[data-home-tone] .eyebrow').filter({hasText:/^0[1-9] \/|^10 \//}).count(),0)
-  assert.ok(await page.evaluate(()=>{const r=document.querySelector('.site-nav').getBoundingClientRect();return Math.abs((r.left+r.right)/2-innerWidth/2)<2}),'Centered glass navigation')
+  const navGeometry=await page.evaluate(()=>{const el=document.querySelector('.site-nav'),r=el.getBoundingClientRect(),s=getComputedStyle(el);return {delta:Math.abs((r.left+r.right)/2-innerWidth/2),left:r.left,right:r.right,width:r.width,viewport:innerWidth,position:s.position,transform:s.transform,margin:s.marginInlineStart,cssLeft:s.left,cssRight:s.right}});assert.ok(navGeometry.delta<2,'Centered glass navigation '+JSON.stringify(navGeometry));assert.ok(navGeometry.left>=8&&navGeometry.right<=width-8,'Floating nav has side margins')
   await page.goto(base+'work/')
   await page.getByRole('searchbox',{name:'Search projects'}).fill('Hallmate')
   assert.equal(await page.locator('.project-card').count(),1)
