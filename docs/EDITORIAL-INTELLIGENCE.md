@@ -56,3 +56,5 @@ These are adapted interaction patterns, not pixel-perfect clones; reference inte
 - This change includes source and matching targeted deployed bundle edits because the connector environment cannot run npm or load GitHub Pages. Build/lint/Playwright/live deployment require independent execution; existing smoke test remains in repo. No claim of live visual QA. Next build should regenerate bundles from source; use existing Vite pipeline.
 
 The Kage-inspired chapter stage now updates the camera and selected chapter from scroll position, with direct chapter navigation and compact reduced-motion fallback. The browser smoke test now checks DOM order, palette and draft controls. The emitted JS passed a syntax-only V8 parse with static import/export declarations stripped; full build/browser tests are still pending.
+
+Navigation now prioritizes Work before About. Calculated WCAG contrast ratios: ink/canvas 14.75:1, muted/canvas 6.02:1, teal/canvas 6.57:1, white/teal 6.92:1, mint/dark 11.79:1, warning text/background 7.75:1. These are token calculations, not an end-to-end accessibility audit.

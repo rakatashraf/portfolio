@@ -506,8 +506,8 @@ export const education = {
 
 export const navLinks = [
   { to: '/', label: 'Home' },
-  { to: '/about', label: 'About' },
   { to: '/work', label: 'Work' },
+  { to: '/about', label: 'About' },
   { to: '/services', label: 'Capabilities' },
   { to: '/insights', label: 'Insights' },
   { to: '/contact', label: 'Contact' },
