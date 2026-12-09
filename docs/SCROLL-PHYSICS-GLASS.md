@@ -5,4 +5,6 @@ References: [Vanta Rift](https://threeui.com/landing-pages/vanta-rift-landing-pa
 - Numbered section eyebrows removed. Project statuses and meaningful date labels retained.
 - Centered floating navigation capsule with frosted glass, layered highlights, orb, highlighted active links, and responsive mobile menu. Shared glass buttons use luminous blue orb, pointer-dependent specular highlight, animated sheen, tactile press and particle burst. These are adapted UI physics and CSS/canvas effects rather than a pixel-identical copy of ThreeUI's proprietary GLSL material.
 - No new assets or external dependencies. All original evidence, photography, content and static GitHub publishing preserved. Existing admin gets shared glass buttons; no database.
-- Build and regression checks include nine backgrounds, white exclusions, label removal, centered navbar, normal-motion scroll state, motion toggle, and existing responsive and admin checks.
+- Build and regression checks include nine backgrounds, white exclusions, label removal, centered navbar, normal-motion scroll state, absence of manual motion controls, automatic reduced-motion support, and existing responsive and admin checks.
+
+Manual pause/resume controls and their state and event handlers have been removed at the owner's request. Automatic reduced-motion, visibility and off-screen animation handling remain. The separately opened living-world experience retains its own scene controls.
