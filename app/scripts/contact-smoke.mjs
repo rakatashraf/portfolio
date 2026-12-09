@@ -50,10 +50,9 @@ try{
  await page.getByRole('button',{name:'Read',exact:true}).click();await page.getByText('Private simulated contact text').waitFor()
  await page.getByRole('button',{name:'Disconnect Gmail'}).click();assert.equal(await page.getByText('Private simulated contact text').count(),0)
  await page.getByRole('button',{name:'Sign out'}).click();assert.equal(await page.getByRole('button',{name:'Messages',exact:true}).count(),0)
- // Reduced-motion path for the optional cinematic tour and integrated Sylva.
- await page.goto(base);await page.getByRole('button',{name:'Explore cinematic tour'}).click();await page.getByRole('group',{name:'Portfolio chapters'}).getByRole('button').nth(3).click()
- assert.equal(await page.getByRole('group',{name:'Portfolio chapters'}).getByRole('button').nth(3).getAttribute('aria-pressed'),'true')
- assert.equal(await page.locator('.journey-world canvas').count(),0)
+ // Reduced-motion path for the integrated Sylva scene.
+ await page.goto(base)
+ assert.equal(await page.locator('.immersive-controls,.reference-journey').count(),0)
  await page.getByRole('heading',{name:'Technology for a living world.'}).waitFor()
  assert.equal(await page.getByRole('button',{name:/^(Explore|Close) living world$/i}).count(),0)
  assert.equal(await page.locator('.living-fallback').count(),1,'Living World is present without activation in reduced-motion mode')
