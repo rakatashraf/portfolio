@@ -23,7 +23,7 @@
 
 export const profile = {
   name: 'Rakat Bin Ashraf',
-  role: 'Technology | Product | Business Development | AI & Data',
+  role: 'Product & technology · Business development · Applied AI',
   location: 'Rajshahi, Bangladesh',
   availability: 'Open to professional opportunities and collaboration',
   email: 'rakatbinashraf@gmail.com',
@@ -32,10 +32,10 @@ export const profile = {
   facebook: 'https://www.facebook.com/rakat.ashraf.3',
   cvUrl: '/portfolio/assets/Rakat_Bin_Ashraf.pdf',
   photoUrl: '/portfolio/assets/rakat-photo.png',
-  headline: 'Connecting technology, product thinking and business execution to build practical solutions.',
+  headline: 'I turn complex problems into practical products.',
   intro:
-    "Computer Science and Engineering student at BAUET with hands-on experience in business development, product design, startup operations, organizational leadership and applied AI projects.",
-  bio: 'Computer Science and Engineering student at Bangladesh Army University of Engineering & Technology (BAUET), interested in combining technology, business, management and innovation. Experience spans business development and e-commerce operations, startup leadership, student-organisation leadership, product design, and applied AI research projects in urban and agricultural intelligence. Thesis in progress: Intrusion Detection System in Smart Home.',
+    "CSE student at BAUET with hands-on experience in product design, business development, startup operations and applied AI. Explore my work in urban intelligence, agricultural technology and software.",
+  bio: 'CSE student at Bangladesh Army University of Engineering & Technology (BAUET). My experience connects product design, business operations, organisational leadership and applied AI projects, including urban and agricultural intelligence. My smart-home intrusion detection thesis is in progress.',
   philosophy: 'Understand deeply. Think strategically. Build purposefully. Improve continuously.',
   vision:
     'A future where technology, responsible intelligence and strategic innovation create meaningful opportunities and improve people’s lives.',
