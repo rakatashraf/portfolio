@@ -27,7 +27,7 @@ Recruiters must understand Rakat's product/technology positioning, find CV and c
 Typography: self-hosted [Manrope](https://fonts.google.com/specimen/Manrope), [Space Grotesk](https://fonts.google.com/specimen/Space+Grotesk), [IBM Plex Mono](https://fonts.google.com/specimen/IBM+Plex+Mono), SIL OFL. Use Space Grotesk for headings, Manrope for text, mono sparingly for metadata. Spacing 4/8/12/16/24/32/48/80px; cards 12–16px, controls 8px, glass CTA pill. 44px touch targets. Keep semantic heading order and normal DOM reading order.
 ## Reference mapping
 - [Vanta Rift](https://threeui.com/landing-pages/vanta-rift-landing-page): capability tabs, project-evidence split, action sheen. Preserve existing accessible keyboard tabs.
-- [Kage](https://threeui.com/landing-pages/kage-landing-page): existing camera-spline chapter experience, opt-in inside capabilities, not mandatory scroll; retain sourced Kenney assets and reduced-motion fallback.
+- [Kage](https://threeui.com/landing-pages/kage-landing-page): camera-spline chapter experience with scroll-to-chapter progress and keyboard-accessible chapter buttons, opt-in inside capabilities, not mandatory scroll; retain sourced Kenney assets and reduced-motion fallback.
 - [Sylva](https://threeui.com/hero/sylva): existing sourced botanical scene in research with pause controls, iframe only when in view and enabled.
 - [Constellation Field](https://threeui.com/backgrounds/constellation-field): existing lightweight canvas in hero/contact; dim for readable content, pause/offscreen/reduced motion.
 - [Glass AI Button](https://threeui.com/buttons/glass-ai-button): tactile glass rim, subtle sheen/press on primary hero and contact CTA, no misleading AI branding.
@@ -54,3 +54,5 @@ These are adapted interaction patterns, not pixel-perfect clones; reference inte
 - Target LCP <=2.5s, INP <=200ms, CLS <=0.1 at 75th percentile: https://web.dev/articles/vitals. No measured values asserted.
 - Confirm all four distinct capability photos decode, no optional project illustrations, Kage/Sylva opt-in and pause, Constellation pause, glass CTA, Studio sign-in with mocked GitHub, draft indicator, publishing conflict, media and backup.
 - This change includes source and matching targeted deployed bundle edits because the connector environment cannot run npm or load GitHub Pages. Build/lint/Playwright/live deployment require independent execution; existing smoke test remains in repo. No claim of live visual QA. Next build should regenerate bundles from source; use existing Vite pipeline.
+
+The Kage-inspired chapter stage now updates the camera and selected chapter from scroll position, with direct chapter navigation and compact reduced-motion fallback. The browser smoke test now checks DOM order, palette and draft controls. The emitted JS passed a syntax-only V8 parse with static import/export declarations stripped; full build/browser tests are still pending.

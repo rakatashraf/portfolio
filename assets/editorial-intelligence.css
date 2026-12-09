@@ -1,6 +1,6 @@
 /* Editorial Intelligence / v1. Single shared visual layer for public pages and Studio.
    Source: app/public/assets/editorial-intelligence.css. No third-party runtime requests. */
-:root{--bg:#faf9f6;--bg-2:#efefea;--bg-3:#efefea;--surface:#fff;--surface-2:#f2f2ed;--paper:#f0f1ed;--paper-2:#faf9f6;--line:#d7dcd6;--line-soft:#e2e5df;--text:#182722;--text-2:#364943;--muted:#53635d;--muted-2:#53635d;--ink:#182722;--ink-2:#364943;--ink-muted:#53635d;--accent:#236458;--accent-deep:#194b42;--accent-on-paper:#236458;--accent-ink:#fff;--accent-soft:#e2efea;--accent-line:#a9c5bb;--gold:#8a6b3b;--danger:#a12c28;--radius:10px;--radius-lg:16px;--wrap:1160px;--wrap-wide:1320px;--shadow-lg:0 20px 50px -28px #18272232}
+html:root{--bg:#faf9f6;--bg-2:#efefea;--bg-3:#efefea;--surface:#fff;--surface-2:#f2f2ed;--paper:#f0f1ed;--paper-2:#faf9f6;--line:#d7dcd6;--line-soft:#e2e5df;--text:#182722;--text-2:#364943;--muted:#53635d;--muted-2:#53635d;--ink:#182722;--ink-2:#364943;--ink-muted:#53635d;--accent:#236458;--accent-deep:#194b42;--accent-on-paper:#236458;--accent-ink:#fff;--accent-soft:#e2efea;--accent-line:#a9c5bb;--gold:#8a6b3b;--danger:#a12c28;--radius:10px;--radius-lg:16px;--wrap:1160px;--wrap-wide:1320px;--shadow-lg:0 20px 50px -28px #18272232}
 body{line-height:1.65;overflow-wrap:break-word}h1,h2,h3,h4{letter-spacing:-.035em;text-wrap:balance}h1,h2{font-weight:600}h3,h4{font-weight:600}p{max-width:78ch}#main .lede{max-width:62ch;line-height:1.65}
 a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 #main .section{padding-block:clamp(42px,6vw,80px)}#main .page-head{padding-top:clamp(104px,12vw,152px)}#main .section-light{background:var(--paper)}#main .eyebrow{font-size:.72rem;font-weight:500;letter-spacing:.11em}
@@ -50,3 +50,18 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 @media(max-width:760px){#main .editorial-hero-grid,#main .featured-project{grid-template-columns:1fr}#main .cinematic-hero{min-height:auto;padding-top:102px;padding-bottom:82px}#main .editorial-hero h1{font-size:clamp(2.35rem,10vw,4.1rem)}#main .cinematic-hero .editorial-portrait{justify-self:start;max-width:230px}#main .featured-project{padding:14px;gap:16px}#main .featured-media .project-evidence-cover{max-height:320px}#main .feature-facts div{grid-template-columns:80px minmax(0,1fr)}#main .studio-head{align-items:flex-start;flex-wrap:wrap;padding:16px}#main .studio-toolbar .btn{font-size:.8rem;padding:9px 10px}#main .studio-sidebar{position:static}#main .studio-stat{min-height:95px}#main .studio-save{position:static;box-shadow:none}#main .studio-login{margin:24px auto}}
 @media(max-width:360px){#main .studio-overview{grid-template-columns:1fr}#main .hero-actions .btn{width:100%}#main .feature-facts div{grid-template-columns:1fr;gap:2px}}
 @media(prefers-reduced-motion:reduce){#main *,#main *:before,#main *:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}#main .glass-ai:hover,#main .glass-ai:active{transform:none}}
+
+/* Kage chapter stage: real scroll progression, with a compact static alternative. */
+#main .reference-journey{height:240vh}
+#main .reference-journey[data-reduced=true]{height:auto}
+#main .reference-journey[data-reduced=true] .journey-sticky{position:relative;height:auto;min-height:540px}
+#main .journey-copy h2{color:#f5f7f4;font-size:clamp(2.3rem,6vw,5rem);line-height:1.02;letter-spacing:-.055em;max-width:18ch}
+#main .reference-journey .eyebrow{color:#b9e6d6}
+#main .reference-journey .journey-copy .btn-ghost{color:#f5f7f4;border-color:#8eb4a6}
+#main .reference-journey .journey-copy .btn-ghost:hover{background:#233d35;color:#f5f7f4}
+#main .reference-journey .journey-chapters button[aria-pressed=true]{background:#b9e6d6;color:#14241f;border-color:#b9e6d6}
+#main .reference-journey .journey-chapters button[aria-pressed=true] span{color:#14241f}
+#main .living-copy .eyebrow{color:#b9e6d6}
+#main .living-motion{color:#f5f7f4}
+@media(max-width:760px){#main .reference-journey{height:200vh}#main .reference-journey[data-reduced=true]{height:auto}#main .journey-copy h2{font-size:clamp(1.9rem,8vw,3.2rem)}#main .reference-journey .journey-content{padding-top:90px}}
+@media(max-height:600px){#main .reference-journey{height:auto}#main .reference-journey .journey-sticky{position:relative;height:auto;min-height:540px}}
