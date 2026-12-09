@@ -290,3 +290,8 @@ html body .site-footer :is(.footer-tag,.footer-loc,.footer-base){color:var(--ton
 html body .site-footer a{color:var(--tone-mint)}
 html body .site-footer a:hover{color:var(--tone-paper)}
 html body .site-footer .footer-base{border-color:var(--tone-muted)}
+
+/* Keep dark chapter wrapper foregrounds readable, including the Insights action row. Individual buttons retain their own contrast context. */
+#main .page-head:is([aria-labelledby="about-heading"],[aria-labelledby="services-heading"],[aria-labelledby="insights-heading"],[aria-labelledby="contact-heading"])>.wrap>p:not(.eyebrow){color:var(--tone-canvas)}
+#main .page-head[aria-labelledby="insights-heading"]>.wrap>.hero-actions .btn:not(.btn-ghost){background:radial-gradient(ellipse at var(--glass-x,50%) var(--glass-y,10%),#FFFFFF99,transparent 60%),linear-gradient(145deg,#B9E6D6,#B9E6D6);color:var(--tone-ink);border-color:var(--tone-paper)}
+#main .page-head[aria-labelledby="insights-heading"]>.wrap>.hero-actions .btn:not(.btn-ghost):hover{background:var(--tone-paper);color:var(--tone-ink)}
