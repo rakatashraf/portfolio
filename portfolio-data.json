@@ -1,24 +1,185 @@
 [
   {
-    "section": "profile",
+    "section": "projects",
     "items": [
       {
-        "name": "Rakat Bin Ashraf",
-        "role": "Product & technology · Business development · Applied AI",
-        "location": "Rajshahi, Bangladesh",
-        "availability": "Open to professional opportunities and collaboration",
-        "email": "rakatbinashraf@gmail.com",
-        "linkedin": "https://www.linkedin.com/in/rakatashraf1",
-        "github": "https://github.com/rakatashraf",
-        "facebook": "https://www.facebook.com/rakat.ashraf.3",
-        "photoUrl": "/portfolio/assets/rakat-photo.png",
-        "cvUrl": "/portfolio/assets/Rakat_Bin_Ashraf.pdf",
-        "headline": "I turn complex problems into practical products.",
-        "intro": "CSE student at BAUET with hands-on experience in product design, business development, startup operations and applied AI. Explore my work in urban intelligence, agricultural technology and software.",
-        "bio": "CSE student at Bangladesh Army University of Engineering & Technology (BAUET). My experience connects product design, business operations, organisational leadership and applied AI projects, including urban and agricultural intelligence. My smart-home intrusion detection thesis is in progress.",
-        "philosophy": "Understand deeply. Think strategically. Build purposefully. Improve continuously.",
-        "vision": "A future where technology, responsible intelligence and strategic innovation create meaningful opportunities and improve people’s lives.",
-        "mission": "To transform complex real-world challenges into practical, scalable and human-centered solutions by combining product thinking, business strategy, data intelligence and technology."
+        "slug": "lupus-cortex",
+        "name": "Lupus Cortex",
+        "tagline": "AI-powered urban intelligence platform fro urban planners and govt. officials using NASA EO Satellite data ensuring human wellbeing and building healthy smart city balancing with environment and biodiversity.",
+        "overview": "AI-powered urban intelligence and smart-city wellbeing platform using NASA Earth observation data (30 indicators, 2015–2025), with data cleaning, feature engineering, predictive modelling and evaluation, RAG-based AI interaction and a 3D City Builder.",
+        "problem": "Urban planners need NASA Earth observation data made usable for planning decisions — evidence-first, with model-backed results only.",
+        "audience": "Urban planners and researchers",
+        "role": "Creator / lead developer",
+        "methodology": "NASA Earth observation data, 30 indicators, 2015–2025; data cleaning, feature engineering, predictive modelling and evaluation.",
+        "objectives": "Make Earth observation information useful for urban planning and research.",
+        "discovery": "Uses NASA Earth observation indicators to investigate urban environmental conditions.",
+        "architecture": "Earth observation data → cleaning and feature engineering → predictive modelling and evaluation → research reporting, RAG interaction and 3D City Builder.",
+        "process": "Data preparation, model development, evaluation and integration into the platform.",
+        "limitations": "No independently verified model accuracy or planning impact is claimed.",
+        "features": [
+          "Geospatial and environmental data analysis",
+          "Machine learning and predictive analytics",
+          "RAG-based AI interaction",
+          "NASA Earth observation integrations",
+          "3D City Builder",
+          "Research-oriented reporting and visualization"
+        ],
+        "technologies": [
+          "Python",
+          "Machine Learning",
+          "Geospatial Data Analysis",
+          "RAG / LLMs",
+          "NASA Earth Observation Data",
+          "3D City Builder",
+          "JavaScript"
+        ],
+        "results": "2nd runner-up, Software Showcasing, BAUET Tech Fair 2025.",
+        "liveUrl": "https://lupuscortexdata.tech",
+        "repoUrl": "https://github.com/rakatashraf/lupus-cortex-project",
+        "status": "Live",
+        "coverUrl": "/portfolio/assets/projects/lupus-urban-model.png",
+        "coverAlt": "",
+        "coverCaption": "",
+        "galleryUrls": [],
+        "galleryCaptions": []
+      },
+      {
+        "slug": "agrifusion-bd",
+        "name": "AgriFusion BD",
+        "tagline": "Agricultural intelligence platform for Bangladesh",
+        "overview": "Agricultural intelligence platform integrating NASA HLS and SMAP satellite data for NDVI and soil-moisture monitoring across 100 km² of Rajshahi (2020–2026), with a Random Forest next-NDVI model evaluated on holdout and a farmer-focused interface for Bangladesh.",
+        "problem": "Farmers need evidence-based help for crop decisions — combining NASA observations, local agronomy guidance and optional rover measurements.",
+        "audience": "Farmers and agricultural decision-makers in Bangladesh",
+        "role": "Creator / lead developer",
+        "methodology": "NASA HLS + SMAP; NDVI + soil-moisture for Rajshahi (100 km², 2020–2026); Random Forest next-NDVI on holdout.",
+        "objectives": "Combine vegetation and soil-moisture observations to support agricultural decisions in Bangladesh.",
+        "discovery": "Uses historical HLS and SMAP observations for Rajshahi, with NDVI and soil moisture as inputs.",
+        "architecture": "NASA HLS / SMAP → data preparation → vegetation and soil-moisture features → Random Forest next-NDVI prediction → farmer-focused interface.",
+        "process": "Historical satellite data integration, feature preparation, predictive modelling and holdout evaluation.",
+        "limitations": "The demonstration does not guarantee agricultural yield, profit or soil-health improvement; no performance metric is claimed.",
+        "features": [
+          "NASA satellite data integration",
+          "Crop monitoring and agricultural risk analysis",
+          "Predictive soil moisture and vegetation analysis",
+          "Farmer-focused interface",
+          "Bangladesh-focused agricultural applications"
+        ],
+        "technologies": [
+          "Python",
+          "NASA Satellite Data",
+          "Predictive Modeling",
+          "Geospatial Data Analysis",
+          "JavaScript"
+        ],
+        "results": "Live demonstration platform. It supports decisions and does not guarantee yield, profit or soil-health improvement — no performance figures are claimed.",
+        "liveUrl": "https://rakatashraf.github.io/AgriFusionBD/",
+        "repoUrl": "https://github.com/rakatashraf/AgriFusionBD",
+        "status": "Live demo",
+        "coverUrl": "/portfolio/assets/projects/agrifusion-fields.webp",
+        "coverAlt": "AgriFusion BD field management workspace with satellite map and sample field records",
+        "coverCaption": "Rendered application · demo data",
+        "galleryUrls": [
+          "/portfolio/assets/projects/agrifusion-home.webp",
+          "/portfolio/assets/projects/agrifusion-research.webp",
+          "/portfolio/assets/projects/agrifusion-coverage.png"
+        ],
+        "galleryCaptions": [
+          "Original AgriFusion BD homepage, built from the repository.",
+          "Rendered research workspace in demo mode; example observations are not verified live results.",
+          "Original project report: historical observation coverage."
+        ]
+      },
+      {
+        "slug": "hallmate",
+        "name": "Hallmate",
+        "tagline": "Integrated hall management system (Android app)",
+        "overview": "Native Android hall-management application with separate resident and administrator experiences. The Java and Android resource branches contain the implemented dashboard, meal management, billing, complaints and notification flows.",
+        "problem": "Coordinate hall meal schedules, resident information, meal charges, complaints and announcements in one application.",
+        "audience": "Hall residents and administrators",
+        "role": "Creator / lead developer",
+        "methodology": "Native Android Java and XML layouts, with Firebase Authentication, Cloud Firestore and Firebase Messaging integrations.",
+        "objectives": "Bring hall residents and administrators into one Android management system.",
+        "discovery": "",
+        "architecture": "Android Java/XML interface → resident and administrator activity flows → Firebase Authentication and Firestore → hall records and notifications.",
+        "process": "Developed native screens and role-specific workflows, including data access and notification handling.",
+        "limitations": "The repository stores Java and resources in separate branches and does not include a complete configured app module on main. No public live demo or production Firebase verification is available.",
+        "features": [
+          "Resident and administrator dashboards",
+          "Meal on/off scheduling and weekly meal menus",
+          "Daily meal costs and monthly bills",
+          "Complaints and announcements",
+          "Resident list and administration"
+        ],
+        "technologies": [
+          "Android",
+          "Java",
+          "XML",
+          "Firebase Authentication",
+          "Cloud Firestore",
+          "Firebase Cloud Messaging"
+        ],
+        "results": "Application developed; the source includes the implemented resident and administrator workflows. No public deployment or independently verified usage metrics are claimed.",
+        "liveUrl": "",
+        "repoUrl": "https://github.com/rakatashraf/HallMate",
+        "status": "Developed",
+        "coverUrl": "/portfolio/assets/projects/hallmate-cover.webp",
+        "coverAlt": "HallMate original resident and administration dashboards rendered in an isolated Android layout preview",
+        "coverCaption": "Original Android layouts · isolated preview",
+        "galleryUrls": [
+          "/portfolio/assets/projects/hallmate-resident.webp",
+          "/portfolio/assets/projects/hallmate-admin.webp"
+        ],
+        "galleryCaptions": [
+          "Resident dashboard with meal scheduling, daily costs, billing, menus, announcements and complaints. Original XML layout rendered in Android without a live backend.",
+          "Administration dashboard with resident management, meal costs, menu editing, complaints and announcements. Isolated layout preview; no resident records or production data."
+        ]
+      },
+      {
+        "slug": "luxeparlour",
+        "name": "LuxeParlour",
+        "tagline": "Native Android parlour booking and management platform",
+        "overview": "A role-based parlour booking and management system combining an Android Java/XML client, Spring Boot REST services and Firebase integrations for customer, business owner and administrative workflows.",
+        "problem": "Coordinate service discovery, appointment availability, staff scheduling, bookings and business operations across customers and parlour owners.",
+        "audience": "Customers, parlour owners and administrators",
+        "role": "Major project contributor (owner-confirmed); collaborative repository",
+        "methodology": "Native Android client with MVVM and a Spring Boot API, with booking, role management and Firebase integration.",
+        "objectives": "Bring appointment discovery, booking and business management into a coherent digital workflow.",
+        "discovery": "Repository proposal and implementation describe customers, parlour owners and administrators as the principal roles.",
+        "architecture": "Android Java/XML + MVVM → Spring Boot REST API → booking and role workflows → Firebase integrations and administration interface.",
+        "process": "Collaborative implementation of role-based interfaces and backend booking workflows; repository documentation describes build and verification steps.",
+        "limitations": "Developed development preview, not a launched commercial product. Production deployment, release signing, merchant credentials and live integration validation remain environment-specific. Individual contributions are described by the portfolio owner; no precise commit-share claim is made.",
+        "features": [
+          "Customer discovery and appointment booking",
+          "Owner scheduling, booking management and service management",
+          "Administrator interface",
+          "Role-based authentication",
+          "Reviews, offers and complaints",
+          "Payment and notification integrations"
+        ],
+        "technologies": [
+          "Android",
+          "Java",
+          "XML",
+          "MVVM",
+          "Spring Boot",
+          "REST APIs",
+          "Firebase"
+        ],
+        "results": "Implemented development platform with repository-documented build and verification processes; no commercial launch, customer metrics or sales figures claimed.",
+        "liveUrl": "",
+        "repoUrl": "https://github.com/shaikhmobashshira/LuxeParlour",
+        "status": "Developed preview",
+        "coverUrl": "/portfolio/assets/projects/luxe-cover.webp",
+        "coverAlt": "LuxeParlour native Android sign-in and customer registration screens captured in an emulator",
+        "coverCaption": "Native application · offline preview",
+        "galleryUrls": [
+          "/portfolio/assets/projects/luxe-login.webp",
+          "/portfolio/assets/projects/luxe-register.webp"
+        ],
+        "galleryCaptions": [
+          "LuxeParlour's actual role-aware sign-in interface, built from the original Java Android application. Offline preview; no authentication attempted.",
+          "Original customer registration screen from the compiled application. Offline preview; no real customer data or account creation."
+        ]
       }
     ]
   },
@@ -551,186 +712,25 @@
     "items": []
   },
   {
-    "section": "projects",
+    "section": "profile",
     "items": [
       {
-        "slug": "lupus-cortex",
-        "name": "Lupus Cortex",
-        "tagline": "AI-powered urban intelligence platform fro urban planners and govt. officials using NASA EO Satellite data ensuring human wellbeing and building healthy smart city balancing with environment and biodiversity.",
-        "overview": "AI-powered urban intelligence and smart-city wellbeing platform using NASA Earth observation data (30 indicators, 2015–2025), with data cleaning, feature engineering, predictive modelling and evaluation, RAG-based AI interaction and a 3D City Builder.",
-        "problem": "Urban planners need NASA Earth observation data made usable for planning decisions — evidence-first, with model-backed results only.",
-        "audience": "Urban planners and researchers",
-        "role": "Creator / lead developer",
-        "methodology": "NASA Earth observation data, 30 indicators, 2015–2025; data cleaning, feature engineering, predictive modelling and evaluation.",
-        "objectives": "Make Earth observation information useful for urban planning and research.",
-        "discovery": "Uses NASA Earth observation indicators to investigate urban environmental conditions.",
-        "architecture": "Earth observation data → cleaning and feature engineering → predictive modelling and evaluation → research reporting, RAG interaction and 3D City Builder.",
-        "process": "Data preparation, model development, evaluation and integration into the platform.",
-        "limitations": "No independently verified model accuracy or planning impact is claimed.",
-        "features": [
-          "Geospatial and environmental data analysis",
-          "Machine learning and predictive analytics",
-          "RAG-based AI interaction",
-          "NASA Earth observation integrations",
-          "3D City Builder",
-          "Research-oriented reporting and visualization"
-        ],
-        "technologies": [
-          "Python",
-          "Machine Learning",
-          "Geospatial Data Analysis",
-          "RAG / LLMs",
-          "NASA Earth Observation Data",
-          "3D City Builder",
-          "JavaScript"
-        ],
-        "results": "2nd runner-up, Software Showcasing, BAUET Tech Fair 2025.",
-        "liveUrl": "https://lupuscortexdata.tech",
-        "repoUrl": "https://github.com/rakatashraf/lupus-cortex-project",
-        "status": "Live",
-        "coverUrl": "/portfolio/assets/projects/lupus-urban-model.png",
-        "coverAlt": "",
-        "coverCaption": "",
-        "galleryUrls": [],
-        "galleryCaptions": []
-      },
-      {
-        "slug": "agrifusion-bd",
-        "name": "AgriFusion BD",
-        "tagline": "Agricultural intelligence platform for Bangladesh",
-        "overview": "Agricultural intelligence platform integrating NASA HLS and SMAP satellite data for NDVI and soil-moisture monitoring across 100 km² of Rajshahi (2020–2026), with a Random Forest next-NDVI model evaluated on holdout and a farmer-focused interface for Bangladesh.",
-        "problem": "Farmers need evidence-based help for crop decisions — combining NASA observations, local agronomy guidance and optional rover measurements.",
-        "audience": "Farmers and agricultural decision-makers in Bangladesh",
-        "role": "Creator / lead developer",
-        "methodology": "NASA HLS + SMAP; NDVI + soil-moisture for Rajshahi (100 km², 2020–2026); Random Forest next-NDVI on holdout.",
-        "objectives": "Combine vegetation and soil-moisture observations to support agricultural decisions in Bangladesh.",
-        "discovery": "Uses historical HLS and SMAP observations for Rajshahi, with NDVI and soil moisture as inputs.",
-        "architecture": "NASA HLS / SMAP → data preparation → vegetation and soil-moisture features → Random Forest next-NDVI prediction → farmer-focused interface.",
-        "process": "Historical satellite data integration, feature preparation, predictive modelling and holdout evaluation.",
-        "limitations": "The demonstration does not guarantee agricultural yield, profit or soil-health improvement; no performance metric is claimed.",
-        "features": [
-          "NASA satellite data integration",
-          "Crop monitoring and agricultural risk analysis",
-          "Predictive soil moisture and vegetation analysis",
-          "Farmer-focused interface",
-          "Bangladesh-focused agricultural applications"
-        ],
-        "technologies": [
-          "Python",
-          "NASA Satellite Data",
-          "Predictive Modeling",
-          "Geospatial Data Analysis",
-          "JavaScript"
-        ],
-        "results": "Live demonstration platform. It supports decisions and does not guarantee yield, profit or soil-health improvement — no performance figures are claimed.",
-        "liveUrl": "https://rakatashraf.github.io/AgriFusionBD/",
-        "repoUrl": "https://github.com/rakatashraf/AgriFusionBD",
-        "status": "Live demo",
-        "coverUrl": "/portfolio/assets/projects/agrifusion-fields.webp",
-        "coverAlt": "AgriFusion BD field management workspace with satellite map and sample field records",
-        "coverCaption": "Rendered application · demo data",
-        "galleryUrls": [
-          "/portfolio/assets/projects/agrifusion-home.webp",
-          "/portfolio/assets/projects/agrifusion-research.webp",
-          "/portfolio/assets/projects/agrifusion-coverage.png"
-        ],
-        "galleryCaptions": [
-          "Original AgriFusion BD homepage, built from the repository.",
-          "Rendered research workspace in demo mode; example observations are not verified live results.",
-          "Original project report: historical observation coverage."
-        ]
-      },
-      {
-        "slug": "hallmate",
-        "name": "Hallmate",
-        "tagline": "Integrated hall management system (Android app)",
-        "overview": "Native Android hall-management application with separate resident and administrator experiences. The Java and Android resource branches contain the implemented dashboard, meal management, billing, complaints and notification flows.",
-        "problem": "Coordinate hall meal schedules, resident information, meal charges, complaints and announcements in one application.",
-        "audience": "Hall residents and administrators",
-        "role": "Creator / lead developer",
-        "methodology": "Native Android Java and XML layouts, with Firebase Authentication, Cloud Firestore and Firebase Messaging integrations.",
-        "objectives": "Bring hall residents and administrators into one Android management system.",
-        "discovery": "",
-        "architecture": "Android Java/XML interface → resident and administrator activity flows → Firebase Authentication and Firestore → hall records and notifications.",
-        "process": "Developed native screens and role-specific workflows, including data access and notification handling.",
-        "limitations": "The repository stores Java and resources in separate branches and does not include a complete configured app module on main. No public live demo or production Firebase verification is available.",
-        "features": [
-          "Resident and administrator dashboards",
-          "Meal on/off scheduling and weekly meal menus",
-          "Daily meal costs and monthly bills",
-          "Complaints and announcements",
-          "Resident list and administration"
-        ],
-        "technologies": [
-          "Android",
-          "Java",
-          "XML",
-          "Firebase Authentication",
-          "Cloud Firestore",
-          "Firebase Cloud Messaging"
-        ],
-        "results": "Application developed; the source includes the implemented resident and administrator workflows. No public deployment or independently verified usage metrics are claimed.",
-        "liveUrl": "",
-        "repoUrl": "https://github.com/rakatashraf/HallMate",
-        "status": "Developed",
-        "coverUrl": "/portfolio/assets/projects/hallmate-cover.webp",
-        "coverAlt": "HallMate original resident and administration dashboards rendered in an isolated Android layout preview",
-        "coverCaption": "Original Android layouts · isolated preview",
-        "galleryUrls": [
-          "/portfolio/assets/projects/hallmate-resident.webp",
-          "/portfolio/assets/projects/hallmate-admin.webp"
-        ],
-        "galleryCaptions": [
-          "Resident dashboard with meal scheduling, daily costs, billing, menus, announcements and complaints. Original XML layout rendered in Android without a live backend.",
-          "Administration dashboard with resident management, meal costs, menu editing, complaints and announcements. Isolated layout preview; no resident records or production data."
-        ]
-      },
-      {
-        "slug": "luxeparlour",
-        "name": "LuxeParlour",
-        "tagline": "Native Android parlour booking and management platform",
-        "overview": "A role-based parlour booking and management system combining an Android Java/XML client, Spring Boot REST services and Firebase integrations for customer, business owner and administrative workflows.",
-        "problem": "Coordinate service discovery, appointment availability, staff scheduling, bookings and business operations across customers and parlour owners.",
-        "audience": "Customers, parlour owners and administrators",
-        "role": "Major project contributor (owner-confirmed); collaborative repository",
-        "methodology": "Native Android client with MVVM and a Spring Boot API, with booking, role management and Firebase integration.",
-        "objectives": "Bring appointment discovery, booking and business management into a coherent digital workflow.",
-        "discovery": "Repository proposal and implementation describe customers, parlour owners and administrators as the principal roles.",
-        "architecture": "Android Java/XML + MVVM → Spring Boot REST API → booking and role workflows → Firebase integrations and administration interface.",
-        "process": "Collaborative implementation of role-based interfaces and backend booking workflows; repository documentation describes build and verification steps.",
-        "limitations": "Developed development preview, not a launched commercial product. Production deployment, release signing, merchant credentials and live integration validation remain environment-specific. Individual contributions are described by the portfolio owner; no precise commit-share claim is made.",
-        "features": [
-          "Customer discovery and appointment booking",
-          "Owner scheduling, booking management and service management",
-          "Administrator interface",
-          "Role-based authentication",
-          "Reviews, offers and complaints",
-          "Payment and notification integrations"
-        ],
-        "technologies": [
-          "Android",
-          "Java",
-          "XML",
-          "MVVM",
-          "Spring Boot",
-          "REST APIs",
-          "Firebase"
-        ],
-        "results": "Implemented development platform with repository-documented build and verification processes; no commercial launch, customer metrics or sales figures claimed.",
-        "liveUrl": "",
-        "repoUrl": "https://github.com/shaikhmobashshira/LuxeParlour",
-        "status": "Developed preview",
-        "coverUrl": "/portfolio/assets/projects/luxe-cover.webp",
-        "coverAlt": "LuxeParlour native Android sign-in and customer registration screens captured in an emulator",
-        "coverCaption": "Native application · offline preview",
-        "galleryUrls": [
-          "/portfolio/assets/projects/luxe-login.webp",
-          "/portfolio/assets/projects/luxe-register.webp"
-        ],
-        "galleryCaptions": [
-          "LuxeParlour's actual role-aware sign-in interface, built from the original Java Android application. Offline preview; no authentication attempted.",
-          "Original customer registration screen from the compiled application. Offline preview; no real customer data or account creation."
-        ]
+        "name": "Rakat Bin Ashraf",
+        "role": "Product & technology · Business development · Applied AI",
+        "location": "Rajshahi, Bangladesh",
+        "availability": "Open to professional opportunities and collaboration",
+        "email": "rakatbinashraf@gmail.com",
+        "linkedin": "https://www.linkedin.com/in/rakatashraf1",
+        "github": "https://github.com/rakatashraf",
+        "facebook": "https://www.facebook.com/rakat.ashraf.3",
+        "photoUrl": "/portfolio/assets/rakat-photo.png",
+        "cvUrl": "/portfolio/assets/uploads/ed976eb5-fed8-433e-ae15-f989279c1ea6-Rakat_Ashraf_Master_CV.pdf",
+        "headline": "I turn complex problems into practical products.",
+        "intro": "CSE student at BAUET with hands-on experience in product design, business development, startup operations and applied AI. Explore my work in urban intelligence, agricultural technology and software.",
+        "bio": "CSE student at Bangladesh Army University of Engineering & Technology (BAUET). My experience connects product design, business operations, organisational leadership and applied AI projects, including urban and agricultural intelligence. My smart-home intrusion detection thesis is in progress.",
+        "philosophy": "Understand deeply. Think strategically. Build purposefully. Improve continuously.",
+        "vision": "A future where technology, responsible intelligence and strategic innovation create meaningful opportunities and improve people’s lives.",
+        "mission": "To transform complex real-world challenges into practical, scalable and human-centered solutions by combining product thinking, business strategy, data intelligence and technology."
       }
     ]
   }
