@@ -31,7 +31,7 @@ export const profile = {
   github: 'https://github.com/rakatashraf',
   facebook: 'https://www.facebook.com/rakat.ashraf.3',
   cvUrl: '/portfolio/assets/Rakat_Bin_Ashraf.pdf',
-  photoUrl: '/portfolio/assets/rakat-portrait.png',
+  photoUrl: '/portfolio/assets/rakat-photo.png',
   headline: 'I turn complex problems into practical products.',
   intro:
     "CSE student at BAUET with hands-on experience in product design, business development, startup operations and applied AI. Explore my work in urban intelligence, agricultural technology and software.",
