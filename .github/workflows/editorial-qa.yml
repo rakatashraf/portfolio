@@ -27,6 +27,7 @@ jobs:
       - name: Lint and build from source
         working-directory: app
         run: |
+          node --experimental-strip-types scripts/experience-discovery-test.mjs
           npm run lint -- src scripts
           npm run build
           test -s dist/assets/editorial-intelligence.css
@@ -40,9 +41,11 @@ jobs:
           for i in {1..30}; do curl -fsS http://127.0.0.1:8905/portfolio/ >/dev/null && break; sleep 1; done
           node scripts/browser-smoke.mjs
           node scripts/contact-smoke.mjs
+          node scripts/experience-discovery-smoke.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: editorial-qa
           path: qa-evidence/
           if-no-files-found: ignore
+

@@ -661,7 +661,11 @@
           "API Integration",
           "Sales"
         ],
-        "photoUrl": ""
+        "photoUrl": "",
+        "organizationWebsite": "https://www.manydial.com/",
+        "organizationLogoUrl": "",
+        "organizationSourceUrl": "https://www.manydial.com/company/contact",
+        "organizationLogoSourceUrl": ""
       },
       {
         "id": "exp-brainbee",
@@ -682,7 +686,11 @@
           "Team Leadership",
           "Stakeholder Management"
         ],
-        "photoUrl": ""
+        "photoUrl": "",
+        "organizationWebsite": "https://brainbeebd.site/",
+        "organizationLogoUrl": "",
+        "organizationSourceUrl": "https://brainbeebd.site/",
+        "organizationLogoSourceUrl": ""
       },
       {
         "id": "exp-hult",
@@ -708,7 +716,11 @@
           "Sponsorship",
           "Startup Operations"
         ],
-        "photoUrl": ""
+        "photoUrl": "",
+        "organizationWebsite": "https://www.hultprize.org/",
+        "organizationLogoUrl": "https://static.helpjuice.com/helpjuice_production/uploads/upload/image/25641/direct/1789389123613/Hult%20Prize%20logo%20dark.png",
+        "organizationSourceUrl": "https://www.hultprize.org/",
+        "organizationLogoSourceUrl": "https://ask.hultprize.org/en_US/our-brand-and-guidelines/logos"
       },
       {
         "id": "exp-inception",
@@ -730,7 +742,11 @@
           "Business Development",
           "Partnership Development"
         ],
-        "photoUrl": ""
+        "photoUrl": "",
+        "organizationWebsite": "https://inception.games/",
+        "organizationLogoUrl": "",
+        "organizationSourceUrl": "https://inception.games/",
+        "organizationLogoSourceUrl": ""
       },
       {
         "id": "exp-biai",
@@ -747,7 +763,11 @@
         "skills": [
           "Business Analysis, Market Analysis, Customer Relationship Management, Critical Thinking, Consumer Behavior."
         ],
-        "photoUrl": ""
+        "photoUrl": "",
+        "organizationWebsite": "https://biai.com.bd/",
+        "organizationLogoUrl": "https://biai.com.bd/rak-legacy/logos/biai.png",
+        "organizationSourceUrl": "https://biai.com.bd/about",
+        "organizationLogoSourceUrl": "https://biai.com.bd/about"
       }
     ]
   }

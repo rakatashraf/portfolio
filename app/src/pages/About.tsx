@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import Reveal from '../components/Reveal'
 import SectionHead from '../components/SectionHead'
+import OrganizationIdentity from '../components/OrganizationIdentity'
 import {
   achievements,
   certifications,
@@ -132,7 +133,7 @@ export default function About() {
                       {role.current ? ' · Current' : ''}
                     </p>
                     <h3>{role.title}</h3>
-                    <p className="timeline-org">{role.organization}</p>
+                    <OrganizationIdentity name={role.organization} website={role.organizationWebsite} logo={role.organizationLogoUrl}/>
                     {role.photoUrl&&<img className="experience-photo" src={role.photoUrl} alt={role.organization} loading="lazy"/>}
                     <p>{role.summary}</p>
                     <button
@@ -344,3 +345,4 @@ export default function About() {
     </>
   )
 }
+
