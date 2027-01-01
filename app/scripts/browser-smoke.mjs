@@ -18,25 +18,36 @@ try{
    await page.locator('main h1').waitFor()
    const overflow=await page.evaluate(()=>({width:document.documentElement.scrollWidth,viewport:innerWidth,offenders:[...document.querySelectorAll('main *,header *,footer *')].map(el=>({el,rect:el.getBoundingClientRect()})).filter(x=>x.rect.width>0&&x.rect.right>innerWidth+2).slice(0,8).map(x=>({tag:x.el.tagName,className:typeof x.el.className==='string'?x.el.className:'svg',right:Math.round(x.rect.right)}))}));assert.ok(overflow.width<=width+1,'Overflow '+route+' '+width+' '+JSON.stringify(overflow))
    assert.equal(await page.locator('main h1').count(),1)
-   if(route==='' && await page.locator('.editorial-portrait img').count()){
-    const portrait=page.locator('.editorial-portrait img')
-    await portrait.evaluate(img=>img.decode())
-    const hero=await portrait.evaluate(img=>{
-     const frame=img.closest('figure'),style=getComputedStyle(frame),rect=img.getBoundingClientRect()
+
+   if(route===''){
+    const frame=page.locator('.editorial-portrait')
+    await frame.locator('img').evaluateAll(images=>Promise.all(images.map(img=>img.decode())))
+    const hero=await frame.evaluate(el=>{
+     const style=getComputedStyle(el),rect=el.getBoundingClientRect()
      const title=document.querySelector('#hero-title').getBoundingClientRect()
+     const photo=el.querySelector('.portrait-photo')
+     const extension=el.querySelector('.portrait-extension')
+     const face=photo.getBoundingClientRect()
+     const topOfFace=face.top+.17*face.height,bottomOfFace=face.top+.91*face.height
+     const clear=[...document.querySelectorAll('.portrait-summary,.portrait-contact')].every(side=>{
+      const r=side.getBoundingClientRect()
+      return r.bottom<=topOfFace || r.top>=bottomOfFace || r.right<=face.left || r.left>=face.right
+     })
      return {
       unframed:style.backgroundColor==='rgba(0, 0, 0, 0)' && style.borderWidth==='0px' &&
-       style.padding==='0px' && style.boxShadow==='none' && !frame.querySelector('figcaption')?.getClientRects().length,
-      masked:getComputedStyle(img).maskImage!=='none',
+       style.padding==='0px' && style.boxShadow==='none' && !el.querySelector('figcaption'),
+      masked:style.maskImage!=='none' && getComputedStyle(photo).maskImage!=='none',
+      aligned:!extension || (extension.naturalWidth===1122 && extension.alt==='' &&
+       face.width>rect.width*.53 && face.width<rect.width*.56 && bottomOfFace<rect.top+rect.height*.42),
       inView:rect.width>0 && rect.top>=document.querySelector('.site-nav').getBoundingClientRect().bottom &&
-       (innerWidth<=760 ? rect.bottom<=title.top : rect.left>=title.right),
-      alt:img.alt
+       topOfFace>=title.bottom && Math.abs(rect.left+rect.width/2-innerWidth/2)<2 &&
+       rect.left>=0 && rect.right<=innerWidth && clear,
+      alt:photo.alt
      }
     })
-    assert.ok(hero.unframed && hero.masked && hero.inView && hero.alt,'Home portrait at '+width+'px '+JSON.stringify(hero))
-    if(width===768 || width===375 || width===1366)await page.locator('.cinematic-hero').screenshot({path:'../qa-evidence/hero-'+width+'.png'})
+    assert.ok(hero.unframed && hero.masked && hero.aligned && hero.inView && hero.alt,'Home portrait at '+width+'px '+JSON.stringify(hero))
+    await page.locator('.cinematic-hero').screenshot({path:'../qa-evidence/hero-'+width+'.png'})
    }
-
   if(width===1366){
    const colorAudit=await page.evaluate(()=>{
     const rgb=(hex)=>'rgb('+[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)).join(', ')+')';
