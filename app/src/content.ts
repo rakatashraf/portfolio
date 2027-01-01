@@ -328,6 +328,10 @@ export const projects: {
 export const experiences: {
   id: string
   organization: string
+  organizationWebsite?: string
+  organizationLogoUrl?: string
+  organizationSourceUrl?: string
+  organizationLogoSourceUrl?: string
   title: string
   dates: string
   current?: boolean
@@ -516,3 +520,4 @@ export const navLinks = [
 export const seo = { title: '', description: '', imageUrl: '' }
 
 export const contactSettings={endpoint:'',captchaSiteKey:'',googleClientId:''}
+

@@ -1,0 +1,7 @@
+.organization-identity{display:flex;align-items:center;gap:12px;min-width:0;margin:.5rem 0 .9rem;color:var(--text)}
+.organization-mark{width:60px;height:60px;flex:0 0 60px;display:grid;place-items:center;border:1px solid var(--line);background:var(--surface);border-radius:9px;overflow:hidden;color:var(--accent);font-size:1.1rem;font-weight:700;line-height:1}
+.organization-mark img{width:100%;height:100%;object-fit:contain;padding:6px;background:#FFFFFF}
+.organization-text{min-width:0;display:grid;gap:1px;overflow-wrap:anywhere}
+.organization-text strong{font-weight:700;font-size:.99rem;line-height:1.35}
+.organization-text a{color:var(--accent);font-size:.85rem;font-weight:600;min-height:32px;display:inline-flex;align-items:center;gap:.25em;width:fit-content;text-decoration:underline;text-underline-offset:.18em}
+@media(max-width:600px){.organization-mark{width:52px;height:52px;flex-basis:52px}.organization-text a{min-height:44px}}

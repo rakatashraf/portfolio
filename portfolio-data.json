@@ -617,7 +617,11 @@
           "Team Leadership",
           "Marketing"
         ],
-        "photoUrl": ""
+        "photoUrl": "",
+        "organizationLogoUrl": "https://brainbeebd.site/_next/image?url=%2Fimages%2Fprtners-logo%2FDhulikona.jpg%20(Organizer).jpg&w=256&q=75",
+        "organizationLogoSourceUrl": "https://brainbeebd.site/#partners",
+        "organizationWebsite": "",
+        "organizationSourceUrl": "https://brainbeebd.site/#partners"
       },
       {
         "id": "exp-nuralis",
@@ -661,7 +665,11 @@
           "API Integration",
           "Sales"
         ],
-        "photoUrl": ""
+        "photoUrl": "",
+        "organizationWebsite": "https://www.manydial.com/",
+        "organizationLogoUrl": "https://www.manydial.com/_next/static/media/full-logo.1fc05b83.svg",
+        "organizationSourceUrl": "https://www.manydial.com/company/contact",
+        "organizationLogoSourceUrl": "https://www.manydial.com/"
       },
       {
         "id": "exp-brainbee",
@@ -682,7 +690,11 @@
           "Team Leadership",
           "Stakeholder Management"
         ],
-        "photoUrl": ""
+        "photoUrl": "",
+        "organizationWebsite": "https://brainbeebd.site/",
+        "organizationLogoUrl": "https://brainbeebd.site/images/brain-bee.png",
+        "organizationSourceUrl": "https://brainbeebd.site/",
+        "organizationLogoSourceUrl": "https://brainbeebd.site/"
       },
       {
         "id": "exp-hult",
@@ -708,7 +720,11 @@
           "Sponsorship",
           "Startup Operations"
         ],
-        "photoUrl": ""
+        "photoUrl": "",
+        "organizationWebsite": "https://www.hultprize.org/",
+        "organizationLogoUrl": "https://static.helpjuice.com/helpjuice_production/uploads/upload/image/25641/direct/1789389123613/Hult%20Prize%20logo%20dark.png",
+        "organizationSourceUrl": "https://www.hultprize.org/",
+        "organizationLogoSourceUrl": "https://ask.hultprize.org/en_US/our-brand-and-guidelines/logos"
       },
       {
         "id": "exp-inception",
@@ -730,7 +746,11 @@
           "Business Development",
           "Partnership Development"
         ],
-        "photoUrl": ""
+        "photoUrl": "",
+        "organizationWebsite": "https://inception.games/",
+        "organizationLogoUrl": "https://assets.inception.games/Inception-Games/logo_lh4bu1.png",
+        "organizationSourceUrl": "https://inception.games/",
+        "organizationLogoSourceUrl": "https://inception.games/"
       },
       {
         "id": "exp-biai",
@@ -747,7 +767,11 @@
         "skills": [
           "Business Analysis, Market Analysis, Customer Relationship Management, Critical Thinking, Consumer Behavior."
         ],
-        "photoUrl": ""
+        "photoUrl": "",
+        "organizationWebsite": "https://biai.com.bd/",
+        "organizationLogoUrl": "https://biai.com.bd/rak-legacy/logos/biai.png",
+        "organizationSourceUrl": "https://biai.com.bd/about",
+        "organizationLogoSourceUrl": "https://biai.com.bd/about"
       }
     ]
   }
