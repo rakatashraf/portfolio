@@ -15,7 +15,10 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 #main .editorial-hero h2{font-size:clamp(1.4rem,2.6vw,2.25rem);line-height:1.2;max-width:29ch}
 #main .cinematic-hero .hero-role,#main .cinematic-hero .eyebrow,#main .dark-surface .eyebrow,#main .dark-surface .text-action{color:var(--accent)}
 #main .dark-surface .lede,#main .dark-surface .hero-meta{color:var(--text-2)}
-/* The portrait shares the hero's light and constellation field. */
+/* The portrait is a transparent cut-out blended into the hero:
+   crisp silhouette, no card/border/caption, a soft mint glow field
+   behind him, and the figure dissolves into the hero background
+   via a vertical alpha mask over the bottom of the frame. */
 #main .cinematic-hero .editorial-portrait {
   position:relative;
   isolation:isolate;
@@ -32,29 +35,26 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 #main .editorial-portrait::before {
   content:"";
   position:absolute;
-  inset:-22% -26%;
+  inset:-18% -26% 0;
   z-index:-1;
   pointer-events:none;
-  background:radial-gradient(ellipse 49% 44% at 50% 45%,#B9E6D636,#B9E6D61A 46%,transparent 100%);
+  background:radial-gradient(ellipse 52% 50% at 50% 42%,#B9E6D638,#B9E6D61A 52%,transparent 74%);
 }
 #main .editorial-portrait img {
   display:block;
   width:100%;
   height:auto;
-  aspect-ratio:1;
-  object-fit:cover;
-  object-position:center;
+  border:0;
   border-radius:0;
-  filter:saturate(.78) brightness(.96);
-  /* Future Studio uploads get a soft edge without the original photo's outline. */
-  --portrait-mask:radial-gradient(ellipse 50% 50% at center,#fff 48%,transparent 100%);
-  -webkit-mask:var(--portrait-mask) center / 100% 100% no-repeat;
-  mask:var(--portrait-mask) center / 100% 100% no-repeat;
+  -webkit-mask-image:linear-gradient(to bottom,#000 72%,transparent 99%);
+  mask-image:linear-gradient(to bottom,#000 72%,transparent 99%);
 }
-#main .editorial-portrait img[src$="/assets/rakat-photo.png"] {
-  --portrait-mask:url("./home-portrait-mask.svg");
+@media(min-width:761px){
+  /* Ground the portrait at the hero's bottom edge so the dissolve
+     lands on the hero background with no visible crop line. */
+  #main .cinematic-hero{padding-bottom:0}
+  #main .cinematic-hero .editorial-portrait{align-self:end}
 }
-#main .editorial-portrait figcaption { display:none }
 #main .dark-surface .glass-ai{position:relative;overflow:hidden;isolation:isolate;border-radius:999px;color:#14241f;background:linear-gradient(145deg,#b9e6d6,#b9e6d6);border:1px solid #faf9f6;box-shadow:inset 0 1px 0 #ffffffa0,0 0 0 4px #b9e6d61c,0 12px 28px #14241f33;transition:transform .18s,box-shadow .18s}
 #main .dark-surface .glass-ai:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 15%,#ffffff77 48%,transparent 72%);transform:translateX(-120%);transition:transform .55s;pointer-events:none;z-index:-1}
 #main .dark-surface .glass-ai:hover:after{transform:translateX(120%)}#main .dark-surface .glass-ai:active{transform:scale(.98)}#main .dark-surface .glass-ai:hover{box-shadow:inset 0 1px 0 #ffffff,0 0 0 5px #b9e6d62c,0 12px 28px #14241f33}
