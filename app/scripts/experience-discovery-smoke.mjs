@@ -20,7 +20,7 @@ try{
  await page.route('https://example.org/**',r=>r.fulfill({status:404,body:'not found'}))
  await page.goto(base+'studio/')
  await page.getByLabel('GitHub fine-grained access token').fill('qa-only');await page.getByRole('button',{name:'Sign in with GitHub token'}).click()
- await page.getByRole('button',{name:'Experience & leadership',exact:true}).click()
+ await page.getByRole('button',{name:/^Experience & leadership/}).click()
  await page.getByRole('button',{name:'+ Add record',exact:true}).click()
  await page.getByLabel('Record ID *').fill('exp-qa-test');await page.getByLabel('Organization *',{exact:true}).fill('QA Organization');await page.getByRole('button',{name:'Use QA Organization'}).click()
  assert(wikiCalls>=2)
@@ -28,7 +28,7 @@ try{
  assert.match(await page.getByLabel('Organization logo URL').inputValue(),/QA_logo.svg/)
  await page.getByLabel('Role *').fill('QA Marketing Manager')
  await page.getByLabel('Experience category').fill('Employment')
- const skill=page.getByRole('combobox',{name:'Skills',exact:true});await skill.fill('marketing strategy');await page.getByRole('option',{name:'Marketing Strategy Marketing & growth',exact:true}).click()
+ const skill=page.getByRole('combobox',{name:'Skills',exact:true});await skill.fill('marketing strategy');await page.getByRole('option',{name:/^Marketing Strategy(?:\s|$)/}).first().click()
  await skill.fill('Specialist QA Skill');await page.getByRole('button',{name:'Add custom skill: Specialist QA Skill'}).click()
  await skill.fill('MARKETING STRATEGY');assert.equal(await page.getByRole('button',{name:'Add Marketing Strategy',exact:true}).count(),0)
  await page.getByRole('button',{name:'Remove Specialist QA Skill'}).click();assert.equal(await page.getByRole('button',{name:'Remove Specialist QA Skill'}).count(),0)
@@ -37,8 +37,8 @@ try{
  // Public pages use only saved organization fields, never a search or login.
  let publicDirectoryCalls=wikiCalls
  await page.route(base+'portfolio-data.json',r=>r.fulfill({contentType:'application/json',body:JSON.stringify(published)}))
- await page.goto(base+'about/');const role=page.locator('.timeline-full>li').filter({hasText:'QA Marketing Manager'});await role.getByRole('link',{name:'Visit QA Organization website (opens in a new tab)'}).waitFor();assert.equal(await role.locator('.organization-mark img').count(),1)
+ await page.goto(base+'about/');const role=page.locator('.timeline-full>li').filter({hasText:'QA Marketing Manager'});await role.getByRole('link',{name:'Visit QA Organization website (opens in a new tab)'}).waitFor();const logo=role.locator('.organization-mark img');await logo.scrollIntoViewIfNeeded();await logo.evaluate(img=>img.decode());assert.equal(await logo.evaluate(img=>img.naturalWidth),100)
  await page.goto(base);await page.locator('.editorial-timeline>li').filter({hasText:'QA Marketing Manager'}).getByRole('link',{name:'Visit QA Organization website (opens in a new tab)'}).waitFor();assert.equal(wikiCalls,publicDirectoryCalls)
- await page.setViewportSize({width:390,height:844});await page.goto(base+'studio/');await page.getByLabel('GitHub fine-grained access token').fill('qa-only');await page.getByRole('button',{name:'Sign in with GitHub token'}).click();await page.getByRole('button',{name:'Experience & leadership',exact:true}).click();assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2))
+ await page.setViewportSize({width:390,height:844});await page.goto(base+'studio/');await page.getByLabel('GitHub fine-grained access token').fill('qa-only');await page.getByRole('button',{name:'Sign in with GitHub token'}).click();await page.getByRole('button',{name:/^Experience & leadership/}).click();assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2))
  console.log('Experience editor and public card browser test passed')
 }finally{await browser.close()}

@@ -8,9 +8,9 @@ The existing GitHub owner token and publish flow are unchanged. No database, Lin
 
 Curated source links (checked 2027-01-01):
 - BIAI: https://biai.com.bd/about — logo at https://biai.com.bd/rak-legacy/logos/biai.png
-- ManyDial: https://www.manydial.com/company/contact
-- Bangladesh Brain Bee: https://brainbeebd.site/
+- ManyDial: https://www.manydial.com/company/contact — logo shown in official home page header: https://www.manydial.com/_next/static/media/full-logo.1fc05b83.svg
+- Bangladesh Brain Bee: https://brainbeebd.site/ — logo in official header: https://brainbeebd.site/images/brain-bee.png
 - Hult Prize: https://www.hultprize.org/ ; parent organization brand guide https://ask.hultprize.org/en_US/our-brand-and-guidelines/logos (not a BAUET-specific logo).
-- Inception Games: https://inception.games/
+- Inception Games: https://inception.games/ — logo in official header: https://assets.inception.games/Inception-Games/logo_lh4bu1.png
 - Nuralis AI: public organizational listing https://www.linkedin.com/company/the-nuralis-ai links to https://thenuralis.com/ ; this is a candidate only, as the specific employer could not be independently confirmed.
-- Futuregen and Dhulikona: no verified independent official site confirmed; no guessed links.
+- Dhulikona: organizer logo displayed by Bangladesh Brain Bee at https://brainbeebd.site/#partners; no verified independent official site confirmed. Futuregen: no verified independent official website or logo confirmed; no guessed links.

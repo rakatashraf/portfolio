@@ -617,7 +617,11 @@
           "Team Leadership",
           "Marketing"
         ],
-        "photoUrl": ""
+        "photoUrl": "",
+        "organizationLogoUrl": "https://brainbeebd.site/_next/image?url=%2Fimages%2Fprtners-logo%2FDhulikona.jpg%20(Organizer).jpg&w=256&q=75",
+        "organizationLogoSourceUrl": "https://brainbeebd.site/#partners",
+        "organizationWebsite": "",
+        "organizationSourceUrl": "https://brainbeebd.site/#partners"
       },
       {
         "id": "exp-nuralis",
@@ -663,9 +667,9 @@
         ],
         "photoUrl": "",
         "organizationWebsite": "https://www.manydial.com/",
-        "organizationLogoUrl": "",
+        "organizationLogoUrl": "https://www.manydial.com/_next/static/media/full-logo.1fc05b83.svg",
         "organizationSourceUrl": "https://www.manydial.com/company/contact",
-        "organizationLogoSourceUrl": ""
+        "organizationLogoSourceUrl": "https://www.manydial.com/"
       },
       {
         "id": "exp-brainbee",
@@ -688,9 +692,9 @@
         ],
         "photoUrl": "",
         "organizationWebsite": "https://brainbeebd.site/",
-        "organizationLogoUrl": "",
+        "organizationLogoUrl": "https://brainbeebd.site/images/brain-bee.png",
         "organizationSourceUrl": "https://brainbeebd.site/",
-        "organizationLogoSourceUrl": ""
+        "organizationLogoSourceUrl": "https://brainbeebd.site/"
       },
       {
         "id": "exp-hult",
@@ -744,9 +748,9 @@
         ],
         "photoUrl": "",
         "organizationWebsite": "https://inception.games/",
-        "organizationLogoUrl": "",
+        "organizationLogoUrl": "https://assets.inception.games/Inception-Games/logo_lh4bu1.png",
         "organizationSourceUrl": "https://inception.games/",
-        "organizationLogoSourceUrl": ""
+        "organizationLogoSourceUrl": "https://inception.games/"
       },
       {
         "id": "exp-biai",
