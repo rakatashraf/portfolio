@@ -1,28 +1,5 @@
 [
   {
-    "section": "profile",
-    "items": [
-      {
-        "name": "Rakat Bin Ashraf",
-        "role": "Product & technology · Business development · Applied AI",
-        "location": "Rajshahi, Bangladesh",
-        "availability": "Open to professional opportunities and collaboration",
-        "email": "rakatbinashraf@gmail.com",
-        "linkedin": "https://www.linkedin.com/in/rakatashraf1",
-        "github": "https://github.com/rakatashraf",
-        "facebook": "https://www.facebook.com/rakat.ashraf.3",
-        "photoUrl": "/portfolio/assets/rakat-photo.png",
-        "cvUrl": "/portfolio/assets/uploads/ed976eb5-fed8-433e-ae15-f989279c1ea6-Rakat_Ashraf_Master_CV.pdf",
-        "headline": "I turn complex problems into practical products.",
-        "intro": "CSE student at BAUET with hands-on experience in product design, business development, startup operations and applied AI. Explore my work in urban intelligence, agricultural technology and software.",
-        "bio": "CSE student at Bangladesh Army University of Engineering & Technology (BAUET). My experience connects product design, business operations, organisational leadership and applied AI projects, including urban and agricultural intelligence. My smart-home intrusion detection thesis is in progress.",
-        "philosophy": "Understand deeply. Think strategically. Build purposefully. Improve continuously.",
-        "vision": "A future where technology, responsible intelligence and strategic innovation create meaningful opportunities and improve people’s lives.",
-        "mission": "To transform complex real-world challenges into practical, scalable and human-centered solutions by combining product thinking, business strategy, data intelligence and technology."
-      }
-    ]
-  },
-  {
     "section": "projects",
     "items": [
       {
@@ -203,6 +180,220 @@
           "LuxeParlour's actual role-aware sign-in interface, built from the original Java Android application. Offline preview; no authentication attempted.",
           "Original customer registration screen from the compiled application. Offline preview; no real customer data or account creation."
         ]
+      }
+    ]
+  },
+  {
+    "section": "experiences",
+    "items": [
+      {
+        "id": "exp-futuregen",
+        "organization": "Futuregen Bangladesh",
+        "organizationWebsite": "",
+        "organizationLogoUrl": "",
+        "organizationSourceUrl": "",
+        "organizationLogoSourceUrl": "",
+        "title": "Assistant Director of Graphics",
+        "dates": "Dec 2021 – Dec 2022",
+        "category": "Employment",
+        "current": false,
+        "summary": "Designed marketing materials and promotional content.",
+        "responsibilities": [
+          "Designed marketing materials and promotional content",
+          "Visual storytelling"
+        ],
+        "achievements": [
+          "Best Employee award"
+        ],
+        "skills": [
+          "Graphic Design",
+          "Marketing"
+        ],
+        "photoUrl": ""
+      },
+      {
+        "id": "exp-dhulikona",
+        "organization": "Dhulikona Bangladesh",
+        "organizationWebsite": "",
+        "organizationLogoUrl": "https://brainbeebd.site/_next/image?url=%2Fimages%2Fprtners-logo%2FDhulikona.jpg%20(Organizer).jpg&w=256&q=75",
+        "organizationSourceUrl": "https://brainbeebd.site/#partners",
+        "organizationLogoSourceUrl": "https://brainbeebd.site/#partners",
+        "title": "Managing Director",
+        "dates": "Mar 2024 – Jan 2025",
+        "category": "Organizational leadership",
+        "current": false,
+        "summary": "Led operations, management and marketing.",
+        "responsibilities": [
+          "Led operations, management and marketing"
+        ],
+        "achievements": [
+          "Grew public engagement"
+        ],
+        "skills": [
+          "Startup Operations",
+          "Team Leadership",
+          "Marketing"
+        ],
+        "photoUrl": ""
+      },
+      {
+        "id": "exp-nuralis",
+        "organization": "Nuralis AI",
+        "organizationWebsite": "",
+        "organizationLogoUrl": "",
+        "organizationSourceUrl": "",
+        "organizationLogoSourceUrl": "",
+        "title": "Product Designer Intern",
+        "dates": "Nov 2024 – Jan 2025",
+        "category": "Internship",
+        "current": false,
+        "summary": "Product design internship: social media content, product presentation and user-focused design.",
+        "responsibilities": [
+          "Social media content",
+          "Product presentation",
+          "User-focused design"
+        ],
+        "achievements": [],
+        "skills": [
+          "Product Design",
+          "Figma"
+        ],
+        "photoUrl": ""
+      },
+      {
+        "id": "exp-manydial",
+        "organization": "ManyDial",
+        "organizationWebsite": "https://www.manydial.com/",
+        "organizationLogoUrl": "https://www.manydial.com/_next/static/media/full-logo.1fc05b83.svg",
+        "organizationSourceUrl": "https://www.manydial.com/company/contact",
+        "organizationLogoSourceUrl": "https://www.manydial.com/",
+        "title": "Business Development Manager Intern",
+        "dates": "Mar 2026 – Jul 2026",
+        "category": "Internship",
+        "current": false,
+        "summary": "Business development internship in e-commerce call automation.",
+        "responsibilities": [
+          "Worked with API-based COD confirmation, cancellation and order-status workflows",
+          "Worked in Odoo CRM on sales and customer workflows",
+          "Business development and client outreach for e-commerce merchants"
+        ],
+        "achievements": [
+          "Closed sales independently during the internship"
+        ],
+        "skills": [
+          "Business Development",
+          "Odoo CRM",
+          "API Integration",
+          "Sales"
+        ],
+        "photoUrl": ""
+      },
+      {
+        "id": "exp-brainbee",
+        "organization": "Bangladesh Brain Bee",
+        "organizationWebsite": "https://brainbeebd.site/",
+        "organizationLogoUrl": "https://brainbeebd.site/images/brain-bee.png",
+        "organizationSourceUrl": "https://brainbeebd.site/",
+        "organizationLogoSourceUrl": "https://brainbeebd.site/",
+        "title": "Advisor",
+        "dates": "May 2026 – Present",
+        "category": "Advisory",
+        "current": true,
+        "summary": "Advisor for the Brain Bee competition; coordinates organizers and Campus Ambassadors.",
+        "responsibilities": [
+          "Competition organization",
+          "Campus ambassador coordination"
+        ],
+        "achievements": [
+          "Around 500 participants in an online competition"
+        ],
+        "skills": [
+          "Team Leadership",
+          "Stakeholder Management"
+        ],
+        "photoUrl": ""
+      },
+      {
+        "id": "exp-hult",
+        "organization": "Hult Prize at BAUET",
+        "organizationWebsite": "https://www.hultprize.org/",
+        "organizationLogoUrl": "https://static.helpjuice.com/helpjuice_production/uploads/upload/image/25641/direct/1789389123613/Hult%20Prize%20logo%20dark.png",
+        "organizationSourceUrl": "https://www.hultprize.org/",
+        "organizationLogoSourceUrl": "https://ask.hultprize.org/en_US/our-brand-and-guidelines/logos",
+        "title": "Chief of Operations, BAUET Organizing Committee",
+        "dates": "2026–27 term",
+        "category": "Organizational leadership",
+        "current": true,
+        "summary": "Rose through Executive Officer, Deputy Head and Head of Startup Coordination Team to Chief of Operations for the 2026–27 term.",
+        "responsibilities": [
+          "Organizational development of the BAUET Hult Prize committee",
+          "Sponsorship outreach",
+          "External judge engagement",
+          "Startup ecosystem activities and startup coordination"
+        ],
+        "achievements": [
+          "Team 2nd runner-up 2024",
+          "Team 1st runner-up 2025"
+        ],
+        "skills": [
+          "Team Leadership",
+          "Stakeholder Management",
+          "Sponsorship",
+          "Startup Operations"
+        ],
+        "photoUrl": ""
+      },
+      {
+        "id": "exp-inception",
+        "organization": "Inception Games Ltd.",
+        "organizationWebsite": "https://inception.games/",
+        "organizationLogoUrl": "https://assets.inception.games/Inception-Games/logo_lh4bu1.png",
+        "organizationSourceUrl": "https://inception.games/",
+        "organizationLogoSourceUrl": "https://inception.games/",
+        "title": "BAUET Campus Ambassador",
+        "dates": "2026",
+        "category": "Organizational leadership",
+        "current": false,
+        "summary": "Campus Ambassador; involvement in game development, esports ecosystem development and technology initiatives. Built a talent plan for Inception Games in November 2026.",
+        "responsibilities": [
+          "Campus representation",
+          "Esports ecosystem development",
+          "Technology initiatives"
+        ],
+        "achievements": [
+          "Built a talent plan for Inception Games (Nov 2026)"
+        ],
+        "skills": [
+          "Business Development",
+          "Partnership Development"
+        ],
+        "photoUrl": ""
+      },
+      {
+        "id": "exp-biai",
+        "organization": "Bangladesh Institute of Artificial Intelligence",
+        "organizationWebsite": "https://biai.com.bd/",
+        "organizationLogoUrl": "https://biai.com.bd/rak-legacy/logos/biai.png",
+        "organizationSourceUrl": "https://biai.com.bd/about",
+        "organizationLogoSourceUrl": "https://biai.com.bd/about",
+        "title": "Marketing Manager",
+        "dates": "December 2026",
+        "category": "Full-time",
+        "current": true,
+        "summary": "Organizing leads with proper documentation to offer suitable services based on their business models.",
+        "responsibilities": [
+          "Managing marketing and lead management by assessing needs, consulting with clients to offer suitable services, including free AI audits, AI automation, corporate AI training, and more."
+        ],
+        "achievements": [],
+        "skills": [
+          "Business Analysis",
+          "Market Analysis",
+          "Market Research",
+          "Customer Relationship Management",
+          "Critical Thinking",
+          "Consumer Behaviour"
+        ],
+        "photoUrl": ""
       }
     ]
   },
@@ -575,216 +766,25 @@
     "items": []
   },
   {
-    "section": "experiences",
+    "section": "profile",
     "items": [
       {
-        "id": "exp-futuregen",
-        "organization": "Futuregen Bangladesh",
-        "organizationWebsite": "",
-        "organizationLogoUrl": "",
-        "organizationSourceUrl": "",
-        "organizationLogoSourceUrl": "",
-        "title": "Assistant Director of Graphics",
-        "dates": "Dec 2021 – Dec 2022",
-        "category": "Employment",
-        "current": false,
-        "summary": "Designed marketing materials and promotional content.",
-        "responsibilities": [
-          "Designed marketing materials and promotional content",
-          "Visual storytelling"
-        ],
-        "achievements": [
-          "Best Employee award"
-        ],
-        "skills": [
-          "Graphic Design",
-          "Marketing"
-        ],
-        "photoUrl": ""
-      },
-      {
-        "id": "exp-dhulikona",
-        "organization": "Dhulikona Bangladesh",
-        "organizationWebsite": "",
-        "organizationLogoUrl": "https://brainbeebd.site/_next/image?url=%2Fimages%2Fprtners-logo%2FDhulikona.jpg%20(Organizer).jpg&w=256&q=75",
-        "organizationSourceUrl": "https://brainbeebd.site/#partners",
-        "organizationLogoSourceUrl": "https://brainbeebd.site/#partners",
-        "title": "Managing Director",
-        "dates": "Mar 2024 – Jan 2025",
-        "category": "Organizational leadership",
-        "current": false,
-        "summary": "Led operations, management and marketing.",
-        "responsibilities": [
-          "Led operations, management and marketing"
-        ],
-        "achievements": [
-          "Grew public engagement"
-        ],
-        "skills": [
-          "Startup Operations",
-          "Team Leadership",
-          "Marketing"
-        ],
-        "photoUrl": ""
-      },
-      {
-        "id": "exp-nuralis",
-        "organization": "Nuralis AI",
-        "organizationWebsite": "",
-        "organizationLogoUrl": "",
-        "organizationSourceUrl": "",
-        "organizationLogoSourceUrl": "",
-        "title": "Product Designer Intern",
-        "dates": "Nov 2024 – Jan 2025",
-        "category": "Internship",
-        "current": false,
-        "summary": "Product design internship: social media content, product presentation and user-focused design.",
-        "responsibilities": [
-          "Social media content",
-          "Product presentation",
-          "User-focused design"
-        ],
-        "achievements": [],
-        "skills": [
-          "Product Design",
-          "Figma"
-        ],
-        "photoUrl": ""
-      },
-      {
-        "id": "exp-manydial",
-        "organization": "ManyDial",
-        "organizationWebsite": "https://www.manydial.com/",
-        "organizationLogoUrl": "https://www.manydial.com/_next/static/media/full-logo.1fc05b83.svg",
-        "organizationSourceUrl": "https://www.manydial.com/company/contact",
-        "organizationLogoSourceUrl": "https://www.manydial.com/",
-        "title": "Business Development Manager Intern",
-        "dates": "Mar 2026 – Jul 2026",
-        "category": "Internship",
-        "current": false,
-        "summary": "Business development internship in e-commerce call automation.",
-        "responsibilities": [
-          "Worked with API-based COD confirmation, cancellation and order-status workflows",
-          "Worked in Odoo CRM on sales and customer workflows",
-          "Business development and client outreach for e-commerce merchants"
-        ],
-        "achievements": [
-          "Closed sales independently during the internship"
-        ],
-        "skills": [
-          "Business Development",
-          "Odoo CRM",
-          "API Integration",
-          "Sales"
-        ],
-        "photoUrl": ""
-      },
-      {
-        "id": "exp-brainbee",
-        "organization": "Bangladesh Brain Bee",
-        "organizationWebsite": "https://brainbeebd.site/",
-        "organizationLogoUrl": "https://brainbeebd.site/images/brain-bee.png",
-        "organizationSourceUrl": "https://brainbeebd.site/",
-        "organizationLogoSourceUrl": "https://brainbeebd.site/",
-        "title": "Advisor",
-        "dates": "May 2026 – Present",
-        "category": "Advisory",
-        "current": true,
-        "summary": "Advisor for the Brain Bee competition; coordinates organizers and Campus Ambassadors.",
-        "responsibilities": [
-          "Competition organization",
-          "Campus ambassador coordination"
-        ],
-        "achievements": [
-          "Around 500 participants in an online competition"
-        ],
-        "skills": [
-          "Team Leadership",
-          "Stakeholder Management"
-        ],
-        "photoUrl": ""
-      },
-      {
-        "id": "exp-hult",
-        "organization": "Hult Prize at BAUET",
-        "organizationWebsite": "https://www.hultprize.org/",
-        "organizationLogoUrl": "https://static.helpjuice.com/helpjuice_production/uploads/upload/image/25641/direct/1789389123613/Hult%20Prize%20logo%20dark.png",
-        "organizationSourceUrl": "https://www.hultprize.org/",
-        "organizationLogoSourceUrl": "https://ask.hultprize.org/en_US/our-brand-and-guidelines/logos",
-        "title": "Chief of Operations, BAUET Organizing Committee",
-        "dates": "2026–27 term",
-        "category": "Organizational leadership",
-        "current": true,
-        "summary": "Rose through Executive Officer, Deputy Head and Head of Startup Coordination Team to Chief of Operations for the 2026–27 term.",
-        "responsibilities": [
-          "Organizational development of the BAUET Hult Prize committee",
-          "Sponsorship outreach",
-          "External judge engagement",
-          "Startup ecosystem activities and startup coordination"
-        ],
-        "achievements": [
-          "Team 2nd runner-up 2024",
-          "Team 1st runner-up 2025"
-        ],
-        "skills": [
-          "Team Leadership",
-          "Stakeholder Management",
-          "Sponsorship",
-          "Startup Operations"
-        ],
-        "photoUrl": ""
-      },
-      {
-        "id": "exp-inception",
-        "organization": "Inception Games Ltd.",
-        "organizationWebsite": "https://inception.games/",
-        "organizationLogoUrl": "https://assets.inception.games/Inception-Games/logo_lh4bu1.png",
-        "organizationSourceUrl": "https://inception.games/",
-        "organizationLogoSourceUrl": "https://inception.games/",
-        "title": "BAUET Campus Ambassador",
-        "dates": "2026",
-        "category": "Organizational leadership",
-        "current": false,
-        "summary": "Campus Ambassador; involvement in game development, esports ecosystem development and technology initiatives. Built a talent plan for Inception Games in November 2026.",
-        "responsibilities": [
-          "Campus representation",
-          "Esports ecosystem development",
-          "Technology initiatives"
-        ],
-        "achievements": [
-          "Built a talent plan for Inception Games (Nov 2026)"
-        ],
-        "skills": [
-          "Business Development",
-          "Partnership Development"
-        ],
-        "photoUrl": ""
-      },
-      {
-        "id": "exp-biai",
-        "organization": "Bangladesh Institute of Artificial Intelligence",
-        "organizationWebsite": "https://biai.com.bd/",
-        "organizationLogoUrl": "https://biai.com.bd/rak-legacy/logos/biai.png",
-        "organizationSourceUrl": "https://biai.com.bd/about",
-        "organizationLogoSourceUrl": "https://biai.com.bd/about",
-        "title": "Marketing Manager",
-        "dates": "December 2026",
-        "category": "Full-time",
-        "current": true,
-        "summary": "Organizing leads with proper documentation to offer suitable services based on their business models.",
-        "responsibilities": [
-          "Managing marketing and lead management by assessing needs, consulting with clients to offer suitable services, including free AI audits, AI automation, corporate AI training, and more."
-        ],
-        "achievements": [],
-        "skills": [
-          "Business Analysis",
-          "Market Analysis",
-          "Market Research",
-          "Customer Relationship Management",
-          "Critical Thinking",
-          "Consumer Behaviour"
-        ],
-        "photoUrl": ""
+        "name": "Rakat Bin Ashraf",
+        "role": "Product & technology · Business development · Applied AI",
+        "location": "Rajshahi, Bangladesh",
+        "availability": "Open to professional opportunities and collaboration",
+        "email": "rakatbinashraf@gmail.com",
+        "linkedin": "https://www.linkedin.com/in/rakatashraf1",
+        "github": "https://github.com/rakatashraf",
+        "facebook": "https://www.facebook.com/rakat.ashraf.3",
+        "photoUrl": "/portfolio/assets/rakat-photo.png",
+        "cvUrl": "/portfolio/assets/uploads/ed976eb5-fed8-433e-ae15-f989279c1ea6-Rakat_Ashraf_Master_CV.pdf",
+        "headline": "I turn complex problems into practical solutions.",
+        "intro": "Marketing professional with hands-on experience in product design, business development, startup operations and applied AI. Explore my work in urban intelligence, agricultural technology and software.",
+        "bio": "Pursuing BSc. in CSE at Bangladesh Army University of Engineering & Technology (BAUET). My experience connects product design, business operations, organisational leadership and applied AI projects, including urban and agricultural intelligence. My smart-home intrusion detection thesis is in progress.",
+        "philosophy": "Understand deeply. Think strategically. Build purposefully. Improve continuously.",
+        "vision": "A future where technology, responsible intelligence and strategic innovation create meaningful opportunities and improve people’s lives.",
+        "mission": "To transform complex real-world challenges into practical, scalable and human-centered solutions by combining product thinking, business strategy, data intelligence and technology."
       }
     ]
   }
