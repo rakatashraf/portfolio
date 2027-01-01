@@ -745,9 +745,9 @@
     "section": "contact",
     "items": [
       {
-        "endpoint": "",
-        "captchaSiteKey": "",
-        "googleClientId": ""
+        "endpoint": "https://script.google.com/macros/s/AKfycbyff4fSm6Ozqa7Lqdhj_lU1UNk-uQxWxl5l8IvquXIMgWGuRMXGWKFZf_PxjElPNqnrVA/exec",
+        "captchaSiteKey": "0x4AAAAAAHMj8hSlUj-O77LV",
+        "googleClientId": "343604960029-po0hiar74cd5sqj73bo17o35l83ig2bc.apps.googleusercontent.com"
       }
     ]
   },
