@@ -20,11 +20,8 @@
 .about-photo {
   width: 100%;
   height: auto;
-  /* Transparent cut-out portrait: no card frame, soft mint wash
-     behind him, bottom dissolves into the paper section. */
-  background: radial-gradient(ellipse 72% 62% at 50% 40%, rgba(185, 230, 214, 0.4), transparent 72%);
-  -webkit-mask-image: linear-gradient(to bottom, black 74%, transparent 99%);
-  mask-image: linear-gradient(to bottom, black 74%, transparent 99%);
+  border-radius: var(--radius-lg);
+  border: 1px solid #D8DEE4;
 }
 .about-bio-grid h2 {
   font-size: clamp(var(--text-2xl), 3.5vw, var(--text-3xl));
