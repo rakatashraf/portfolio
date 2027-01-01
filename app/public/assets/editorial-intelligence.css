@@ -35,7 +35,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
   inset:-22% -26%;
   z-index:-1;
   pointer-events:none;
-  background:radial-gradient(ellipse at 50% 45%,#B9E6D632,transparent 66%);
+  background:radial-gradient(ellipse 49% 44% at 50% 45%,#B9E6D636,#B9E6D61A 46%,transparent 100%);
 }
 #main .editorial-portrait img {
   display:block;
